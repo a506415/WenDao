@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_DiscipleRequest.label>宗門收徒</WD_DiscipleRequest.label>
+  <WD_FleeingDisciple.label>逃難弟子</WD_FleeingDisciple.label>
+  <WD_SectContest.label>宗門大比</WD_SectContest.label>
+  <WD_QiFlood.label>靈氣漲潮</WD_QiFlood.label>
+  <WD_QiFlood.letterLabel>靈氣漲潮</WD_QiFlood.letterLabel>
+  <WD_QiEbb.label>靈氣退潮</WD_QiEbb.label>
+  <WD_QiEbb.letterLabel>靈氣退潮</WD_QiEbb.letterLabel>
+  <WD_QiVeinAwakens.label>靈脈復甦</WD_QiVeinAwakens.label>
+  <WD_QiVeinAwakens.letterLabel>靈脈復甦</WD_QiVeinAwakens.letterLabel>
+  <WD_QiVeinAwakens.letterText>地底一處靈脈甦醒。此地周圍的靈氣將逐漸轉濃，並長久維持。</WD_QiVeinAwakens.letterText>
+  <WD_QiVeinWithers.label>靈脈枯竭</WD_QiVeinWithers.label>
+  <WD_QiVeinWithers.letterLabel>靈脈枯竭</WD_QiVeinWithers.letterLabel>
+  <WD_QiVeinWithers.letterText>地底一處靈脈正在枯竭。此地周圍的靈氣將逐漸稀薄，不會恢復。</WD_QiVeinWithers.letterText>
+</LanguageData>

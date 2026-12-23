@@ -134,4 +134,20 @@
   <!-- Factions -->
   <WD_LetterSectsLabel>Sects of cultivators</WD_LetterSectsLabel>
   <WD_LetterSects>Word has reached you that cultivators have settled in this world:\n\n{0}</WD_LetterSects>
+
+  <!-- Sect events -->
+  <WD_ContestLastColonist>nobody else would be left here</WD_ContestLastColonist>
+  <WD_ContestNothing>- nothing</WD_ContestNothing>
+  <WD_ContestSend>Send {0} ({1}, {2})</WD_ContestSend>
+  <WD_DiscipleAccept>Let {0} go with them</WD_DiscipleAccept>
+  <WD_FleeingAccept>Take {0} in</WD_FleeingAccept>
+  <WD_LetterContest>{0} invites one of your cultivators to its contest. There are three rounds, each against a stronger rival. The more rounds are won, the more spirit stones; whoever wins all three also receives a jade slip.\n\nThe contestant will be away for {1} days and comes to no harm.</WD_LetterContest>
+  <WD_LetterContestLabel>{0} holds a contest</WD_LetterContestLabel>
+  <WD_LetterContestResult>{0} has returned from the contest of {1}, having won {2} of {3} rounds.\n\nPrizes:\n{4}</WD_LetterContestResult>
+  <WD_LetterContestResultLabel>{0} returns</WD_LetterContestResultLabel>
+  <WD_LetterDisciple>An envoy of {0} has heard of the {2} of {1} and wishes to take them in as a disciple.\n\nIf you agree, {1} leaves the colony for good. In return the sect will leave {3} spirit stones and one of its jade slips, and think much better of you.</WD_LetterDisciple>
+  <WD_LetterDiscipleLabel>{0} catches a sect's eye</WD_LetterDiscipleLabel>
+  <WD_LetterFleeing>{0}, a disciple of {1}, is being hunted by {2} and begs to join your colony.\n\nRealm: {3}\nTechnique: {4}\n\nIf you take them in, the hunters will arrive within a few hours (about {5} points).</WD_LetterFleeing>
+  <WD_LetterFleeingLabel>{0} asks for shelter</WD_LetterFleeingLabel>
+  <WD_NoLongerPossible>no longer possible</WD_NoLongerPossible>
 </LanguageData>

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
@@ -10,6 +11,11 @@ namespace WenDao
     {
         /// <summary>已檢查過宗門是否存在；新遊戲由玩家在開局設定決定，不強加。</summary>
         private bool sectsChecked;
+
+        /// <summary>赴宗門大比未歸的修士。</summary>
+        public List<SectContest> contests = new List<SectContest>();
+
+        public static GameComponent_WenDao Instance => Current.Game.GetComponent<GameComponent_WenDao>();
 
         public GameComponent_WenDao(Game game)
         {
@@ -25,8 +31,17 @@ namespace WenDao
             SectUtility.AddMissingFactions();
         }
 
+        public override void GameComponentTick()
+        {
+            if (contests.Count > 0 && Find.TickManager.TicksGame % 250 == 0)
+                contests.RemoveAll(c => Find.TickManager.TicksGame >= c.returnTick && c.TryReturn());
+        }
+
         public override void ExposeData()
         {
+            Scribe_Collections.Look(ref contests, "contests", LookMode.Deep);
+            if (contests == null)
+                contests = new List<SectContest>();
             Scribe_Values.Look(ref sectsChecked, "sectsChecked");
         }
 

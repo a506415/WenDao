@@ -57,6 +57,7 @@ namespace WenDao
         public static JobDef WD_EndureTribulation;
         public static HediffDef WD_BloodBurning;
         public static JobDef WD_CastSpell;
+        public static ThingDef WD_SpiritStone;
         public static HediffDef WD_PillToxicity;
         public static WorkTypeDef WD_Alchemy;
         public static JobDef WD_SetupArray;

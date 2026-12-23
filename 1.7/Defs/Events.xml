@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 宗門來信 ===== -->
+  <LetterDef Name="WD_SectLetterBase" Abstract="True">
+    <color>(120, 191, 151)</color>
+    <flashInterval>-1</flashInterval>
+  </LetterDef>
+  <LetterDef ParentName="WD_SectLetterBase">
+    <defName>WD_Letter_DiscipleRequest</defName>
+    <letterClass>WenDao.ChoiceLetter_DiscipleRequest</letterClass>
+  </LetterDef>
+  <LetterDef ParentName="WD_SectLetterBase">
+    <defName>WD_Letter_FleeingDisciple</defName>
+    <letterClass>WenDao.ChoiceLetter_FleeingDisciple</letterClass>
+  </LetterDef>
+  <LetterDef ParentName="WD_SectLetterBase">
+    <defName>WD_Letter_SectContest</defName>
+    <letterClass>WenDao.ChoiceLetter_SectContest</letterClass>
+  </LetterDef>
+
+  <IncidentDef Name="WD_IncidentBase" Abstract="True">
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+  </IncidentDef>
+
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_DiscipleRequest</defName>
+    <label>sect asks for a disciple</label>
+    <workerClass>WenDao.IncidentWorker_DiscipleRequest</workerClass>
+    <letterDef>WD_Letter_DiscipleRequest</letterDef>
+    <baseChance>0.8</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>40</minRefireDays>
+    <minPopulation>5</minPopulation>
+  </IncidentDef>
+
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_FleeingDisciple</defName>
+    <label>fleeing disciple</label>
+    <workerClass>WenDao.IncidentWorker_FleeingDisciple</workerClass>
+    <letterDef>WD_Letter_FleeingDisciple</letterDef>
+    <pawnKind>WD_InnerDisciple</pawnKind>
+    <baseChance>0.6</baseChance>
+    <earliestDay>15</earliestDay>
+    <minRefireDays>40</minRefireDays>
+    <populationEffect>IncreaseMedium</populationEffect>
+  </IncidentDef>
+
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_SectContest</defName>
+    <label>sect contest</label>
+    <workerClass>WenDao.IncidentWorker_SectContest</workerClass>
+    <letterDef>WD_Letter_SectContest</letterDef>
+    <baseChance>0.8</baseChance>
+    <earliestDay>25</earliestDay>
+    <minRefireDays>45</minRefireDays>
+    <minPopulation>3</minPopulation>
+  </IncidentDef>
+
+  <!-- ===== 天地靈氣 ===== -->
+  <IncidentDef Name="WD_TideBase" ParentName="WD_IncidentBase" Abstract="True">
+    <workerClass>IncidentWorker_MakeGameCondition</workerClass>
+    <baseChance>0.6</baseChance>
+    <earliestDay>10</earliestDay>
+    <minRefireDays>25</minRefireDays>
+    <durationDays>2~5</durationDays>
+  </IncidentDef>
+  <IncidentDef ParentName="WD_TideBase">
+    <defName>WD_QiFlood</defName>
+    <label>qi flood</label>
+    <gameCondition>WD_QiFlood</gameCondition>
+    <letterLabel>Qi flood</letterLabel>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+  <IncidentDef ParentName="WD_TideBase">
+    <defName>WD_QiEbb</defName>
+    <label>qi ebb</label>
+    <gameCondition>WD_QiEbb</gameCondition>
+    <letterLabel>Qi ebb</letterLabel>
+    <letterDef>NegativeEvent</letterDef>
+  </IncidentDef>
+
+  <GameConditionDef>
+    <defName>WD_QiFlood</defName>
+    <conditionClass>GameCondition</conditionClass>
+    <label>qi flood</label>
+    <description>Spirit qi is surging everywhere in this region. Cultivation is faster until the tide passes.</description>
+    <endMessage>The qi flood recedes.</endMessage>
+    <letterText>The spirit qi of heaven and earth is surging. Qi everywhere here will slowly rise by about half and stay high for a few days: a fine time to cultivate.</letterText>
+    <canBePermanent>false</canBePermanent>
+    <exclusiveConditions>
+      <li>WD_QiEbb</li>
+    </exclusiveConditions>
+    <modExtensions>
+      <li Class="WenDao.QiTideExtension">
+        <factor>1.5</factor>
+      </li>
+    </modExtensions>
+  </GameConditionDef>
+  <GameConditionDef>
+    <defName>WD_QiEbb</defName>
+    <conditionClass>GameCondition</conditionClass>
+    <label>qi ebb</label>
+    <description>Spirit qi has thinned everywhere in this region. Cultivation is slower until the tide returns.</description>
+    <endMessage>The spirit qi is returning to normal.</endMessage>
+    <letterText>The spirit qi of heaven and earth is ebbing away. Qi everywhere here will slowly fall by about two fifths for a few days.</letterText>
+    <canBePermanent>false</canBePermanent>
+    <exclusiveConditions>
+      <li>WD_QiFlood</li>
+    </exclusiveConditions>
+    <modExtensions>
+      <li Class="WenDao.QiTideExtension">
+        <factor>0.6</factor>
+      </li>
+    </modExtensions>
+  </GameConditionDef>
+
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_QiVeinAwakens</defName>
+    <label>qi vein awakens</label>
+    <workerClass>WenDao.IncidentWorker_QiVein</workerClass>
+    <letterLabel>Qi vein awakens</letterLabel>
+    <letterText>A spirit vein beneath this land has stirred. The qi around this spot will slowly grow richer, and it will stay that way.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+    <baseChance>0.4</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>45</minRefireDays>
+    <modExtensions>
+      <li Class="WenDao.QiVeinExtension">
+        <radius>14</radius>
+        <change>0.4~0.8</change>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_QiVeinWithers</defName>
+    <label>qi vein withers</label>
+    <workerClass>WenDao.IncidentWorker_QiVein</workerClass>
+    <letterLabel>Qi vein withers</letterLabel>
+    <letterText>A spirit vein beneath this land is running dry. The qi around this spot will slowly thin out, and it will not come back.</letterText>
+    <letterDef>NegativeEvent</letterDef>
+    <baseChance>0.25</baseChance>
+    <earliestDay>30</earliestDay>
+    <minRefireDays>60</minRefireDays>
+    <modExtensions>
+      <li Class="WenDao.QiVeinExtension">
+        <radius>14</radius>
+        <change>-0.5~-0.25</change>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

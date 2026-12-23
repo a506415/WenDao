@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_QiFlood.label>靈氣漲潮</WD_QiFlood.label>
+  <WD_QiFlood.description>此地靈氣四處翻湧，潮汐退去之前修煉更快。</WD_QiFlood.description>
+  <WD_QiFlood.endMessage>靈氣潮汐退去。</WD_QiFlood.endMessage>
+  <WD_QiFlood.letterText>天地靈氣翻湧。此地各處的靈氣將逐漸升高約五成，並維持數日，正是修煉的好時機。</WD_QiFlood.letterText>
+  <WD_QiEbb.label>靈氣退潮</WD_QiEbb.label>
+  <WD_QiEbb.description>此地靈氣四處稀薄，潮汐回漲之前修煉較慢。</WD_QiEbb.description>
+  <WD_QiEbb.endMessage>靈氣逐漸恢復正常。</WD_QiEbb.endMessage>
+  <WD_QiEbb.letterText>天地靈氣正在退去。此地各處的靈氣將逐漸降低約四成，並持續數日。</WD_QiEbb.letterText>
+</LanguageData>

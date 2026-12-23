@@ -747,6 +747,12 @@ namespace WenDao.Tests
             legacy.Name = new NameTriple("Old", "LegacyProbe", "Save");
             legacy.abilities.GainAbility(Def<AbilityDef>("WD_Fireball"));
             array.TryGetComp<CompQiArray>().Setup(p);
+            // 赴大比未歸的修士，以及尚未答覆的宗門來信
+            Pawn away = Cultivator(Site + new IntVec3(9, 0, -9));
+            away.Name = new NameTriple("Away", "AwayProbe", "Save");
+            Know(away, "WD_Technique_BlazingFire", 2);
+            SectContest.Send(away, Sect("WD_Faction_Evergreen"));
+            FireIncident("WD_FleeingDisciple");
             Tick(5000);
             legacy.GetCultivation().techniques = null;
             CheckLeaders("before saving");
@@ -755,6 +761,14 @@ namespace WenDao.Tests
         [DebugAction(Cat, "Save 2: verify after reload", allowedGameStates = OnMap)]
         private static void SaveVerify()
         {
+            SectContest contest = GameComponent_WenDao.Instance.contests.Single();
+            Check(contest.pawn?.Name.ToStringShort == "AwayProbe" && contest.sect != null && contest.map == TestMap, "contestant lost on load");
+            contest.returnTick = 0;
+            TickUntil(() => contest.pawn.Spawned, 300, "contestant returns after load");
+            Check(contest.pawn.IsColonistPlayerControlled && contest.pawn.GetCultivation().Main.layer == 2, "contestant broken after load");
+            var letter = Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_FleeingDisciple>().Last();
+            Check(letter.pawn != null && letter.sect != null && letter.hunters != null, "sect letter lost its references");
+            Choose(letter, 1);
             Pawn legacy = TestMap.mapPawns.FreeColonists.First(x => x.Name.ToStringShort == "LegacyProbe");
             Check(legacy.GetCultivation().techniques.Count == 0 && Zhenyuan(legacy) != null, "legacy cultivator broken after load");
             Check(legacy.abilities.GetAbility(Def<AbilityDef>("WD_Fireball")) != null, "legacy spell lost");

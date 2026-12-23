@@ -45,7 +45,35 @@ namespace WenDao
                 arrayBonus = new float[NumCells];
         }
 
-        private float TargetQi(int i) => baseQi[i] + arrayBonus[i];
+        /// <summary>靈氣潮汐的倍率。</summary>
+        private float tide = 1f;
+
+        private float TargetQi(int i) => (baseQi[i] + arrayBonus[i]) * tide;
+
+        private void UpdateTide()
+        {
+            float now = 1f;
+            foreach (GameCondition c in map.gameConditionManager.ActiveConditions)
+                now *= c.def.GetModExtension<QiTideExtension>()?.factor ?? 1f;
+            if (now == tide)
+                return;
+            tide = now;
+            for (int i = 0; i < NumCells; i++)
+                unsettled.Add(i);
+        }
+
+        /// <summary>永久改變一片地方的靈氣基準，中心最強、往外遞減；濃度隨後慢慢跟上。</summary>
+        public void ShiftBase(IntVec3 center, float radius, float change)
+        {
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(center, radius, true))
+            {
+                if (!c.InBounds(map))
+                    continue;
+                int i = map.cellIndices.CellToIndex(c);
+                baseQi[i] = Mathf.Max(WenDaoTuningDef.Get.minQi, baseQi[i] + change * (1f - c.DistanceTo(center) / (radius + 1f)));
+                unsettled.Add(i);
+            }
+        }
 
         public void RegisterArray(CompQiArray array) => arrays[array] = 0f;
 
@@ -105,6 +133,7 @@ namespace WenDao
             if (!generated)
                 Generate();
             RecomputeArrays();
+            UpdateTide();
             unsettled.Clear();
             for (int i = 0; i < NumCells; i++)
             {
@@ -168,6 +197,7 @@ namespace WenDao
             if (Find.TickManager.TicksGame % UpdateInterval != 0)
                 return;
             UpdateArrays();
+            UpdateTide();
             if (unsettled.Count == 0)
                 return;
             float frac = WenDaoTuningDef.Get.qiRegenFractionPerHour * UpdateInterval / GenDate.TicksPerHour;

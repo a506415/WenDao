@@ -61,6 +61,20 @@ namespace WenDao
         /// <summary>高階修士的境界最多比殖民地最高境界多幾階。</summary>
         public int realmsAboveColony = 1;
 
+        // ---- 宗門事件 ----
+        public int discipleMinGrade = 3;
+        public int discipleStonesPerGrade = 15;
+        public int discipleGoodwill = 25;
+        public int refuseGoodwillLoss = 5;
+        public int shelterGoodwill = 15;
+        public float hunterPointsFactor = 0.9f;
+        public IntRange hunterDelayTicks = new IntRange(5000, 12500);
+        public float contestDays = 3f;
+        public List<FloatRange> contestRivals = new List<FloatRange>();
+        /// <summary>依勝場數（0 起）給的靈石。</summary>
+        public List<int> contestStones = new List<int>();
+        public int contestGoodwillPerWin = 5;
+
         public float alchemySkillPerRealm = 3f;
         public float arraySkillPerRealm = 3f;
         public SimpleCurve arrayStrengthBySkill;

@@ -80,6 +80,29 @@
     <aiDesperateBelow>0.5</aiDesperateBelow>
     <realmsAboveColony>1</realmsAboveColony>
 
+    <!-- 宗門事件：收徒的最低靈根品階（3＝三靈根）、每階給的靈石、好感；收留逃難弟子的追兵點數與延遲；
+         大比天數、三輪對手戰力（與 raidPoints 同尺度）、依勝場 0～3 的靈石、每勝一場的好感。 -->
+    <discipleMinGrade>3</discipleMinGrade>
+    <discipleStonesPerGrade>15</discipleStonesPerGrade>
+    <discipleGoodwill>25</discipleGoodwill>
+    <refuseGoodwillLoss>5</refuseGoodwillLoss>
+    <shelterGoodwill>15</shelterGoodwill>
+    <hunterPointsFactor>0.9</hunterPointsFactor>
+    <hunterDelayTicks>5000~12500</hunterDelayTicks>
+    <contestDays>3</contestDays>
+    <contestRivals>
+      <li>5~40</li>
+      <li>30~100</li>
+      <li>80~220</li>
+    </contestRivals>
+    <contestStones>
+      <li>0</li>
+      <li>15</li>
+      <li>40</li>
+      <li>100</li>
+    </contestStones>
+    <contestGoodwillPerWin>5</contestGoodwillPerWin>
+
     <!-- 煉丹：造詣 = (醫療+智識)/2 + 每個大境界加成；炸爐；延壽丹每多服一顆的效果倍率；
          品質（0 極差 … 6 傳說）對藥效與丹毒的倍率。 -->
     <!-- 布陣：造詣 = (建造+智識)/2 + 每個大境界加成；聚靈陣提高的靈氣基準。 -->

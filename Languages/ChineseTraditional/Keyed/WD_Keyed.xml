@@ -134,4 +134,20 @@
   <!-- 派系 -->
   <WD_LetterSectsLabel>修真宗門現世</WD_LetterSectsLabel>
   <WD_LetterSects>有消息傳來，此界已有修士開宗立派：\n\n{0}</WD_LetterSects>
+
+  <!-- 宗門事件 -->
+  <WD_ContestLastColonist>此地將無人留守</WD_ContestLastColonist>
+  <WD_ContestNothing>- 無</WD_ContestNothing>
+  <WD_ContestSend>派 {0} 參加（{1} {2}）</WD_ContestSend>
+  <WD_DiscipleAccept>讓 {0} 拜入宗門</WD_DiscipleAccept>
+  <WD_FleeingAccept>收留 {0}</WD_FleeingAccept>
+  <WD_LetterContest>{0}邀請你派一名修士參加大比。共三輪，對手一輪強過一輪；勝場越多，靈石越多，三輪全勝另贈玉簡一枚。\n\n參加者將離開 {1} 天，比試點到為止，不會受傷。</WD_LetterContest>
+  <WD_LetterContestLabel>{0}舉行大比</WD_LetterContestLabel>
+  <WD_LetterContestResult>{0} 從{1}的大比歸來，{3} 輪中勝了 {2} 輪。\n\n獎品：\n{4}</WD_LetterContestResult>
+  <WD_LetterContestResultLabel>{0} 自大比歸來</WD_LetterContestResultLabel>
+  <WD_LetterDisciple>{0}的使者聽聞 {1} 身負{2}，希望收為門下弟子。\n\n若應允，{1} 將永遠離開殖民地；宗門會留下 {3} 顆靈石與一枚門中玉簡作為謝禮，並大增好感。</WD_LetterDisciple>
+  <WD_LetterDiscipleLabel>宗門欲收 {0} 為徒</WD_LetterDiscipleLabel>
+  <WD_LetterFleeing>{1}弟子 {0} 正遭{2}追殺，懇求加入你的殖民地。\n\n境界：{3}\n功法：{4}\n\n若收留，追兵將在數小時內殺到（襲擊點數約 {5}）。</WD_LetterFleeing>
+  <WD_LetterFleeingLabel>{0} 請求庇護</WD_LetterFleeingLabel>
+  <WD_NoLongerPossible>已無法進行</WD_NoLongerPossible>
 </LanguageData>
