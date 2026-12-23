@@ -51,6 +51,9 @@ try {
         $bad = @()
         if (-not $r.success) { $bad += $r.errors }
         $bad += (Api GET "/dev/logs?level=error&after_id=$mark&include_stack_trace=true").data.entries | ForEach-Object { "logged error: $($_.message)`n$((($_.stack_trace -split "`n") | Select-Object -First 8) -join "`n")" }
+        # 模擬會寫出大量原版日誌，報告在最後面，要從尾端取。
+        $tail = [Math]::Max($mark, (Api GET '/dev/logs?limit=1').data.latest_id - 100)
+        $reports = (Api GET "/dev/logs?after_id=$tail&limit=200").data.entries | Where-Object { $_.message -like '`[WenDao report`]*' } | ForEach-Object { "     $($_.message)" }
         if ($t.name -like 'Sim*') {
             # 模擬後的殖民地必須能存檔、讀檔
             Api POST '/game/save' @{ file_name = 'wdsim'; wait_for_write = $true } 130 | Out-Null
@@ -60,7 +63,7 @@ try {
         }
         $secs = $sw.Elapsed.TotalSeconds.ToString('0.0')
         if ($bad) { "FAIL $($t.name) (${secs}s)"; $bad | ForEach-Object { "     $_" } } else { "ok   $($t.name) (${secs}s)" }
-        (Api GET "/dev/logs?after_id=$mark&limit=200").data.entries | Where-Object { $_.message -like '`[WenDao report`]*' } | ForEach-Object { "     $($_.message)" }
+        $reports
         if ($t.name -match '^View (\d+)') {
             Start-Sleep 1
             $shot = Api POST '/camera/screenshot/native' @{ file_name = "view$($Matches[1])"; hide_ui = $false }

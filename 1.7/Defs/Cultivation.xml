@@ -109,6 +109,64 @@
     <possessionInsight>0.3</possessionInsight>
     <possessionBreakthroughBonus>0.15</possessionBreakthroughBonus>
 
+    <!-- 聽講：範圍（同一房間內）、加成 = 基礎 + 每高一境 + 講者每級社交；雙修加成、靈根相生的額外加成；道侶離世後下次突破的懲罰。 -->
+    <lectureRadius>9</lectureRadius>
+    <lectureBase>0.2</lectureBase>
+    <lecturePerRealm>0.1</lecturePerRealm>
+    <lecturePerSocial>0.01</lecturePerSocial>
+    <dualBonus>0.25</dualBonus>
+    <dualHarmonyBonus>0.15</dualHarmonyBonus>
+    <daoHeartPenalty>0.15</daoHeartPenalty>
+
+    <!-- 宗門求援：每勝一陣的靈石、好感，每敗一陣所受的傷。陣數與對手沿用大比。 -->
+    <aidStones>60</aidStones>
+    <aidGoodwill>12</aidGoodwill>
+    <aidInjuryPerLoss>14</aidInjuryPerLoss>
+
+    <!-- 飛升：入渡劫期後多久內須引劫、逾期天劫的強度；九重天劫每重間隔、落雷間隔、各重落雷數、首重傷害與每重遞增；
+         天魔來襲的重數與襲擊點數倍率、心魔幻境的重數與增加的心魔；仙府全圖靈氣加成；仙緣給後輩的修為（占當前小階）。 -->
+    <ascensionGraceDays>30</ascensionGraceDays>
+    <ascensionOverdueStrength>1.3</ascensionOverdueStrength>
+    <ascensionWaveTicks>20000</ascensionWaveTicks>
+    <ascensionStrikeInterval>300</ascensionStrikeInterval>
+    <ascensionStrikes>
+      <li>3</li>
+      <li>4</li>
+      <li>4</li>
+      <li>5</li>
+      <li>5</li>
+      <li>6</li>
+      <li>6</li>
+      <li>7</li>
+      <li>9</li>
+    </ascensionStrikes>
+    <ascensionDamage>10~14</ascensionDamage>
+    <ascensionDamagePerWave>2</ascensionDamagePerWave>
+    <ascensionDemons>
+      <li>(2, 0.5)</li>
+      <li>(5, 0.75)</li>
+      <li>(8, 1)</li>
+    </ascensionDemons>
+    <ascensionIllusions>
+      <li>3</li>
+      <li>6</li>
+      <li>9</li>
+    </ascensionIllusions>
+    <ascensionIllusionDemon>0.12</ascensionIllusionDemon>
+    <abodeQiBonus>0.25</abodeQiBonus>
+    <blessingProgress>0.3</blessingProgress>
+
+    <!-- 秘境：在世界上停留的天數、進入後的探索時限、守關妖獸點數範圍、額外靈氣。 -->
+    <secretRealmDaysOpen>15</secretRealmDaysOpen>
+    <secretRealmExploreDays>1.5</secretRealmExploreDays>
+    <secretRealmPoints>250~2500</secretRealmPoints>
+    <secretRealmQi>1.2</secretRealmQi>
+
+    <!-- 妖獸：每天每單位靈氣增長的妖化程度；野獸妖化所需靈氣；妖獸相對原種的戰力倍率。 -->
+    <beastGrowthPerDay>0.01</beastGrowthPerDay>
+    <beastMinQi>1</beastMinQi>
+    <beastPowerFactor>1.8</beastPowerFactor>
+
     <!-- 法寶：威力 =（真元上限 ÷ 20）^ 指數；本命法寶的威力、消耗、煉化折壽、被毀的內傷與心魔；煉器每個大境界加的造詣。 -->
     <artifactPowerExponent>0.3</artifactPowerExponent>
     <lifeboundPower>1.3</lifeboundPower>

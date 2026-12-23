@@ -15,6 +15,9 @@ namespace WenDao
         /// <summary>赴宗門大比未歸的修士。</summary>
         public List<SectContest> contests = new List<SectContest>();
 
+        /// <summary>飛升者名錄。</summary>
+        public List<AscensionRecord> ascended = new List<AscensionRecord>();
+
         public static GameComponent_WenDao Instance => Current.Game.GetComponent<GameComponent_WenDao>();
 
         public GameComponent_WenDao(Game game)
@@ -42,6 +45,9 @@ namespace WenDao
             Scribe_Collections.Look(ref contests, "contests", LookMode.Deep);
             if (contests == null)
                 contests = new List<SectContest>();
+            Scribe_Collections.Look(ref ascended, "ascended", LookMode.Deep);
+            if (ascended == null)
+                ascended = new List<AscensionRecord>();
             Scribe_Values.Look(ref sectsChecked, "sectsChecked");
         }
 

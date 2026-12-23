@@ -60,6 +60,17 @@
     <minPopulation>3</minPopulation>
   </IncidentDef>
 
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_SectAid</defName>
+    <label>sect asks for help</label>
+    <workerClass>WenDao.IncidentWorker_SectAid</workerClass>
+    <letterDef>WD_Letter_SectContest</letterDef>
+    <baseChance>0.6</baseChance>
+    <earliestDay>30</earliestDay>
+    <minRefireDays>45</minRefireDays>
+    <minPopulation>4</minPopulation>
+  </IncidentDef>
+
   <!-- ===== 天地靈氣 ===== -->
   <IncidentDef Name="WD_TideBase" ParentName="WD_IncidentBase" Abstract="True">
     <workerClass>IncidentWorker_MakeGameCondition</workerClass>

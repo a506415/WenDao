@@ -256,6 +256,8 @@ namespace WenDao
 
     public class IncidentWorker_SectContest : IncidentWorker
     {
+        protected virtual bool Aid => false;
+
         public static IEnumerable<Pawn> Contestants(Map map) => SectEventUtility.Available(map)
             .Where(p => Patch_RaidPoints.PointsFor(p) > 0f).OrderByDescending(Patch_RaidPoints.PointsFor);
 
@@ -268,14 +270,31 @@ namespace WenDao
             var map = (Map)parms.target;
             if (!Contestants(map).Any() || !SectEventUtility.TryFindSect(out Faction sect))
                 return false;
-            Find.LetterStack.ReceiveLetter(ChoiceLetter_Sect.Make<ChoiceLetter_SectContest>(def.letterDef, map, sect, "WD_LetterContestLabel".Translate(sect.Name),
-                "WD_LetterContest".Translate(sect.NameColored, WenDaoTuningDef.Get.contestDays.ToString("0.#")), LookTargets.Invalid, GenDate.TicksPerDay));
+            string days = WenDaoTuningDef.Get.contestDays.ToString("0.#");
+            var letter = ChoiceLetter_Sect.Make<ChoiceLetter_SectContest>(def.letterDef, map, sect, (Aid ? "WD_LetterAidLabel" : "WD_LetterContestLabel").Translate(sect.Name),
+                (Aid ? "WD_LetterAid" : "WD_LetterContest").Translate(sect.NameColored, days), LookTargets.Invalid, GenDate.TicksPerDay);
+            letter.aid = Aid;
+            Find.LetterStack.ReceiveLetter(letter);
             return true;
         }
     }
 
+    /// <summary>宗門求援：流程同大比，但真刀真槍，會受傷，好感與靈石也更多。</summary>
+    public class IncidentWorker_SectAid : IncidentWorker_SectContest
+    {
+        protected override bool Aid => true;
+    }
+
     public class ChoiceLetter_SectContest : ChoiceLetter_Sect
     {
+        public bool aid;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref aid, "aid");
+        }
+
         private const int MaxChoices = 5;
 
         public override IEnumerable<DiaOption> Choices
@@ -292,7 +311,7 @@ namespace WenDao
                     foreach (Pawn p in IncidentWorker_SectContest.Contestants(map).Take(MaxChoices).ToList())
                     {
                         Hediff_Cultivation c = p.GetCultivation();
-                        DiaOption option = Decide("WD_ContestSend".Translate(p.LabelShort, c.realm.label, c.StageLabel), () => SectContest.Send(p, sect));
+                        DiaOption option = Decide("WD_ContestSend".Translate(p.LabelShort, c.realm.label, c.StageLabel), () => SectContest.Send(p, sect, aid));
                         if (map.mapPawns.FreeColonistsSpawnedCount < 2)
                             option.Disable("WD_ContestLastColonist".Translate());
                         yield return option;
@@ -315,12 +334,13 @@ namespace WenDao
         public Faction sect;
         public Map map;
         public int returnTick;
+        public bool aid;
 
-        public static void Send(Pawn pawn, Faction sect)
+        public static void Send(Pawn pawn, Faction sect, bool aid = false)
         {
             var contest = new SectContest
             {
-                pawn = pawn, sect = sect, map = pawn.Map,
+                pawn = pawn, sect = sect, map = pawn.Map, aid = aid,
                 returnTick = Find.TickManager.TicksGame + Mathf.RoundToInt(WenDaoTuningDef.Get.contestDays * GenDate.TicksPerDay)
             };
             pawn.DeSpawn();
@@ -350,6 +370,11 @@ namespace WenDao
                 return false;
             int wins = Fight(Patch_RaidPoints.PointsFor(pawn));
             GenSpawn.Spawn(pawn, cell, home);
+            if (aid)
+            {
+                ReturnFromAid(wins, cell, home);
+                return true;
+            }
             List<int> stones = WenDaoTuningDef.Get.contestStones;
             List<Thing> gifts = SectEventUtility.Gifts(sect, stones[Mathf.Min(wins, stones.Count - 1)], wins >= WenDaoTuningDef.Get.contestRivals.Count);
             string list = gifts.Count == 0 ? (string)"WD_ContestNothing".Translate() : gifts.Select(g => g.LabelCap).ToLineList("- ");
@@ -366,6 +391,27 @@ namespace WenDao
             Scribe_References.Look(ref sect, "sect");
             Scribe_References.Look(ref map, "map");
             Scribe_Values.Look(ref returnTick, "returnTick");
+            Scribe_Values.Look(ref aid, "aid");
+        }
+
+        private void ReturnFromAid(int wins, IntVec3 cell, Map home)
+        {
+            WenDaoTuningDef t = WenDaoTuningDef.Get;
+            int rounds = t.contestRivals.Count;
+            for (int i = wins; i < rounds; i++)
+            {
+                HediffDef wound = HediffDefOf.Cut;
+                BodyPartRecord part = pawn.health.hediffSet.GetNotMissingParts(depth: BodyPartDepth.Outside).Where(p => p.def.GetMaxHealth(pawn) > t.aidInjuryPerLoss * 2f).RandomElementWithFallback();
+                if (part == null)
+                    break;
+                Hediff injury = HediffMaker.MakeHediff(wound, pawn, part);
+                injury.Severity = t.aidInjuryPerLoss;
+                pawn.health.AddHediff(injury, part);
+            }
+            SectEventUtility.Place(SectEventUtility.Gifts(sect, t.aidStones * wins, wins == rounds), cell, home);
+            Faction.OfPlayer.TryAffectGoodwillWith(sect, t.aidGoodwill * (wins + 1));
+            Find.LetterStack.ReceiveLetter("WD_LetterAidResultLabel".Translate(pawn.LabelShort), "WD_LetterAidResult".Translate(pawn.LabelShort, sect.NameColored, wins, rounds, t.aidStones * wins),
+                wins > 0 ? LetterDefOf.PositiveEvent : LetterDefOf.NegativeEvent, pawn);
         }
     }
 }

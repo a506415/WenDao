@@ -41,7 +41,52 @@ namespace WenDao.Tests
         [DebugAction(Cat, "Sim 6: sea ice", allowedGameStates = OnMap)]
         private static void SimSeaIce() => Simulate("SeaIce", Hilliness.Flat);
 
-        private static void Simulate(string biome, Hilliness hills)
+/// <summary>同點數的血煞教與海盜互打，看襲擊點數是否反映實際戰力。</summary>
+        [DebugAction(Cat, "Sim 9: sect raiders against pirates", allowedGameStates = OnMap)]
+        private static void SimBalance()
+        {
+            Faction sect = Sect("WD_Faction_BloodFiend"), pirates = Find.FactionManager.AllFactions.First(f => f.def.defName == "Pirate");
+            sect.SetRelationDirect(pirates, FactionRelationKind.Hostile, false);
+            var report = new List<string>();
+            foreach (float points in new[] { 500f, 1500f, 4000f })
+            {
+                int wins = 0, losses = 0;
+                string sizes = "";
+                for (int n = 0; n < 4; n++)
+                {
+                    ClearSite();
+                    var sides = new[] { sect, pirates }.Select((f, i) =>
+                    {
+                        var parms = new PawnGroupMakerParms { groupKind = PawnGroupKindDefOf.Combat, faction = f, points = points, tile = TestMap.Tile };
+                        List<Pawn> group = PawnGroupMakerUtility.GeneratePawns(parms).ToList();
+                        foreach (Pawn p in group)
+                            GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(Site + new IntVec3(i == 0 ? -14 : 14, 0, 0), TestMap, 6), TestMap);
+                        Verse.AI.Group.LordMaker.MakeNewLord(f, new Verse.AI.Group.LordJob_DefendPoint(Site, 6f, 40f), TestMap, group);
+                        return group;
+                    }).ToList();
+                    if (n == 0)
+                        sizes = sides[0].Count + " vs " + sides[1].Count;
+                    bool Up(List<Pawn> side) => side.Any(p => p.Spawned && !p.Dead && !p.Downed);
+                    for (int i = 0; i < 8000 && Up(sides[0]) && Up(sides[1]); i++)
+                        Tick(1);
+                    if (Up(sides[0]) && !Up(sides[1]))
+                        wins++;
+                    else if (Up(sides[1]) && !Up(sides[0]))
+                        losses++;
+                    foreach (Pawn p in sides.SelectMany(x => x).ToList())
+                    {
+                        if (p.Dead)
+                            p.Corpse?.Destroy();
+                        else
+                            Dismiss(p);
+                    }
+                }
+                report.Add(points + " points (" + sizes + "): " + wins + " won, " + losses + " lost");
+            }
+            Log.Message("[WenDao report] sect vs pirates: " + string.Join("; ", report));
+        }
+
+                private static void Simulate(string biome, Hilliness hills)
         {
             Map map = NewColonyMap(biome, hills);
             BuildSimBase(map);

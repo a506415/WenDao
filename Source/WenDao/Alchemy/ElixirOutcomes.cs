@@ -1,3 +1,4 @@
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -100,6 +101,31 @@ namespace WenDao
             Hediff h = HediffMaker.MakeHediff(hediff, pawn);
             h.Severity = value;
             pawn.health.AddHediff(h);
+        }
+    }
+
+    /// <summary>洗髓丹：有機會去除一個屬性，使靈根提升一階。</summary>
+    public class IngestionOutcomeDoer_ElixirMarrow : IngestionOutcomeDoer_Elixir
+    {
+        public float chance = 0.5f;
+
+        public IngestionOutcomeDoer_ElixirMarrow() => cultivatorsOnly = false;
+
+        protected override void Apply(Pawn pawn, Hediff_Cultivation c, Thing elixir, float factor)
+        {
+            Hediff_SpiritRoot root = pawn.GetSpiritRoot();
+            SpiritRootGradeDef next = root?.CanCultivate != true || root.grade.mutant ? null
+                : DefDatabase<SpiritRootGradeDef>.AllDefs.Where(g => !g.mutant && g.order > root.grade.order).OrderBy(g => g.order).FirstOrDefault();
+            if (next == null || !Rand.Chance(chance * factor))
+            {
+                Notify(pawn, "WD_MarrowNoEffect".Translate(pawn.LabelShort));
+                return;
+            }
+            root.grade = next;
+            root.elements = root.elements.InRandomOrder().Take(next.elementCount).ToList();
+            root.cultivationSpeed = next.cultivationSpeed.RandomInRange;
+            root.revealed = true;
+            Notify(pawn, "WD_MarrowCleansed".Translate(pawn.LabelShort, root.grade.label, root.ElementsLabel));
         }
     }
 

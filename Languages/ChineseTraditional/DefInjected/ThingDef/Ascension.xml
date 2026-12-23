@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_ImmortalAbode.label>仙府遺澤</WD_ImmortalAbode.label>
+  <WD_ImmortalAbode.description>修士離開此界之處。靈氣自此源源不絕，在此打坐的人，彷彿能聽見有人在耳邊講解難解之處。飛升者的名字刻在周圍。</WD_ImmortalAbode.description>
+  <WD_OuterDemon.label>域外天魔</WD_OuterDemon.label>
+  <WD_OuterDemon.description>從天劫撕開的裂隙中潛入的形影，以修士為食，找不到修士時別人也行。</WD_OuterDemon.description>
+  <WD_BeastCore.label>妖丹</WD_BeastCore.label>
+  <WD_BeastCore.description>妖獸體內經年凝結的靈氣，煉製上品丹藥的材料。</WD_BeastCore.description>
+  <WD_MarrowPill.label>洗髓丹</WD_MarrowPill.label>
+  <WD_MarrowPill.description>洗去靈根中的雜質。若見效，靈根減去一個屬性、提升一階。無法令天生無靈根者長出靈根，且極傷身體。</WD_MarrowPill.description>
+  <WD_OuterDemon.tools.left_claw.label>左爪</WD_OuterDemon.tools.left_claw.label>
+  <WD_OuterDemon.tools.left_claw.labelNoLocation>爪</WD_OuterDemon.tools.left_claw.labelNoLocation>
+  <WD_OuterDemon.tools.right_claw.label>右爪</WD_OuterDemon.tools.right_claw.label>
+  <WD_OuterDemon.tools.right_claw.labelNoLocation>爪</WD_OuterDemon.tools.right_claw.labelNoLocation>
+  <WD_OuterDemon.tools.teeth.label>利齒</WD_OuterDemon.tools.teeth.label>
+</LanguageData>

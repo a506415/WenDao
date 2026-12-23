@@ -24,4 +24,9 @@
   <WD_Faction_BloodFiend.pawnSingular>魔修</WD_Faction_BloodFiend.pawnSingular>
   <WD_Faction_BloodFiend.pawnsPlural>魔修</WD_Faction_BloodFiend.pawnsPlural>
   <WD_Faction_BloodFiend.leaderTitle>教主</WD_Faction_BloodFiend.leaderTitle>
+  <WD_Faction_Demons.label>妖魔</WD_Faction_Demons.label>
+  <WD_Faction_Demons.description>來自天外之物，以及被靈氣扭曲的野獸。牠們想要的，是構成修士的那點東西。</WD_Faction_Demons.description>
+  <WD_Faction_Demons.pawnSingular>妖魔</WD_Faction_Demons.pawnSingular>
+  <WD_Faction_Demons.pawnsPlural>妖魔</WD_Faction_Demons.pawnsPlural>
+  <WD_Faction_Demons.fixedName>妖魔</WD_Faction_Demons.fixedName>
 </LanguageData>

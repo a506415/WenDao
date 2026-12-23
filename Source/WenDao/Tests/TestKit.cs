@@ -28,6 +28,8 @@ namespace WenDao.Tests
         /// <summary>把地圖中央清成平地，移走原有小人以外的一切，並重設該區靈氣。</summary>
         public static void ClearSite(float qi = 0.8f)
         {
+            foreach (Thing t in TestMap.listerThings.ThingsOfDef(WD_DefOf.WD_ImmortalAbode).ToList())
+                t.DeSpawn(); // 不可摧毀，會搶走其他測試的打坐者
             DebugSettings.enableStoryteller = false;
             foreach (Pawn p in TestMap.mapPawns.AllPawnsSpawned.ToList())
             {
@@ -177,5 +179,16 @@ namespace WenDao.Tests
             }
             Check(done(), "timed out after " + maxTicks + " ticks waiting for: " + what);
         }
+    }
+
+    /// <summary>RIMAPI 只回報例外訊息；空參考錯誤另記堆疊才查得到位置。</summary>
+    [StaticConstructorOnStartup]
+    public static class NullReferenceTracer
+    {
+        static NullReferenceTracer() => AppDomain.CurrentDomain.FirstChanceException += (_, e) =>
+        {
+            if (e.Exception is NullReferenceException)
+                Log.Message("[WenDao report] null reference at " + Environment.StackTrace);
+        };
     }
 }

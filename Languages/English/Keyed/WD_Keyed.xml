@@ -185,4 +185,44 @@
   <WD_ArtifactCostDesc>True essence used by each shot. Without enough essence it can only be used in melee.</WD_ArtifactCostDesc>
   <WD_LetterArtifactLostLabel>life artifact destroyed: {0}</WD_LetterArtifactLostLabel>
   <WD_LetterArtifactLost>{1}, the life artifact of {0}, has been destroyed. Its owner is wounded in body and mind.</WD_LetterArtifactLost>
+
+  <!-- ascension and secret realms -->
+  <WD_AscensionDeadline>Heaven strikes on its own in {0}</WD_AscensionDeadline>
+  <WD_LetterAscensionSoonLabel>Heaven is losing patience: {0}</WD_LetterAscensionSoonLabel>
+  <WD_LetterAscensionSoon>{0} has not invoked the tribulation. In {1} it will come by itself, and it will be stronger.</WD_LetterAscensionSoon>
+  <WD_InvokeTribulation>invoke tribulation</WD_InvokeTribulation>
+  <WD_InvokeTribulationDesc>Call down the ninefold tribulation. Survive it all to ascend; die, and nothing is left. Wait too long and it comes on its own, stronger.</WD_InvokeTribulationDesc>
+  <WD_InvokeTribulationConfirm>Have {0} invoke the ninefold tribulation?\n\nThere are {1} waves over about three days, and outer demons will attack. If {0} dies or leaves this place, nothing will remain.\n\nWhatever happens, {0} will not be staying with the colony.</WD_InvokeTribulationConfirm>
+  <WD_InvokeOnlyAtHome>only at a home colony</WD_InvokeOnlyAtHome>
+  <WD_LetterNinefoldLabel>ninefold tribulation: {0}</WD_LetterNinefoldLabel>
+  <WD_LetterNinefold>{0} has invoked the ninefold tribulation!\n\nThere are {1} waves, about {2} hours apart. {0} will hold still while lightning falls, and everyone else should keep away. Use the time between waves to heal and recover essence. Lightning wards weaken the strikes.\n\nOuter demons will follow the clouds here. Prepare to defend the colony.</WD_LetterNinefold>
+  <WD_LetterNinefoldOverdue>Heaven has lost patience. The ninefold tribulation falls on {0}, stronger than if it had been invoked!\n\nThere are {1} waves, about {2} hours apart. Keep everyone else away from the lightning, and use the time between waves to heal.\n\nOuter demons will follow the clouds here. Prepare to defend the colony.</WD_LetterNinefoldOverdue>
+  <WD_NinefoldWave>Wave {0} of {1} begins.</WD_NinefoldWave>
+  <WD_NinefoldDemons>Outer demons attack!</WD_NinefoldDemons>
+  <WD_NinefoldIllusion>Illusions of the inner demon cover the land!</WD_NinefoldIllusion>
+  <WD_NinefoldProgress>Wave {0} / {1}, strikes {2} / {3}</WD_NinefoldProgress>
+  <WD_NinefoldNext>Next wave in {0}</WD_NinefoldNext>
+  <WD_LetterAscendedLabel>{0} has ascended!</WD_LetterAscendedLabel>
+  <WD_LetterAscended>The last bolt falls and {0} is still standing. A gate opens in the sky. {0} looks back once, steps into the light, and leaves this world.\n\nThe spot has become an immortal's legacy: qi rises across the land, and meditating there is far more effective. An everlasting jade slip remains ({1}). Gifts may still come down from beyond the sky.</WD_LetterAscended>
+  <WD_LetterPerishedLabel>{0} is no more</WD_LetterPerishedLabel>
+  <WD_LetterPerished>{0} did not survive the ninefold tribulation. Body and soul are gone; only a few belongings remain.</WD_LetterPerished>
+  <WD_AscendedEntry>Ascended: {0} ({1})</WD_AscendedEntry>
+  <WD_EverlastingSlip>everlasting {0}</WD_EverlastingSlip>
+  <WD_LetterBlessingGuided>{0} received a word of guidance and advanced in cultivation.</WD_LetterBlessingGuided>
+  <WD_MarrowNoEffect>{0} took the marrow-cleansing pill, but the spirit root did not change.</WD_MarrowNoEffect>
+  <WD_MarrowCleansed>{0}'s spirit root has been cleansed: {1} ({2}).</WD_MarrowCleansed>
+  <WD_LetterRealmClosingLabel>the realm is closing</WD_LetterRealmClosingLabel>
+  <WD_LetterRealmClosing>The secret realm closes in {0}. Anything not carried will be left behind, so gather what you can.</WD_LetterRealmClosing>
+  <WD_LetterRealmClosedLabel>the realm has closed</WD_LetterRealmClosedLabel>
+  <WD_LetterRealmClosed>The seam closed, and a gentle force pushed everyone back into the world.</WD_LetterRealmClosed>
+
+  <!-- bonds and scenario -->
+  <WD_BecameDisciple>{0} has taken {1} as their master.</WD_BecameDisciple>
+  <WD_MasterLegacy>{0} left behind a slip of {1} for their disciple {2}.</WD_MasterLegacy>
+  <WD_FallenSectSummary>The oldest starts as a Foundation Establishment master, the others as their Qi Refining disciples.</WD_FallenSectSummary>
+  <WD_FallenSectStart>The mountain gate is gone.\n\nThe master lives, two disciples live, and so the teaching lives. Three cushions, a testing plate, a handful of spirit stones and one jade slip: that is the whole sect now.\n\nNobody here knows who you are. That is a good thing.</WD_FallenSectStart>
+  <WD_LetterAidLabel>{0} asks for help</WD_LetterAidLabel>
+  <WD_LetterAid>{0} is under attack and asks for one of your cultivators. There are three fights, each harder than the last. Every win brings more thanks; every loss means another wound, though not a fatal one.\n\nWhoever goes will be away for {1} days.</WD_LetterAid>
+  <WD_LetterAidResultLabel>{0} returns</WD_LetterAidResultLabel>
+  <WD_LetterAidResult>{0} has returned from {1}, having won {2} of {3} fights and bringing {4} spirit stones.</WD_LetterAidResult>
 </LanguageData>

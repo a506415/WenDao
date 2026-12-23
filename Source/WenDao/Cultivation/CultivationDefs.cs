@@ -83,6 +83,48 @@ namespace WenDao
         public float possessionInsight = 0.3f;
         public float possessionBreakthroughBonus = 0.15f;
 
+        // ---- 師徒與道侶 ----
+        public float lectureRadius = 9f;
+        public float lectureBase = 0.2f;
+        public float lecturePerRealm = 0.1f;
+        public float lecturePerSocial = 0.01f;
+        public float dualBonus = 0.25f;
+        public float dualHarmonyBonus = 0.15f;
+        public float daoHeartPenalty = 0.15f;
+
+        // ---- 宗門求援 ----
+        public int aidStones = 60;
+        public int aidGoodwill = 12;
+        public float aidInjuryPerLoss = 14f;
+
+        // ---- 飛升 ----
+        public float ascensionGraceDays = 30f;
+        public float ascensionOverdueStrength = 1.3f;
+        public int ascensionWaveTicks = 20000;
+        public int ascensionStrikeInterval = 300;
+        /// <summary>九重天劫每一重的落雷數；清單長度即重數。</summary>
+        public List<int> ascensionStrikes = new List<int>();
+        public FloatRange ascensionDamage = new FloatRange(6f, 8f);
+        public float ascensionDamagePerWave = 1f;
+        /// <summary>第幾重（1 起算）有天魔來襲，與其襲擊點數倍率。</summary>
+        public List<CurvePoint> ascensionDemons = new List<CurvePoint>();
+        /// <summary>第幾重（1 起算）有心魔幻境。</summary>
+        public List<int> ascensionIllusions = new List<int>();
+        public float ascensionIllusionDemon = 0.12f;
+        public float abodeQiBonus = 0.25f;
+        public float blessingProgress = 0.3f;
+
+        // ---- 秘境 ----
+        public float secretRealmDaysOpen = 15f;
+        public float secretRealmExploreDays = 1.5f;
+        public FloatRange secretRealmPoints = new FloatRange(250f, 2500f);
+        public float secretRealmQi = 1.2f;
+
+        // ---- 妖獸 ----
+        public float beastGrowthPerDay = 0.01f;
+        public float beastMinQi = 1f;
+        public float beastPowerFactor = 1.8f;
+
         // ---- 法寶 ----
         public float artifactPowerExponent = 0.3f;
         public float lifeboundPower = 1.3f;
@@ -165,6 +207,9 @@ namespace WenDao
 
         /// <summary>護體罡氣抵去的傷害比例；0 表示尚無罡氣。</summary>
         public float guardAbsorb;
+
+        /// <summary>渡劫期：不再突破，而是引九重天劫飛升。</summary>
+        public bool ascends;
 
         // ---- 突破進此境界 ----
         public int tribulationStrikes;

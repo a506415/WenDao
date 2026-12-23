@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_MyMasterDied.stages.my_master_died.label>師尊 {0} 逝世</WD_MyMasterDied.stages.my_master_0_died.label>
+  <WD_MyMasterDied.stages.my_master_died.description>我對道的一切所知，都是師尊教的。今後還能問誰？</WD_MyMasterDied.stages.my_master_0_died.description>
+  <WD_MyDiscipleDied.stages.my_disciple_died.label>弟子 {0} 逝世</WD_MyDiscipleDied.stages.my_disciple_0_died.label>
+  <WD_MyDiscipleDied.stages.my_disciple_died.description>他們本該走得比我更遠。</WD_MyDiscipleDied.stages.my_disciple_0_died.description>
+  <WD_MasterAscended.stages.my_master_ascended.label>師尊飛升</WD_MasterAscended.stages.my_master_ascended.label>
+  <WD_MasterAscended.stages.my_master_ascended.description>師尊如今在天上了。我替師尊高興，也從未如此孤單。</WD_MasterAscended.stages.my_master_ascended.description>
+  <WD_DualCultivation.stages.cultivated_together.label>與道侶雙修</WD_DualCultivation.stages.cultivated_together.label>
+  <WD_DualCultivation.stages.cultivated_together.description>我們並肩而坐，氣息漸漸合而為一。</WD_DualCultivation.stages.cultivated_together.description>
+</LanguageData>

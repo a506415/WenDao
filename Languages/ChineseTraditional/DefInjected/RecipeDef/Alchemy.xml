@@ -21,4 +21,7 @@
   <WD_Make_SoulCondensingPill.label>煉製凝嬰丹</WD_Make_SoulCondensingPill.label>
   <WD_Make_SoulCondensingPill.description>煉製凝嬰丹。</WD_Make_SoulCondensingPill.description>
   <WD_Make_SoulCondensingPill.jobString>正在煉製凝嬰丹。</WD_Make_SoulCondensingPill.jobString>
+  <WD_Make_MarrowPill.label>煉製洗髓丹</WD_Make_MarrowPill.label>
+  <WD_Make_MarrowPill.description>煉製洗髓丹。</WD_Make_MarrowPill.description>
+  <WD_Make_MarrowPill.jobString>正在煉製洗髓丹。</WD_Make_MarrowPill.jobString>
 </LanguageData>

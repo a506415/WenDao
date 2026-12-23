@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 九重天劫 ===== -->
+  <GameConditionDef>
+    <defName>WD_NinefoldTribulation</defName>
+    <conditionClass>WenDao.GameCondition_NinefoldTribulation</conditionClass>
+    <label>ninefold tribulation</label>
+    <description>Heaven will not let a cultivator leave this world without a fight. Between waves of lightning there is time to breathe, heal and rebuild. Demons from beyond the sky are drawn to it.</description>
+    <endMessage>The sky clears.</endMessage>
+    <canBePermanent>true</canBePermanent>
+  </GameConditionDef>
+
+  <ThoughtDef>
+    <defName>WD_WitnessedAscension</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>one of us ascended</label>
+        <description>There really is something beyond the sky, and one of us has reached it.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>WD_Illusion</defName>
+    <durationDays>1.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>tribulation illusions</label>
+        <description>I saw everyone I have ever failed, standing in the lightning.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== 仙府遺澤 ===== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>WD_ImmortalAbode</defName>
+    <label>immortal's legacy</label>
+    <description>The spot where a cultivator left this world. Qi rises from it without end, and those who meditate here seem to hear someone explaining the hard parts. The names of the ascended are carved around its edge.</description>
+    <thingClass>WenDao.Building_ImmortalAbode</thingClass>
+    <graphicData>
+      <!-- 佔位貼圖：原版動物睡點 -->
+      <texPath>Things/Building/Misc/AnimalBed/AnimalSleepSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(1,0.9,0.5)</color>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <useHitPoints>false</useHitPoints>
+    <destroyable>false</destroyable>
+    <statBases>
+      <Flammability>0</Flammability>
+      <Beauty>40</Beauty>
+      <MarketValue>1</MarketValue>
+    </statBases>
+    <building>
+      <deconstructible>false</deconstructible>
+      <claimable>false</claimable>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="WenDao.CompProperties_CultivationSpot">
+        <efficiency>1.8</efficiency>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>8</glowRadius>
+        <glowColor>(255,235,160,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===== 天降之物 ===== -->
+  <ThingSetMakerDef>
+    <defName>WD_Treasure_Fallen</defName>
+    <root Class="ThingSetMaker_RandomOption">
+      <options>
+        <li>
+          <weight>3</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_Artifact_FlyingSword</li>
+                  <li>WD_Artifact_FireGourd</li>
+                  <li>WD_Artifact_MountainSeal</li>
+                </thingDefs>
+              </filter>
+              <countRange>1</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>3</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_Slip_Evergreen</li>
+                  <li>WD_Slip_BlazingFire</li>
+                  <li>WD_Slip_ThickEarth</li>
+                  <li>WD_Slip_ProfoundWater</li>
+                  <li>WD_Slip_MetalSword</li>
+                  <li>WD_Slip_BloodBurning</li>
+                </thingDefs>
+              </filter>
+              <countRange>1</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_Slip_ThunderSword</li>
+                  <li>WD_Slip_VajraBody</li>
+                </thingDefs>
+              </filter>
+              <countRange>1</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>3</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_Lingzhi</li>
+                </thingDefs>
+              </filter>
+              <countRange>5~12</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>3</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_SpiritStone</li>
+                </thingDefs>
+              </filter>
+              <countRange>60~150</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_SoulCondensingPill</li>
+                  <li>WD_LongevityPill</li>
+                </thingDefs>
+              </filter>
+              <countRange>1</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </root>
+  </ThingSetMakerDef>
+
+  <ThingSetMakerDef>
+    <defName>WD_Treasure_Blessing</defName>
+    <root Class="ThingSetMaker_Sum">
+      <options>
+        <li>
+          <chance>1</chance>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_SpiritStone</li>
+                </thingDefs>
+              </filter>
+              <countRange>50~100</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <chance>1</chance>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>WD_QiGatheringPill</li>
+                  <li>WD_EssencePill</li>
+                  <li>WD_HealingPill</li>
+                  <li>WD_ClearHeartPill</li>
+                </thingDefs>
+              </filter>
+              <countRange>2~4</countRange>
+              <qualityGenerator>Reward</qualityGenerator>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </root>
+  </ThingSetMakerDef>
+
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_FallenTreasure</defName>
+    <label>fallen treasure</label>
+    <workerClass>WenDao.IncidentWorker_Treasure</workerClass>
+    <baseChance>0.5</baseChance>
+    <earliestDay>20</earliestDay>
+    <minRefireDays>40</minRefireDays>
+    <letterLabel>Treasure from the sky</letterLabel>
+    <letterText>A streak of light splits the sky and comes down near the colony. Lying in the scorched earth:\n\n{0}</letterText>
+    <letterDef>PositiveEvent</letterDef>
+    <modExtensions>
+      <li Class="WenDao.TreasureExtension">
+        <treasure>WD_Treasure_Fallen</treasure>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- 仙緣：須有人飛升過才會發生 -->
+  <IncidentDef ParentName="WD_IncidentBase">
+    <defName>WD_ImmortalBlessing</defName>
+    <label>immortal's blessing</label>
+    <workerClass>WenDao.IncidentWorker_Treasure</workerClass>
+    <baseChance>2</baseChance>
+    <minRefireDays>20</minRefireDays>
+    <letterLabel>Gift from an immortal</letterLabel>
+    <letterText>For a moment the clouds part, and {1}, long since ascended, looks down on the old home. A gift drifts down:\n\n{0}</letterText>
+    <letterDef>PositiveEvent</letterDef>
+    <modExtensions>
+      <li Class="WenDao.TreasureExtension">
+        <treasure>WD_Treasure_Blessing</treasure>
+        <fromAscended>true</fromAscended>
+        <byElement>
+          <li>
+            <element>WD_Metal</element>
+            <thing>WD_Artifact_FlyingSword</thing>
+            <count>1</count>
+          </li>
+          <li>
+            <element>WD_Fire</element>
+            <thing>WD_Artifact_FireGourd</thing>
+            <count>1</count>
+          </li>
+          <li>
+            <element>WD_Earth</element>
+            <thing>WD_Artifact_MountainSeal</thing>
+            <count>1</count>
+          </li>
+          <li>
+            <element>WD_Wood</element>
+            <thing>WD_LongevityPill</thing>
+            <count>1</count>
+          </li>
+          <li>
+            <element>WD_Water</element>
+            <thing>WD_EssencePill</thing>
+            <count>5</count>
+          </li>
+          <li>
+            <element>WD_Wind</element>
+            <thing>WD_Lingzhi</thing>
+            <count>10</count>
+          </li>
+          <li>
+            <element>WD_Thunder</element>
+            <thing>WD_SoulCondensingPill</thing>
+            <count>1</count>
+          </li>
+          <li>
+            <element>WD_Ice</element>
+            <thing>WD_ClearHeartPill</thing>
+            <count>4</count>
+          </li>
+        </byElement>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===== 域外天魔 ===== -->
+  <FactionDef ParentName="FactionBase">
+    <defName>WD_Faction_Demons</defName>
+    <label>demons</label>
+    <description>Things from beyond the sky, and beasts that qi has twisted. They want whatever a cultivator is made of.</description>
+    <pawnSingular>demon</pawnSingular>
+    <pawnsPlural>demons</pawnsPlural>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <fixedName>Demons</fixedName>
+    <factionIconPath>World/WorldObjects/Expanding/Insects</factionIconPath>
+    <colorSpectrum>
+      <li>(0.45,0.2,0.55)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(100,100)</li>
+        <li>(10000,10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>1</commonality>
+        <options>
+          <WD_OuterDemon>1</WD_OuterDemon>
+        </options>
+      </li>
+    </pawnGroupMakers>
+    <humanlikeFaction>false</humanlikeFaction>
+    <hidden>true</hidden>
+    <autoFlee>false</autoFlee>
+    <canUseAvoidGrid>false</canUseAvoidGrid>
+    <techLevel>Animal</techLevel>
+    <animalsFleeDanger>false</animalsFleeDanger>
+    <permanentEnemy>true</permanentEnemy>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <allowedArrivalTemperatureRange>-200~200</allowedArrivalTemperatureRange>
+    <configurationListOrderPriority>1010</configurationListOrderPriority>
+  </FactionDef>
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>WD_OuterDemon</defName>
+    <label>outer demon</label>
+    <description>A shape that slipped in through the cracks a tribulation leaves in the sky. It feeds on cultivators, and settles for anyone else.</description>
+    <statBases>
+      <MoveSpeed>5.2</MoveSpeed>
+      <MarketValue>200</MarketValue>
+      <ComfyTemperatureMin>-200</ComfyTemperatureMin>
+      <ComfyTemperatureMax>200</ComfyTemperatureMax>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+      <Wildness>1</Wildness>
+      <ArmorRating_Sharp>0.2</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.1</ArmorRating_Blunt>
+    </statBases>
+    <race>
+      <body>QuadrupedAnimalWithPawsAndTail</body>
+      <predator>true</predator>
+      <baseBodySize>1.3</baseBodySize>
+      <baseHungerRate>0.1</baseHungerRate>
+      <baseHealthScale>1.2</baseHealthScale>
+      <maxPreyBodySize>3</maxPreyBodySize>
+      <foodType>CarnivoreAnimalStrict</foodType>
+      <useMeatFrom>Warg</useMeatFrom>
+      <trainability>None</trainability>
+      <manhunterOnTameFailChance>1</manhunterOnTameFailChance>
+      <manhunterOnDamageChance>1</manhunterOnDamageChance>
+      <lifeExpectancy>500</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Warg_Wounded</soundWounded>
+          <soundDeath>Pawn_Warg_Death</soundDeath>
+          <soundCall>Pawn_Warg_Call</soundCall>
+          <soundAngry>Pawn_Warg_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+      <soundMeleeHitPawn>Pawn_Melee_SmallScratch_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_SmallScratch_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_SmallScratch_Miss</soundMeleeMiss>
+      <soundEating>PredatorLarge_Eat</soundEating>
+    </race>
+    <butcherProducts>
+      <WD_BeastCore>1</WD_BeastCore>
+    </butcherProducts>
+    <tools>
+      <li>
+        <label>left claw</label>
+        <labelNoLocation>claw</labelNoLocation>
+        <capacities>
+          <li>Scratch</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>FrontLeftPaw</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>right claw</label>
+        <labelNoLocation>claw</labelNoLocation>
+        <capacities>
+          <li>Scratch</li>
+        </capacities>
+        <power>11</power>
+        <cooldownTime>1.6</cooldownTime>
+        <linkedBodyPartsGroup>FrontRightPaw</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>teeth</label>
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>14</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+    </tools>
+  </ThingDef>
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>WD_OuterDemon</defName>
+    <label>outer demon</label>
+    <race>WD_OuterDemon</race>
+    <combatPower>110</combatPower>
+    <canArriveManhunter>false</canArriveManhunter>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Animal/Warg/Warg</texPath>
+          <drawSize>2</drawSize>
+          <color>(90,40,120)</color>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/Animal/Warg/Dessicated_Warg</texPath>
+          <drawSize>2</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

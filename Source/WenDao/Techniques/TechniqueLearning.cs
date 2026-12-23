@@ -21,6 +21,10 @@ namespace WenDao
     {
         public Pawn reader;
         public float progress;
+        /// <summary>飛升者所留，讀畢不碎。</summary>
+        public bool everlasting;
+
+        public override string TransformLabel(string label) => everlasting ? (string)"WD_EverlastingSlip".Translate(label) : label;
 
         public TechniqueDef Technique => ((CompProperties_TechniqueSlip)props).technique;
 
@@ -33,6 +37,15 @@ namespace WenDao
             }
             float skill = pawn.skills?.GetSkill(SkillDefOf.Intellectual).Level ?? 0;
             progress += ticks / (Technique.studyDays * GenDate.TicksPerDay) * WenDaoTuningDef.Get.studySpeedBySkill.Evaluate(skill);
+        }
+
+        /// <summary>讀畢：一般玉簡碎裂，傳功玉簡等待下一位。</summary>
+        public void Finish()
+        {
+            reader = null;
+            progress = 0f;
+            if (!everlasting)
+                parent.Destroy();
         }
 
         public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
@@ -62,6 +75,7 @@ namespace WenDao
             base.PostExposeData();
             Scribe_References.Look(ref reader, "reader");
             Scribe_Values.Look(ref progress, "progress");
+            Scribe_Values.Look(ref everlasting, "everlasting");
         }
     }
 
@@ -93,7 +107,7 @@ namespace WenDao
                 if (Slip.progress >= 1f)
                 {
                     TechniqueDef t = Slip.Technique;
-                    TargetThingA.Destroy();
+                    Slip.Finish();
                     TechniqueUtility.Learn(pawn, t);
                     EndJobWith(JobCondition.Succeeded);
                 }

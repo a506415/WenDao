@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -7,7 +9,8 @@ namespace WenDao
     /// <summary>到蒲團上打坐，偏好靈氣較濃的蒲團。</summary>
     public class WorkGiver_CultivateOnCushion : WorkGiver_Scanner
     {
-        public override ThingRequest PotentialWorkThingRequest => ThingRequest.ForDef(WD_DefOf.WD_MeditationCushion);
+        public override IEnumerable<Thing> PotentialWorkThingsGlobal(Pawn pawn) => pawn.Map.listerThings.ThingsOfDef(WD_DefOf.WD_MeditationCushion)
+            .Concat(pawn.Map.listerThings.ThingsOfDef(WD_DefOf.WD_ImmortalAbode));
 
         public override PathEndMode PathEndMode => PathEndMode.OnCell;
 
@@ -20,7 +23,12 @@ namespace WenDao
 
         public override float GetPriority(Pawn pawn, TargetInfo t)
         {
-            return MapComponent_SpiritQi.For(t.Map)?.QiAt(t.Cell) ?? 0f;
+            float gain = (MapComponent_SpiritQi.For(t.Map)?.QiAt(t.Cell) ?? 0f) * CultivationUtility.SpotEfficiency(t.Thing);
+            Pawn partner = BondUtility.PartnerOf(pawn);
+            // 道侶正在打坐時，優先坐到身旁
+            if (partner != null && partner.Map == t.Map && partner.CurJobDef == WD_DefOf.WD_Cultivate && BondUtility.Beside(t.Cell, partner))
+                gain *= 1f + WenDaoTuningDef.Get.dualBonus;
+            return gain;
         }
 
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)

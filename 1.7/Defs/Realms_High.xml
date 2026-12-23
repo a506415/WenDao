@@ -88,6 +88,25 @@
     </stageCosts>
   </WenDao.CultivationRealmDef>
 
+  <!-- 渡劫：只待引動九重天劫。小階只供繼續積蓄，不影響飛升。 -->
+  <WenDao.CultivationRealmDef>
+    <defName>WD_Transcendence</defName>
+    <label>Transcendence</label>
+    <order>6</order>
+    <zhenyuanMax>900</zhenyuanMax>
+    <lifespanYears>2000</lifespanYears>
+    <raidPoints>1000~1000</raidPoints>
+    <delaysAgeing>true</delaysAgeing>
+    <guardAbsorb>0.75</guardAbsorb>
+    <ascends>true</ascends>
+    <stageLabels>
+      <li>awaiting heaven</li>
+    </stageLabels>
+    <stageCosts>
+      <li>1500</li>
+    </stageCosts>
+  </WenDao.CultivationRealmDef>
+
   <!-- ===== 殘魂與奪舍 ===== -->
   <ThingDef ParentName="ResourceBase">
     <defName>WD_RemnantSoul</defName>

@@ -119,7 +119,7 @@ namespace WenDao
                 defaultIconColor = WD_DefOf.WD_Slip_Breathing.uiIconColor,
                 action = () => Find.WindowStack.Add(new FloatMenu(MenuOptions(c).ToList()))
             };
-            foreach (Gizmo g in CompArtifact.Gizmos(c))
+            foreach (Gizmo g in CompArtifact.Gizmos(c).Concat(AscensionUtility.Gizmos(c)))
                 yield return g;
         }
 

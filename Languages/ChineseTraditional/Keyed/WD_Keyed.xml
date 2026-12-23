@@ -185,4 +185,44 @@
   <WD_ArtifactCostDesc>每次出手消耗的真元；真元不足時只能當近戰武器使用。</WD_ArtifactCostDesc>
   <WD_LetterArtifactLostLabel>本命法寶被毀：{0}</WD_LetterArtifactLostLabel>
   <WD_LetterArtifactLost>{0} 的本命法寶{1}被毀，心神重創。</WD_LetterArtifactLost>
+
+  <!-- 渡劫、飛升、秘境 -->
+  <WD_AscensionDeadline>天劫自行降臨：{0}後</WD_AscensionDeadline>
+  <WD_LetterAscensionSoonLabel>天劫將至：{0}</WD_LetterAscensionSoonLabel>
+  <WD_LetterAscensionSoon>{0} 遲遲未引動天劫。再過{1}，九重天劫將自行降臨，且更為猛烈。</WD_LetterAscensionSoon>
+  <WD_InvokeTribulation>引動天劫</WD_InvokeTribulation>
+  <WD_InvokeTribulationDesc>主動引來九重天劫。全部撐過即可飛升；若身死，則身死道消。拖延過久，天劫會自行降臨且更強。</WD_InvokeTribulationDesc>
+  <WD_InvokeTribulationConfirm>要讓 {0} 引動九重天劫嗎？\n\n共 {1} 重，歷時約三日，其間將有域外天魔來襲。若 {0} 身死或離開此地，將身死道消，不留屍身。\n\n無論成敗，{0} 都會離開殖民地。</WD_InvokeTribulationConfirm>
+  <WD_InvokeOnlyAtHome>須身在自己的殖民地</WD_InvokeOnlyAtHome>
+  <WD_LetterNinefoldLabel>九重天劫：{0}</WD_LetterNinefoldLabel>
+  <WD_LetterNinefold>{0} 引動了九重天劫！\n\n共 {1} 重，每重相隔約 {2} 小時。落雷時 {0} 會原地硬撐，其他人務必遠離；兩重之間可自由行動，應把握時間療傷、回復真元。避雷陣能削弱雷劫。\n\n域外天魔將循劫雲而來，請準備守城。</WD_LetterNinefold>
+  <WD_LetterNinefoldOverdue>天道失去了耐心，九重天劫自行降在 {0} 頭上，比主動引動時更為猛烈！\n\n共 {1} 重，每重相隔約 {2} 小時。落雷時其他人務必遠離，兩重之間應把握時間療傷。\n\n域外天魔將循劫雲而來，請準備守城。</WD_LetterNinefoldOverdue>
+  <WD_NinefoldWave>第 {0} 重天劫降下（共 {1} 重）。</WD_NinefoldWave>
+  <WD_NinefoldDemons>域外天魔來襲！</WD_NinefoldDemons>
+  <WD_NinefoldIllusion>心魔幻境籠罩全境！</WD_NinefoldIllusion>
+  <WD_NinefoldProgress>第 {0} / {1} 重，已落雷 {2} / {3}</WD_NinefoldProgress>
+  <WD_NinefoldNext>下一重：{0}後</WD_NinefoldNext>
+  <WD_LetterAscendedLabel>{0} 飛升！</WD_LetterAscendedLabel>
+  <WD_LetterAscended>最後一道天雷落下，{0} 仍立於原地。天門洞開，{0} 回望眾人一眼，踏入光中，離開了此界。\n\n原地化為仙府遺澤，全境靈氣上升，在此打坐事半功倍；並留下一枚讀畢不碎的傳功玉簡（{1}）。此後，或許仍有仙緣自天外降下。</WD_LetterAscended>
+  <WD_LetterPerishedLabel>{0} 身死道消</WD_LetterPerishedLabel>
+  <WD_LetterPerished>{0} 沒能撐過九重天劫，形神俱滅，只餘些許隨身之物。</WD_LetterPerished>
+  <WD_AscendedEntry>飛升者：{0}（{1}）</WD_AscendedEntry>
+  <WD_EverlastingSlip>傳功{0}</WD_EverlastingSlip>
+  <WD_LetterBlessingGuided>{0} 於恍惚間得其指點，修為精進。</WD_LetterBlessingGuided>
+  <WD_MarrowNoEffect>{0} 服下洗髓丹，靈根毫無變化。</WD_MarrowNoEffect>
+  <WD_MarrowCleansed>{0} 洗髓成功，如今是{1}（{2}）。</WD_MarrowCleansed>
+  <WD_LetterRealmClosingLabel>秘境即將閉合</WD_LetterRealmClosingLabel>
+  <WD_LetterRealmClosing>秘境將在{0}後閉合。未隨身攜帶的東西都會留在裡面，請盡快收拾。</WD_LetterRealmClosing>
+  <WD_LetterRealmClosedLabel>秘境閉合</WD_LetterRealmClosedLabel>
+  <WD_LetterRealmClosed>縫隙合攏，眾人被一股柔和的力量推回原來的世界。</WD_LetterRealmClosed>
+
+  <!-- 師徒、道侶與開局 -->
+  <WD_BecameDisciple>{0} 拜 {1} 為師。</WD_BecameDisciple>
+  <WD_MasterLegacy>{0} 遺下{1}的玉簡，留予弟子 {2}。</WD_MasterLegacy>
+  <WD_FallenSectSummary>最年長者為築基師尊，其餘為其練氣弟子。</WD_FallenSectSummary>
+  <WD_FallenSectStart>山門已不在了。\n\n師尊還在，兩名弟子還在，道統就還在。蒲團、測靈盤、幾十枚靈石、一部青木功法的玉簡，這便是整個宗門。\n\n此地無人認得你們。這是好事。</WD_FallenSectStart>
+  <WD_LetterAidLabel>{0}求援</WD_LetterAidLabel>
+  <WD_LetterAid>{0}遭妖人圍攻，請你派一名修士馳援。須連戰三陣，一陣難過一陣：勝得越多，謝禮與好感越多；每敗一陣便多一道傷，但不至於喪命。\n\n馳援者將離開 {1} 天。</WD_LetterAid>
+  <WD_LetterAidResultLabel>{0} 馳援歸來</WD_LetterAidResultLabel>
+  <WD_LetterAidResult>{0} 自{1}歸來，{3} 陣中勝了 {2} 陣，帶回靈石 {4} 枚。</WD_LetterAidResult>
 </LanguageData>

@@ -48,7 +48,9 @@ namespace WenDao
                     EndJobWith(JobCondition.Succeeded);
                     return;
                 }
-                float gain = CultivationUtility.GainPerHour(pawn, pawn.Position, Efficiency) * Interval / 2500f;
+                float gain = CultivationUtility.GainPerHour(pawn, pawn.Position, Efficiency) * BondUtility.CultivationFactor(pawn) * Interval / 2500f;
+                if (BondUtility.DualPartner(pawn) != null)
+                    pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(WD_DefOf.WD_DualCultivation);
                 Spot.Thing?.TryGetComp<CompRefuelable>()?.ConsumeFuel(WenDaoTuningDef.Get.cushionStonesPerHour * Interval / GenDate.TicksPerHour);
                 c.AddCultivation(gain);
                 c.AddTechniqueProgress(gain);
@@ -73,7 +75,7 @@ namespace WenDao
             string report = base.GetReport();
             if (pawn.Map == null)
                 return report;
-            float perHour = CultivationUtility.GainPerHour(pawn, SpotCell, Efficiency);
+            float perHour = CultivationUtility.GainPerHour(pawn, SpotCell, Efficiency) * BondUtility.CultivationFactor(pawn);
             return report + " " + "WD_GainPerHour".Translate(perHour.ToString("0.00"));
         }
     }

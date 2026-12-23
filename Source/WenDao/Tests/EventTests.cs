@@ -67,12 +67,13 @@ namespace WenDao.Tests
             Choose(letter, 0);
             Check(p.Spawned && p.IsColonist && p.GetCultivation()?.Main != null, "disciple did not join");
             Check(Find.Storyteller.incidentQueue.Count > 0, "no hunters queued");
-            for (int i = 0; i < 13000; i++) // 測試中說書人停用，佇列須自行推進
+            // 測試中說書人停用，佇列須自行推進；追兵得手後會離開，見到人就算數
+            for (int i = 0; i < 13000 && TestMap.mapPawns.SpawnedPawnsInFaction(letter.hunters).Count == 0; i++)
             {
                 Tick(1);
                 Find.Storyteller.incidentQueue.IncidentQueueTick();
             }
-            Check(TestMap.mapPawns.SpawnedPawnsInFaction(letter.hunters).Count > 0 || TestMap.listerThings.ThingsInGroup(ThingRequestGroup.Corpse).Any(t => ((Corpse)t).InnerPawn.Faction == letter.hunters), "hunters never came");
+            Check(TestMap.mapPawns.SpawnedPawnsInFaction(letter.hunters).Count > 0, "hunters never came");
             Find.Storyteller.incidentQueue.Clear();
             foreach (Pawn h in TestMap.mapPawns.SpawnedPawnsInFaction(letter.hunters).ToList())
                 Dismiss(h);

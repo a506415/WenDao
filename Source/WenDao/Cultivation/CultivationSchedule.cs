@@ -29,7 +29,7 @@ namespace WenDao
                 return study.JobOnThing(pawn, slip);
             var onCushion = (WorkGiver_CultivateOnCushion)WD_DefOf.WD_CultivateOnCushion.Worker;
             Thing cushion = GenClosest.ClosestThing_Global_Reachable(pawn.Position, pawn.Map,
-                pawn.Map.listerThings.ThingsMatching(onCushion.PotentialWorkThingRequest), onCushion.PathEndMode, TraverseParms.For(pawn),
+                onCushion.PotentialWorkThingsGlobal(pawn), onCushion.PathEndMode, TraverseParms.For(pawn),
                 9999f, t => onCushion.HasJobOnThing(pawn, t), t => onCushion.GetPriority(pawn, t));
             return cushion != null ? onCushion.JobOnThing(pawn, cushion) : WD_DefOf.WD_CultivateOnGround.Worker.NonScanJob(pawn);
         }

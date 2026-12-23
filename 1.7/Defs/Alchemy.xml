@@ -906,17 +906,17 @@
       <li>
         <filter>
           <thingDefs>
-            <li>WD_SpiritStone</li>
+            <li>WD_BeastCore</li>
           </thingDefs>
         </filter>
-        <count>20</count>
+        <count>3</count>
       </li>
     </ingredients>
     <fixedIngredientFilter>
       <thingDefs>
         <li>WD_SpiritHerb</li>
         <li>WD_Lingzhi</li>
-        <li>WD_SpiritStone</li>
+        <li>WD_BeastCore</li>
       </thingDefs>
     </fixedIngredientFilter>
     <products>
@@ -949,5 +949,91 @@
       </li>
     </modExtensions>
   </HediffDef>
+
+  <ThingDef ParentName="WD_ElixirBase">
+    <defName>WD_MarrowPill</defName>
+    <label>marrow-cleansing pill</label>
+    <description>Washes the impurities out of a spirit root. If it works, the root loses one element and rises one grade. It cannot give a root to someone born without one, and it is hard on the body.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/Penoxycyline</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(0.95,0.95,0.8)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>2500</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="WenDao.IngestionOutcomeDoer_ElixirMarrow">
+          <chance>0.5</chance>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>2007</listOrder>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="WenDao.ElixirExtension">
+        <toxicity>0.5</toxicity>
+        <explodeChance>0.5</explodeChance>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>WD_Make_MarrowPill</defName>
+    <label>refine marrow-cleansing pill</label>
+    <description>Refine marrow-cleansing pill.</description>
+    <jobString>Refining marrow-cleansing pill.</jobString>
+    <workAmount>8000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <recipeUsers>
+      <li>WD_AlchemyFurnace</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_BeastCore</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_Lingzhi</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_SpiritHerb</li>
+          </thingDefs>
+        </filter>
+        <count>30</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WD_BeastCore</li>
+        <li>WD_Lingzhi</li>
+        <li>WD_SpiritHerb</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <WD_MarrowPill>1</WD_MarrowPill>
+    </products>
+    <skillRequirements>
+      <Medicine>12</Medicine>
+    </skillRequirements>
+  </RecipeDef>
 
 </Defs>

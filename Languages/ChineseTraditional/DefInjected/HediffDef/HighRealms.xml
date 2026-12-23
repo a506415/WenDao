@@ -7,4 +7,9 @@
   <WD_InnerDemon.stages.stirring.label>萌動</WD_InnerDemon.stages.stirring.label>
   <WD_InnerDemon.stages.rooted.label>生根</WD_InnerDemon.stages.rooted.label>
   <WD_InnerDemon.stages.raging.label>熾盛</WD_InnerDemon.stages.raging.label>
+  <WD_DemonBeast.label>妖化</WD_DemonBeast.label>
+  <WD_DemonBeast.description>靈氣聚於此獸體內，令其生變。久居靈氣濃郁處會越發強大，死後留下妖丹。若能馴服，便是得力的靈獸。</WD_DemonBeast.description>
+  <WD_DemonBeast.stages.awakened.label>初開靈智</WD_DemonBeast.stages.awakened.label>
+  <WD_DemonBeast.stages.cunning.label>通靈</WD_DemonBeast.stages.cunning.label>
+  <WD_DemonBeast.stages.great_demon.label>大妖</WD_DemonBeast.stages.great_demon.label>
 </LanguageData>

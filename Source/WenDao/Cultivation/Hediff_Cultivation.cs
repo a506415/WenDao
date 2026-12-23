@@ -32,6 +32,10 @@ namespace WenDao
         public TechniqueDef mainTechnique;
         private HediffStage techniqueStage;
 
+        /// <summary>渡劫期修士引劫的期限；過期則天劫自行降臨。</summary>
+        public int ascensionTick = -1;
+        private bool ascensionWarned;
+
         /// <summary>本命法寶。</summary>
         public Thing lifeArtifact;
 
@@ -198,7 +202,9 @@ namespace WenDao
                 sb.AppendLine("WD_ZhenyuanCapacity".Translate(ZhenyuanMax.ToString("0")));
                 sb.AppendLine(TechniquesDesc());
                 sb.AppendLine("WD_LifespanRemaining".Translate(LifespanRemainingYears.ToString("0.#"), realm.lifespanYears.ToString("0"), lifespanLost.ToString("0.#")));
-                if (AtBottleneck)
+                if (realm.ascends && ascensionTick > 0)
+                    sb.AppendLine("WD_AscensionDeadline".Translate(System.Math.Max(0, ascensionTick - Find.TickManager.TicksGame).ToStringTicksToPeriod()));
+                else if (AtBottleneck)
                     sb.AppendLine((CanAttemptBreakthrough ? "WD_BottleneckDesc" : "WD_BottleneckNoNextRealm").Translate());
                 return sb.ToString().TrimEndNewlines();
             }
@@ -235,6 +241,27 @@ namespace WenDao
             {
                 ticksSinceLifespanCheck = 0;
                 CheckLifespan();
+                CheckAscension();
+            }
+        }
+
+        public override void Notify_PawnDied(DamageInfo? dinfo, Hediff culprit = null)
+        {
+            base.Notify_PawnDied(dinfo, culprit);
+            BondUtility.Notify_Died(pawn);
+        }
+
+        private void CheckAscension()
+        {
+            if (pawn.Dead || ascensionTick < 0 || !realm.ascends || !AscensionUtility.CanStart(pawn))
+                return;
+            int left = ascensionTick - Find.TickManager.TicksGame;
+            if (left <= 0)
+                AscensionUtility.Start(pawn, true);
+            else if (!ascensionWarned && left < 5 * GenDate.TicksPerDay)
+            {
+                ascensionWarned = true;
+                Find.LetterStack.ReceiveLetter("WD_LetterAscensionSoonLabel".Translate(pawn.LabelShort), "WD_LetterAscensionSoon".Translate(pawn.LabelShort, left.ToStringTicksToPeriod()), LetterDefOf.NegativeEvent, pawn);
             }
         }
 
@@ -344,6 +371,8 @@ namespace WenDao
             progress = 0f;
             insight = 0f;
             lifespanWarned = false;
+            if (realm.ascends)
+                ascensionTick = Find.TickManager.TicksGame + (int)(WenDaoTuningDef.Get.ascensionGraceDays * GenDate.TicksPerDay);
             Notify_TechniquesChanged();
             return true;
         }
@@ -379,6 +408,8 @@ namespace WenDao
             Scribe_Values.Look(ref longevityTaken, "longevityTaken");
             Scribe_Collections.Look(ref techniques, "techniques", LookMode.Deep);
             Scribe_Defs.Look(ref mainTechnique, "mainTechnique");
+            Scribe_Values.Look(ref ascensionTick, "ascensionTick", -1);
+            Scribe_Values.Look(ref ascensionWarned, "ascensionWarned");
             Scribe_References.Look(ref lifeArtifact, "lifeArtifact");
             // CurStage 在 PostLoadInit 之前就會被讀取；舊存檔沒有此節點，須立即補上。
             if (techniques == null)

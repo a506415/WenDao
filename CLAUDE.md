@@ -52,7 +52,7 @@ docs/DESIGN.md
 ## 工作流程
 
 - 建置：`dotnet build Source/WenDao/WenDao.csproj -c Release`，輸出到 `1.7/Assemblies/`。
-- 自動測試：`pwsh tools/test.ps1`（`-Filter Array` 只跑名稱符合該正規表示式的項目）；View 開頭的項目會截圖到 `%TEMP%\WenDaoTest\Screenshots`。約一分鐘：建 Debug → 用獨立存檔資料夾與埠 8766 開測試實例 → 逐項執行 `Tests/` 裡的 debug action → 存讀檔驗證 → 還原 Release 建置。載入時任何非原版的 warning／error 也算失敗。新功能要同時加測試，全數通過才 commit。
+- 自動測試：`pwsh tools/test.ps1`（`-Filter Array` 只跑名稱符合該正規表示式的項目；同時開 3 個測試實例分攤，埠 8766 起）；長時間模擬以 `-Filter '^Sim'` 另跑（六種環境、渡劫存活率、宗門對海盜戰力），用 `Log.Message("[WenDao report] …")` 輸出量測結果；測試進行中不要改 `Source/`、`1.7/Defs/`；View 開頭的項目會截圖到 `%TEMP%\WenDaoTest\Screenshots`。約一分鐘：建 Debug → 用獨立存檔資料夾與埠 8766 開測試實例 → 逐項執行 `Tests/` 裡的 debug action → 存讀檔驗證 → 還原 Release 建置。載入時任何非原版的 warning／error 也算失敗。新功能要同時加測試，全數通過才 commit。
 - 寫測試：在 `Tests.cs` 加一個無參數、`[DebugAction("WenDao Tests", …)]` 的靜態方法，失敗就丟例外；推進時間用 `TestKit.Tick`。
 - 使用者負責：設計決定、手感與平衡，以及每個里程碑的實際遊玩確認。回報後讀 `Player.log` 搜尋 `WenDao`、`WD_`、`Exception`、`Could not`、`XML error`。Def 錯誤與缺翻譯都算 bug。
 - 原版繁中翻譯本身就有約 276 個 translation errors（只開 Core 也一樣），不是本 mod 造成；判斷是否為我們的問題要看錯誤內容是否涉及 `WD_` 或本 mod 的檔案。
@@ -80,7 +80,13 @@ docs/DESIGN.md
 - [ ] Phase 2 世界
   - [x] 功法：7 部（黃階 4、玄階 3）、層數、主修與輔修、靈根契合、玉簡研讀與口傳、法術改由功法傳授、異域商人販售玉簡——自動測試與舊存檔載入通過（2026-12-23），待使用者遊玩確認
   - [x] 派系與靈石經濟：青木宗、天劍宗、散修盟、血煞教，宗門商隊與據點貨單，蒲團靈石加速，舊存檔自動補上派系——自動測試與舊存檔載入通過（2026-12-23），待使用者遊玩確認
-  - [ ] 敵方修士（AI 施法、敵修掉落玉簡）、raid points patch
-  - [ ] 宗門收徒、宗門事件、魔道擄人與採補（設計提到，未排入）
+  - [x] 敵方修士（AI 施法、敵修掉落玉簡）、raid points patch——自動測試通過（2026-12-23）
+  - [x] 宗門收徒、大比、求援、逃難弟子、靈氣潮汐與靈脈變動——自動測試通過（2026-12-23）；魔道採補未做
+- [x] Phase 3 深化：元嬰與化神、心魔與走火入魔、殘魂奪舍、護體罡氣、悟道分支、地階與天階功法、煉器與法寶——自動測試通過（2026-12-23），待使用者遊玩確認；境界壓制只影響傷害、不影響命中
+- [x] Phase 4 終局：渡劫期與九重天劫、飛升、仙府遺澤、傳功玉簡、仙緣、天降異寶、秘境——自動測試通過（2026-12-23），待使用者遊玩確認
+- [ ] Phase 5 打磨
+  - [x] 妖獸、獸潮、妖丹、靈獸、洗髓丹；傳道、師徒、道侶雙修、開局劇本「落魄宗門」——自動測試通過（2026-12-23），待使用者遊玩確認
+  - [ ] 使用者手感測試後的數值平衡
+  - [ ] 自製貼圖、Workshop 發布（由使用者決定時機）
 - 測試備忘：存檔欄位新增後，要在 `Save 1/2` 加「舊存檔沒有該節點」的情況；`Hediff.CurStage` 等會在 PostLoadInit 之前被讀取，集合欄位須在 `Scribe_Collections.Look` 後立即補上。
 - 測試備忘：測試產生的派系小人要用 `TestKit.Dismiss` 送走（可能是派系領袖）；原版事件需要至少一名殖民者在場。

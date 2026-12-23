@@ -24,7 +24,7 @@ namespace WenDao
                 return null;
             return map.gameConditionManager.ActiveConditions
                 .OfType<GameCondition_HeavenlyTribulation>()
-                .FirstOrDefault(t => t.target == pawn);
+                .FirstOrDefault(t => t.target == pawn && t.Enduring);
         }
 
         public static bool IsBusyBreakingThrough(Pawn pawn)
@@ -41,7 +41,8 @@ namespace WenDao
             WenDaoTuningDef t = WenDaoTuningDef.Get;
             float forcedFactor = c.InsightFull ? 1f : Mathf.Lerp(t.forcedChanceMin, 1f, c.InsightPct);
             float chance = c.realm.breakthroughChance * forcedFactor * RootFactor(c) + t.guardBonus * Mathf.Clamp01(guardedFraction) + AidBonus(c) + TechniqueUtility.BreakthroughBonus(c)
-                           - InnerDemonUtility.BreakthroughPenalty(c.pawn, guardedFraction);
+                           - InnerDemonUtility.BreakthroughPenalty(c.pawn, guardedFraction)
+                           - (c.pawn.health.hediffSet.HasHediff(WD_DefOf.WD_DaoHeartShaken) ? t.daoHeartPenalty : 0f);
             return Mathf.Clamp(chance, t.breakthroughChanceRange.min, t.breakthroughChanceRange.max);
         }
 
@@ -103,6 +104,8 @@ namespace WenDao
             float chance = SuccessChance(c, guardedFraction);
             float guardBonus = GuardBonus(c, guardedFraction);
             ConsumeAids(c);
+            if (pawn.health.hediffSet.GetFirstHediffOfDef(WD_DefOf.WD_DaoHeartShaken) is Hediff shaken)
+                pawn.health.RemoveHediff(shaken);
             if (!Rand.Chance(chance))
             {
                 Fail(pawn, "WD_FailReasonRoll".Translate(chance.ToStringPercent(), guardBonus.ToStringPercent()));

@@ -13,4 +13,20 @@
   <WD_QiVeinWithers.label>靈脈枯竭</WD_QiVeinWithers.label>
   <WD_QiVeinWithers.letterLabel>靈脈枯竭</WD_QiVeinWithers.letterLabel>
   <WD_QiVeinWithers.letterText>地底一處靈脈正在枯竭。此地周圍的靈氣將逐漸稀薄，不會恢復。</WD_QiVeinWithers.letterText>
+  <WD_FallenTreasure.label>天降異寶</WD_FallenTreasure.label>
+  <WD_FallenTreasure.letterLabel>天降異寶</WD_FallenTreasure.letterLabel>
+  <WD_FallenTreasure.letterText>一道流光劃破天際，落在殖民地附近。焦土之中靜靜躺著：\n\n{0}</WD_FallenTreasure.letterText>
+  <WD_ImmortalBlessing.label>仙緣</WD_ImmortalBlessing.label>
+  <WD_ImmortalBlessing.letterLabel>飛升者降下仙緣</WD_ImmortalBlessing.letterLabel>
+  <WD_ImmortalBlessing.letterText>雲層忽開，早已飛升的 {1} 朝故里望了一眼。一份贈禮飄然落下：\n\n{0}</WD_ImmortalBlessing.letterText>
+  <WD_SecretRealm.label>秘境現世</WD_SecretRealm.label>
+  <WD_SecretRealm.letterLabel>秘境現世</WD_SecretRealm.letterLabel>
+  <WD_SecretRealm.letterText>附近天地間裂開一道縫隙，其後是某位早已坐化的前輩洞府：無人採過的靈藥、無人讀過的典籍，以及修行了數百年的妖獸。\n\n入口將開啟 {0} 天。一旦有人踏入，{1} 小時後秘境便會閉合，將所有人送出。</WD_SecretRealm.letterText>
+  <WD_BeastTurns.label>野獸妖化</WD_BeastTurns.label>
+  <WD_BeastTurns.letterLabel>野獸妖化</WD_BeastTurns.letterLabel>
+  <WD_BeastTurns.letterText>一頭{0}久居靈氣濃郁之地，已然生變。牠比同類更強壯、更耐打，而且還會繼續成長。\n\n可獵殺取其妖丹，也可馴為靈獸。</WD_BeastTurns.letterText>
+  <WD_BeastTide.label>獸潮</WD_BeastTide.label>
+  <WD_BeastTide.letterLabel>獸潮來襲</WD_BeastTide.letterLabel>
+  <WD_BeastTide.letterText>此地靈氣引來一群妖獸：{0} x{1}。牠們餓得發狂，正衝向殖民地。</WD_BeastTide.letterText>
+  <WD_SectAid.label>宗門求援</WD_SectAid.label>
 </LanguageData>

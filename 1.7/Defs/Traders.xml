@@ -82,6 +82,18 @@
         </thingDefs>
         <countRange>0</countRange>
       </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_BeastCore</li>
+        </thingDefs>
+        <countRange>0~4</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_MarrowPill</li>
+        </thingDefs>
+        <countRange>0</countRange>
+      </li>
     </stockGenerators>
   </TraderKindDef>
 
@@ -147,6 +159,8 @@
         <thingDefs>
           <li>WD_ClearHeartPill</li>
           <li>WD_SoulCondensingPill</li>
+          <li>WD_MarrowPill</li>
+          <li>WD_BeastCore</li>
         </thingDefs>
         <countRange>0</countRange>
       </li>
@@ -217,6 +231,8 @@
         <thingDefs>
           <li>WD_ClearHeartPill</li>
           <li>WD_SoulCondensingPill</li>
+          <li>WD_MarrowPill</li>
+          <li>WD_BeastCore</li>
         </thingDefs>
         <countRange>0</countRange>
       </li>

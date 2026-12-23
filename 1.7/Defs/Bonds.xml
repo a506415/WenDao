@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 師徒 ===== -->
+  <PawnRelationDef>
+    <defName>WD_Master</defName>
+    <label>master</label>
+    <importance>140</importance>
+    <diedThought>WD_MyMasterDied</diedThought>
+    <opinionOffset>25</opinionOffset>
+    <implied>false</implied>
+  </PawnRelationDef>
+  <PawnRelationDef>
+    <workerClass>WenDao.PawnRelationWorker_Disciple</workerClass>
+    <defName>WD_Disciple</defName>
+    <label>disciple</label>
+    <importance>135</importance>
+    <diedThought>WD_MyDiscipleDied</diedThought>
+    <opinionOffset>15</opinionOffset>
+    <implied>true</implied>
+  </PawnRelationDef>
+  <ThoughtDef ParentName="DeathMemoryFamily">
+    <defName>WD_MyMasterDied</defName>
+    <stages>
+      <li>
+        <label>my master {0} died</label>
+        <description>Everything I know of the way, my master taught me. Who do I ask now?</description>
+        <baseMoodEffect>-14</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef ParentName="DeathMemoryFamily">
+    <defName>WD_MyDiscipleDied</defName>
+    <stages>
+      <li>
+        <label>my disciple {0} died</label>
+        <description>They were supposed to go further than I ever did.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>WD_MasterAscended</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>my master ascended</label>
+        <description>My master is up there now. I am glad, and I have never felt so alone.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>WD_DualCultivation</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>cultivated together</label>
+        <description>We sat side by side, and our breathing fell into step.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <HediffDef>
+    <defName>WD_DaoHeartShaken</defName>
+    <label>shaken dao heart</label>
+    <description>Their partner on the path is gone, and with them some of the will to walk it. The next breakthrough attempt is less likely to succeed.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.6, 0.8)</defaultLabelColor>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+  </HediffDef>
+
+  <!-- ===== 傳道 ===== -->
+  <WorkTypeDef>
+    <defName>WD_Teaching</defName>
+    <labelShort>teach dao</labelShort>
+    <pawnLabel>dao teacher</pawnLabel>
+    <gerundLabel>teaching the dao</gerundLabel>
+    <description>Lecture from a lecture stand while people of a lower realm meditate nearby. Only cultivators can do this work.</description>
+    <verb>Teach the dao</verb>
+    <naturalPriority>95</naturalPriority>
+    <relevantSkills>
+      <li>Social</li>
+    </relevantSkills>
+    <workTags>
+      <li>Social</li>
+      <li>AllWork</li>
+    </workTags>
+  </WorkTypeDef>
+  <WorkGiverDef>
+    <defName>WD_Lecture</defName>
+    <label>lecture on the dao</label>
+    <giverClass>WenDao.WorkGiver_Lecture</giverClass>
+    <workType>WD_Teaching</workType>
+    <verb>lecture at</verb>
+    <gerund>lecturing at</gerund>
+    <priorityInType>100</priorityInType>
+    <requiredCapacities>
+      <li>Talking</li>
+    </requiredCapacities>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+  <JobDef>
+    <defName>WD_Lecture</defName>
+    <driverClass>WenDao.JobDriver_Lecture</driverClass>
+    <reportString>lecturing on the dao.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>WD_LectureStand</defName>
+    <label>lecture stand</label>
+    <description>A stand for explaining the dao. While someone of a higher realm lectures here, those meditating in the same room within 9 cells cultivate faster, and take the lecturer as their master the first time.</description>
+    <graphicData>
+      <!-- 佔位貼圖：原版西洋棋桌 -->
+      <texPath>Things/Building/Joy/ChessTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.75,0.6,0.4)</color>
+    </graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <specialDisplayRadius>9</specialDisplayRadius>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>8</Mass>
+      <Flammability>1</Flammability>
+      <Beauty>3</Beauty>
+    </statBases>
+    <stuffCategories>
+      <li>Woody</li>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>50</costStuffCount>
+    <designationCategory>Misc</designationCategory>
+  </ThingDef>
+
+  <!-- ===== 開局劇本 ===== -->
+  <ScenPartDef>
+    <defName>WD_FallenSect</defName>
+    <label>fallen sect</label>
+    <category>Misc</category>
+    <scenPartClass>WenDao.ScenPart_FallenSect</scenPartClass>
+    <selectionWeight>0</selectionWeight>
+    <maxUses>1</maxUses>
+  </ScenPartDef>
+  <ScenarioDef ParentName="ScenarioBase">
+    <defName>WD_FallenSect</defName>
+    <label>Fallen Sect</label>
+    <description>Your sect once had a mountain to itself. Then it had enemies. The three of you slipped out through the back gate with what you could carry, and did not stop walking until nobody knew the sect's name.\n\nThe oldest of the three is the master.</description>
+    <scenario>
+      <summary>A Foundation Establishment master and two Qi Refining disciples start over with very little.</summary>
+      <parts>
+        <li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+          <def>ConfigPage_ConfigureStartingPawns</def>
+          <pawnCount>3</pawnCount>
+          <pawnChoiceCount>8</pawnChoiceCount>
+        </li>
+        <li Class="ScenPart_PlayerPawnsArriveMethod">
+          <def>PlayerPawnsArriveMethod</def>
+          <method>Standing</method>
+          <visible>false</visible>
+        </li>
+        <li Class="WenDao.ScenPart_FallenSect">
+          <def>WD_FallenSect</def>
+          <masterRealm>WD_FoundationEstablishment</masterRealm>
+          <discipleRealm>WD_QiRefining</discipleRealm>
+          <masterMinRoot>WD_ThreeRoot</masterMinRoot>
+          <discipleMinRoot>WD_FourRoot</discipleMinRoot>
+          <technique>WD_Technique_Breathing</technique>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Silver</thingDef>
+          <count>300</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Pemmican</thingDef>
+          <count>200</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MedicineHerbal</thingDef>
+          <count>20</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>WD_SpiritStone</thingDef>
+          <count>30</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>WD_Slip_Evergreen</thingDef>
+          <count>1</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>WD_MeditationCushion</thingDef>
+          <stuff>Cloth</stuff>
+          <count>3</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>WD_SpiritTestingPlate</thingDef>
+          <stuff>Steel</stuff>
+          <count>1</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>MeleeWeapon_LongSword</thingDef>
+          <stuff>Steel</stuff>
+          <count>1</count>
+        </li>
+        <li Class="ScenPart_StartingThing_Defined">
+          <def>StartingThing_Defined</def>
+          <thingDef>Bow_Recurve</thingDef>
+          <count>1</count>
+        </li>
+        <li Class="ScenPart_ScatterThingsNearPlayerStart">
+          <def>ScatterThingsNearPlayerStart</def>
+          <thingDef>WoodLog</thingDef>
+          <count>300</count>
+        </li>
+        <li Class="ScenPart_ScatterThingsNearPlayerStart">
+          <def>ScatterThingsNearPlayerStart</def>
+          <thingDef>Steel</thingDef>
+          <count>200</count>
+        </li>
+        <li Class="ScenPart_GameStartDialog">
+          <def>GameStartDialog</def>
+          <textKey>WD_FallenSectStart</textKey>
+          <closeSound>GameStartSting</closeSound>
+        </li>
+      </parts>
+    </scenario>
+  </ScenarioDef>
+
+</Defs>

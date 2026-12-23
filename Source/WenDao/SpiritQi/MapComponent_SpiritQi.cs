@@ -75,6 +75,19 @@ namespace WenDao
             }
         }
 
+        /// <summary>永久提高全圖靈氣基準；atOnce 時濃度立即跟上（新生成的地圖）。</summary>
+        public void ShiftAll(float change, bool atOnce = false)
+        {
+            for (int i = 0; i < NumCells; i++)
+            {
+                baseQi[i] = Mathf.Max(WenDaoTuningDef.Get.minQi, baseQi[i] + change);
+                if (atOnce)
+                    qi[i] = TargetQi(i);
+                else
+                    unsettled.Add(i);
+            }
+        }
+
         public void RegisterArray(CompQiArray array) => arrays[array] = 0f;
 
         public void UnregisterArray(CompQiArray array)

@@ -15,9 +15,12 @@ namespace WenDao
         public Pawn target;
         public CultivationRealmDef targetRealm;
         public bool forced;
-        private int strikesDone;
-        private int nextStrikeTick;
-        private bool finished;
+        protected int strikesDone;
+        protected int nextStrikeTick;
+        protected bool finished;
+
+        /// <summary>此刻是否正在落雷；其間不能做別的事。</summary>
+        public virtual bool Enduring => true;
 
         public static void Start(Pawn pawn, CultivationRealmDef realm, bool forced)
         {
@@ -57,7 +60,7 @@ namespace WenDao
             if (Find.TickManager.TicksGame < nextStrikeTick)
                 return;
 
-            Strike();
+            Strike(targetRealm.tribulationDamage);
             strikesDone++;
             nextStrikeTick += WenDaoTuningDef.Get.tribulationIntervalTicks;
             if (target.Dead)
@@ -73,7 +76,7 @@ namespace WenDao
         }
 
         /// <summary>讓突破者留在原地硬撐；徵召、倒地、著火、精神崩潰時不干預。</summary>
-        private void KeepEnduring()
+        protected void KeepEnduring()
         {
             if (target.Downed || target.Drafted || target.InMentalState || target.IsBurning()
                 || target.jobs == null || target.CurJobDef == WD_DefOf.WD_EndureTribulation)
@@ -83,19 +86,19 @@ namespace WenDao
             target.jobs.StartJob(job, JobCondition.InterruptForced);
         }
 
-        private void Strike()
+        protected void Strike(FloatRange damage)
         {
             Map map = SingleMap;
             IntVec3 center = target.Position;
             float factor = 1f - CompLightningWard.Absorb(map, center);
             map.weatherManager.eventHandler.AddEvent(new WeatherEvent_TribulationBolt(map, center));
             GenExplosion.DoExplosion(center, map, WenDaoTuningDef.Get.tribulationSplashRadius, WD_DefOf.WD_TribulationLightning, null,
-                damAmount: GenMath.RoundRandom(targetRealm.tribulationDamage.RandomInRange * factor),
+                damAmount: GenMath.RoundRandom(damage.RandomInRange * factor),
                 ignoredThings: new List<Thing> { target }, doSoundEffects: false);
-            target.TakeDamage(new DamageInfo(WD_DefOf.WD_TribulationLightning, targetRealm.tribulationDamage.RandomInRange * factor));
+            target.TakeDamage(new DamageInfo(WD_DefOf.WD_TribulationLightning, damage.RandomInRange * factor));
         }
 
-        private void Finish()
+        protected void Finish()
         {
             finished = true;
             End();
