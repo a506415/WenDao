@@ -18,7 +18,7 @@ Nov 24, 2026 · @Yen-Cheng Kuo
 
 | 項目 | 決定 |
 | --- | --- |
-| 遊戲版本 | 1.6 stable（開發基準 1.6.4871）；1.7 等轉正式版後再以 LoadFolders 支援 |
+| 遊戲版本 | 1.7（開發基準 1.7.5041）；不支援 1.6 |
 | DLC | 不依賴任何 DLC，也不引用任何 DLC 的 Def |
 | 前置 mod | 僅 Harmony |
 | 語言 | 繁體中文為主（`Languages/ChineseTraditional`）；defName 以英文命名，前綴 `WD_`；packageId `a506415.wendao` |
@@ -247,14 +247,14 @@ flowchart LR
 
 開工前只需裝好下列必裝項目；NuGet 套件在第一次建置時會自動下載。
 
-- [ ] .NET SDK 8 或更新版（專案目標為 `net472`）
+- [ ] .NET SDK 10 或更新版（專案目標為 `net10.0`）
 - [ ] 編輯器：VS Code + C# Dev Kit、Visual Studio 2022 Community 或 Rider，三選一
 - [ ] Git，以及一個 GitHub repo
 - [ ] ILSpy（反編譯 `Assembly-CSharp.dll` 以查原版寫法）
 - [ ] Steam Workshop 上的 Harmony mod
 - [ ] 遊戲內開啟 Development mode
 
-自動取得的 NuGet 套件：`Krafs.Rimworld.Ref`（1.6 參考組件）、`Lib.Harmony`。
+自動取得的 NuGet 套件：`Krafs.Rimworld.Ref`（1.7 參考組件）、`Lib.Harmony`。
 
 repo 實際放在 `D:\WenDao`，並以 junction 連到 `C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\WenDao`。
 
