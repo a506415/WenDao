@@ -41,6 +41,15 @@ namespace WenDao
                 p.health.Notify_HediffChanged(c);
         }
 
+        [DebugAction("WenDao", "Main technique +1 layer", actionType = DebugActionType.ToolMapForPawns,
+            allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void AdvanceTechnique(Pawn p)
+        {
+            KnownTechnique main = p.MainTechnique();
+            if (main != null && !main.Mastered)
+                p.GetCultivation().AddTechniqueProgress(main.def.layerCosts[main.layer - 1] - main.progress);
+        }
+
         [DebugAction("WenDao", "Fill insight", actionType = DebugActionType.ToolMapForPawns,
             allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void FillInsight(Pawn p)

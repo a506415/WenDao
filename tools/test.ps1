@@ -45,11 +45,11 @@ try {
     $tests = (Api GET '/dev/debug-actions?filter=WenDao.Tests').data.actions | Where-Object { $_.is_runnable -and $_.name -match $Filter } | Sort-Object name
     if (-not $tests) { throw "no test matches '$Filter'" }
     foreach ($t in $tests) {
+        $mark = (Api GET '/dev/logs?limit=1').data.latest_id
         if ($t.name -like 'Save 2*') {
             Api POST '/game/save' @{ file_name = 'wdtest'; wait_for_write = $true } 130 | Out-Null
             Api POST '/game/load' @{ file_name = 'wdtest'; wait_for_completion = $true } 200 | Out-Null
         }
-        $mark = (Api GET '/dev/logs?limit=1').data.latest_id
         $sw = [Diagnostics.Stopwatch]::StartNew()
         $r = Api POST "/dev/debug-actions/run?id=$([uri]::EscapeDataString($t.id))" @{} 300
         $bad = @()

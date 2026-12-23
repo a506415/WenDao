@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 功法 =====
+       層數 = layerCosts 項數 + 1；statFactors 等為滿層主修的數值，隨層數線性增長，輔修只有 secondaryBodyFactor。
+       共用數值（契合、突破加成、口傳時間等）在 WD_Tuning。 -->
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_Breathing</defName>
+    <label>Breathing Method</label>
+    <description>The plainest method of drawing in qi. It suits every spirit root and teaches no spells.</description>
+    <grade>1</grade>
+    <minRealm>WD_QiRefining</minRealm>
+    <layerCosts>
+      <li>50</li>
+      <li>90</li>
+    </layerCosts>
+    <studyDays>0.6</studyDays>
+    <speed>1</speed>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_Evergreen</defName>
+    <label>Evergreen Longevity Method</label>
+    <description>A gentle wood method that mends flesh and lightens the step.</description>
+    <grade>1</grade>
+    <elements>
+      <li>WD_Wood</li>
+    </elements>
+    <minRealm>WD_QiRefining</minRealm>
+    <layerCosts>
+      <li>60</li>
+      <li>100</li>
+      <li>150</li>
+    </layerCosts>
+    <studyDays>1</studyDays>
+    <speed>1</speed>
+    <spells>
+      <li>
+        <ability>WD_SwiftWind</ability>
+        <layer>1</layer>
+      </li>
+      <li>
+        <ability>WD_Heal</ability>
+        <layer>2</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_BlazingFire</defName>
+    <label>Blazing Fire Method</label>
+    <description>A fierce fire method for those who prefer to burn problems from afar.</description>
+    <grade>1</grade>
+    <elements>
+      <li>WD_Fire</li>
+    </elements>
+    <minRealm>WD_QiRefining</minRealm>
+    <layerCosts>
+      <li>60</li>
+      <li>100</li>
+      <li>150</li>
+    </layerCosts>
+    <studyDays>1</studyDays>
+    <speed>1</speed>
+    <spells>
+      <li>
+        <ability>WD_Fireball</ability>
+        <layer>1</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_ThickEarth</defName>
+    <label>Thick Earth Body Refining</label>
+    <description>Tempers the body with earth qi. It leans less on the spirit root, but the body demands more food.</description>
+    <grade>1</grade>
+    <body>true</body>
+    <elements>
+      <li>WD_Earth</li>
+    </elements>
+    <minRealm>WD_QiRefining</minRealm>
+    <layerCosts>
+      <li>60</li>
+      <li>100</li>
+      <li>150</li>
+    </layerCosts>
+    <studyDays>1</studyDays>
+    <speed>1</speed>
+    <zhenyuanFactor>0.8</zhenyuanFactor>
+    <spellCostFactor>0.7</spellCostFactor>
+    <hungerFactor>1.3</hungerFactor>
+    <statFactors>
+      <IncomingDamageFactor>0.8</IncomingDamageFactor>
+      <MeleeDamageFactor>1.25</MeleeDamageFactor>
+      <InjuryHealingFactor>1.3</InjuryHealingFactor>
+    </statFactors>
+    <spells>
+      <li>
+        <ability>WD_GoldenShield</ability>
+        <layer>2</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_ProfoundWater</defName>
+    <label>Profound Water Canon</label>
+    <description>A deep water canon that greatly widens the reservoir of true essence, at the cost of a frailer body.</description>
+    <grade>2</grade>
+    <elements>
+      <li>WD_Water</li>
+    </elements>
+    <minRealm>WD_QiRefining</minRealm>
+    <layerCosts>
+      <li>90</li>
+      <li>130</li>
+      <li>180</li>
+      <li>240</li>
+      <li>300</li>
+    </layerCosts>
+    <studyDays>2</studyDays>
+    <speed>1.15</speed>
+    <zhenyuanFactor>1.3</zhenyuanFactor>
+    <statFactors>
+      <IncomingDamageFactor>1.1</IncomingDamageFactor>
+    </statFactors>
+    <spells>
+      <li>
+        <ability>WD_Heal</ability>
+        <layer>1</layer>
+      </li>
+      <li>
+        <ability>WD_SwiftWind</ability>
+        <layer>3</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_MetalSword</defName>
+    <label>Geng Metal Sword Canon</label>
+    <description>A sword canon that condenses true essence into flying blades. It needs a finished foundation.</description>
+    <grade>2</grade>
+    <elements>
+      <li>WD_Metal</li>
+    </elements>
+    <minRealm>WD_FoundationEstablishment</minRealm>
+    <layerCosts>
+      <li>90</li>
+      <li>130</li>
+      <li>180</li>
+      <li>240</li>
+      <li>300</li>
+    </layerCosts>
+    <studyDays>2</studyDays>
+    <speed>1.15</speed>
+    <zhenyuanFactor>1.3</zhenyuanFactor>
+    <statFactors>
+      <IncomingDamageFactor>1.1</IncomingDamageFactor>
+    </statFactors>
+    <spells>
+      <li>
+        <ability>WD_FlyingSword</ability>
+        <layer>1</layer>
+      </li>
+      <li>
+        <ability>WD_GoldenShield</ability>
+        <layer>4</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_BloodBurning</defName>
+    <label>Blood-Burning Demon Art</label>
+    <description>A forbidden body art that trades years of life for overwhelming strength.</description>
+    <grade>2</grade>
+    <body>true</body>
+    <minRealm>WD_QiRefining</minRealm>
+    <layerCosts>
+      <li>90</li>
+      <li>130</li>
+      <li>180</li>
+      <li>240</li>
+      <li>300</li>
+    </layerCosts>
+    <studyDays>2</studyDays>
+    <speed>1.15</speed>
+    <zhenyuanFactor>0.8</zhenyuanFactor>
+    <spellCostFactor>0.7</spellCostFactor>
+    <hungerFactor>1.5</hungerFactor>
+    <statFactors>
+      <IncomingDamageFactor>0.75</IncomingDamageFactor>
+      <MeleeDamageFactor>1.5</MeleeDamageFactor>
+      <MoveSpeed>1.1</MoveSpeed>
+    </statFactors>
+    <spells>
+      <li>
+        <ability>WD_BloodBurning_Spell</ability>
+        <layer>2</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <!-- ===== 玉簡 ===== -->
+  <ThingDef Name="WD_SlipBase" ParentName="ResourceBase" Abstract="True">
+    <thingClass>ThingWithComps</thingClass>
+    <description>A sliver of jade holding a cultivation technique. Anyone with a spirit root can study it. The slip shatters once it has been read through.</description>
+    <graphicData>
+      <!-- 佔位貼圖：原版翡翠 -->
+      <texPath>Things/Item/Resource/Jade</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <resourceReadoutPriority>Uncounted</resourceReadoutPriority>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <soundInteract>ChunkRock_Drop</soundInteract>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>All</tradeability>
+    <tradeTags>
+      <li>WD_Slip</li>
+    </tradeTags>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>false</smeltable>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_Breathing</defName>
+    <label>jade slip (Breathing Method)</label>
+    <graphicData>
+      <color>(0.85,0.95,0.85)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>300</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_Breathing</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_Evergreen</defName>
+    <label>jade slip (Evergreen Longevity Method)</label>
+    <graphicData>
+      <color>(0.55,0.9,0.55)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>500</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_Evergreen</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_BlazingFire</defName>
+    <label>jade slip (Blazing Fire Method)</label>
+    <graphicData>
+      <color>(1,0.55,0.4)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>500</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_BlazingFire</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_ThickEarth</defName>
+    <label>jade slip (Thick Earth Body Refining)</label>
+    <graphicData>
+      <color>(0.85,0.7,0.45)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>500</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_ThickEarth</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_ProfoundWater</defName>
+    <label>jade slip (Profound Water Canon)</label>
+    <graphicData>
+      <color>(0.45,0.7,1)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_ProfoundWater</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_MetalSword</defName>
+    <label>jade slip (Geng Metal Sword Canon)</label>
+    <graphicData>
+      <color>(0.9,0.9,1)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1400</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_MetalSword</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_BloodBurning</defName>
+    <label>jade slip (Blood-Burning Demon Art)</label>
+    <graphicData>
+      <color>(0.85,0.25,0.3)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1100</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_BloodBurning</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===== 研讀與口傳 ===== -->
+  <WorkGiverDef>
+    <defName>WD_ResumeStudy</defName>
+    <label>resume studying jade slips</label>
+    <giverClass>WenDao.WorkGiver_ResumeStudy</giverClass>
+    <workType>WD_Cultivate</workType>
+    <verb>study</verb>
+    <gerund>studying</gerund>
+    <priorityInType>150</priorityInType>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <JobDef>
+    <defName>WD_StudySlip</defName>
+    <driverClass>WenDao.JobDriver_StudySlip</driverClass>
+    <reportString>studying TargetA.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>WD_TeachTechnique</defName>
+    <driverClass>WenDao.JobDriver_TeachTechnique</driverClass>
+    <reportString>teaching TargetA a technique.</reportString>
+  </JobDef>
+
+  <JobDef>
+    <defName>WD_ListenTechnique</defName>
+    <driverClass>WenDao.JobDriver_ListenTechnique</driverClass>
+    <reportString>learning a technique from TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+</Defs>

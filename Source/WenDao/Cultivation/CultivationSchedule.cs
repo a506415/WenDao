@@ -1,3 +1,4 @@
+using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
@@ -22,6 +23,10 @@ namespace WenDao
         {
             if (!CultivationUtility.CanCultivateNow(pawn))
                 return null;
+            var study = (WorkGiver_ResumeStudy)WD_DefOf.WD_ResumeStudy.Worker;
+            Thing slip = study.PotentialWorkThingsGlobal(pawn).FirstOrDefault(t => study.HasJobOnThing(pawn, t) && pawn.CanReach(t, study.PathEndMode, Danger.Some));
+            if (slip != null)
+                return study.JobOnThing(pawn, slip);
             var onCushion = (WorkGiver_CultivateOnCushion)WD_DefOf.WD_CultivateOnCushion.Worker;
             Thing cushion = GenClosest.ClosestThing_Global_Reachable(pawn.Position, pawn.Map,
                 pawn.Map.listerThings.ThingsMatching(onCushion.PotentialWorkThingRequest), onCushion.PathEndMode, TraverseParms.For(pawn),

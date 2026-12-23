@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 宗門商隊完成前，先由異域商人販售玉簡 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_Exotic" or defName="Caravan_Outlander_Exotic"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_Tag">
+        <tradeTag>WD_Slip</tradeTag>
+        <thingDefCountRange>1~2</thingDefCountRange>
+        <countRange>1</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

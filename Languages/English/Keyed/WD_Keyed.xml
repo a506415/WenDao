@@ -92,4 +92,42 @@
   <WD_SetupArray>Lay formation</WD_SetupArray>
   <WD_ReSetupArray>Re-lay formation</WD_ReSetupArray>
   <WD_OnlyCultivatorsArray>only cultivators can lay formations</WD_OnlyCultivatorsArray>
+
+  <!-- Techniques -->
+  <WD_Techniques>Techniques</WD_Techniques>
+  <WD_TechniqueGrade1>Yellow grade</WD_TechniqueGrade1>
+  <WD_TechniqueGrade2>Black grade</WD_TechniqueGrade2>
+  <WD_TechniqueGrade3>Earth grade</WD_TechniqueGrade3>
+  <WD_TechniqueGrade4>Heaven grade</WD_TechniqueGrade4>
+  <WD_TechniqueSpell>spell cultivation</WD_TechniqueSpell>
+  <WD_TechniqueBody>body refining</WD_TechniqueBody>
+  <WD_TechniqueNoElement>no element</WD_TechniqueNoElement>
+  <WD_TechniqueKind>{0}, {1}, element: {2}, {3} layers</WD_TechniqueKind>
+  <WD_TechniqueMinRealm>Requires {0}</WD_TechniqueMinRealm>
+  <WD_TechniqueSpeed>Cultivation speed as main technique: x{0} to x{1}</WD_TechniqueSpeed>
+  <WD_TechniqueFactor>{0} at the last layer: x{1}</WD_TechniqueFactor>
+  <WD_SpellCostLabel>spell cost</WD_SpellCostLabel>
+  <WD_TechniqueTeaches>Layer {0}: {1}</WD_TechniqueTeaches>
+  <WD_TechniqueLayer>(layer {0}/{1})</WD_TechniqueLayer>
+  <WD_TechniqueMain>Main: {0}</WD_TechniqueMain>
+  <WD_TechniqueSecondary>Secondary: {0}</WD_TechniqueSecondary>
+  <WD_TechniqueAffinity>root affinity {0}</WD_TechniqueAffinity>
+  <WD_TechniqueBreakthrough>Breakthrough chance from techniques: {0}</WD_TechniqueBreakthrough>
+  <WD_TechniqueNone>no technique</WD_TechniqueNone>
+  <WD_TechniqueNoneDesc>No technique known. Cultivation speed is only x{0}. Study a jade slip, or have another cultivator teach one.</WD_TechniqueNoneDesc>
+  <WD_TechniqueSetMain>Make main technique: {0}</WD_TechniqueSetMain>
+  <WD_TechniqueSetMainConfirm>Make {1} the main technique of {0}? {2} of the progress in the current stage will be lost.</WD_TechniqueSetMainConfirm>
+  <WD_TechniqueTeach>Teach {0}...</WD_TechniqueTeach>
+  <WD_TechniqueTeachLayer>needs layer {0}</WD_TechniqueTeachLayer>
+  <WD_CannotTeach>{0} cannot be taught {1}: {2}</WD_CannotTeach>
+  <WD_TechniqueForget>Abandon {0}</WD_TechniqueForget>
+  <WD_TechniqueForgetConfirm>Make {0} abandon {1}? Its layers and the spells only it teaches will be lost for good.</WD_TechniqueForgetConfirm>
+  <WD_TechniqueLearned>{0} has learned {1}.</WD_TechniqueLearned>
+  <WD_TechniqueLayerUp>{0} advanced a technique: {1}.</WD_TechniqueLayerUp>
+  <WD_TechniqueKnown>already known</WD_TechniqueKnown>
+  <WD_TechniqueFull>knows too many techniques; abandon one first</WD_TechniqueFull>
+  <WD_RootNotTested>spirit root not tested</WD_RootNotTested>
+  <WD_StudySlip>Study {0}</WD_StudySlip>
+  <WD_SlipProgress>{0} has studied {1}</WD_SlipProgress>
+  <WD_StatPartTechnique>Technique, {0}: {1}</WD_StatPartTechnique>
 </LanguageData>

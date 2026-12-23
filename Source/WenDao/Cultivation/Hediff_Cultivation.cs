@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using RimWorld;
 using UnityEngine;
@@ -23,6 +25,122 @@ namespace WenDao
         private bool lifespanWarned;
         /// <summary>已服延壽丹數，用於效果遞減。</summary>
         public int longevityTaken;
+
+        // ===== 功法 =====
+
+        public List<KnownTechnique> techniques = new List<KnownTechnique>();
+        public TechniqueDef mainTechnique;
+        private HediffStage techniqueStage;
+
+        public KnownTechnique Main => Knows(mainTechnique);
+
+        public KnownTechnique Knows(TechniqueDef t) => t == null ? null : techniques.FirstOrDefault(k => k.def == t);
+
+        public float ZhenyuanMax => realm.zhenyuanMax * (Main == null ? 1f : Mathf.Lerp(1f, Main.def.zhenyuanFactor, Main.Fraction));
+
+        /// <summary>以功法的體質加成組成的階段；輔修只取一部分。</summary>
+        public override HediffStage CurStage => techniqueStage ?? (techniqueStage = BuildStage());
+
+        private HediffStage BuildStage()
+        {
+            var factors = new Dictionary<StatDef, float>();
+            float hunger = 1f;
+            foreach (KnownTechnique k in techniques)
+            {
+                float weight = k.Fraction * (k == Main ? 1f : WenDaoTuningDef.Get.secondaryBodyFactor);
+                hunger *= Mathf.Lerp(1f, k.def.hungerFactor, weight);
+                foreach (StatModifier m in k.def.statFactors)
+                    factors[m.stat] = factors.TryGetValue(m.stat, 1f) * Mathf.Lerp(1f, m.value, weight);
+            }
+            return new HediffStage
+            {
+                enablesNeeds = def.stages[0].enablesNeeds,
+                hungerRateFactor = hunger,
+                statFactors = factors.Select(f => new StatModifier { stat = f.Key, value = f.Value }).ToList()
+            };
+        }
+
+        public void Notify_TechniquesChanged()
+        {
+            techniqueStage = null;
+            pawn.health.Notify_HediffChanged(this);
+            Need zhenyuan = pawn.needs?.TryGetNeed(WD_DefOf.WD_Zhenyuan);
+            if (zhenyuan != null)
+                zhenyuan.CurLevel = Mathf.Min(zhenyuan.CurLevel, zhenyuan.MaxLevel);
+        }
+
+        /// <summary>主修功法隨打坐精進。</summary>
+        public void AddTechniqueProgress(float amount)
+        {
+            KnownTechnique main = Main;
+            if (main == null || main.Mastered || amount <= 0f)
+                return;
+            main.progress += amount;
+            int old = main.layer;
+            while (!main.Mastered && main.progress >= main.def.layerCosts[main.layer - 1])
+            {
+                main.progress -= main.def.layerCosts[main.layer - 1];
+                main.layer++;
+            }
+            if (main.Mastered)
+                main.progress = 0f;
+            if (main.layer == old)
+                return;
+            Notify_TechniquesChanged();
+            if (PawnUtility.ShouldSendNotificationAbout(pawn))
+                Messages.Message("WD_TechniqueLayerUp".Translate(pawn.LabelShort, main.Label), pawn, MessageTypeDefOf.PositiveEvent);
+            SpellUtility.SyncSpells(pawn, true);
+        }
+
+        /// <summary>轉修：損失本階部分修為。</summary>
+        public void SetMain(TechniqueDef t)
+        {
+            if (t == mainTechnique || Knows(t) == null)
+                return;
+            if (Main != null)
+                progress *= 1f - WenDaoTuningDef.Get.switchProgressLoss;
+            mainTechnique = t;
+            Notify_TechniquesChanged();
+        }
+
+        public void Forget(TechniqueDef t)
+        {
+            if (techniques.RemoveAll(k => k.def == t) == 0)
+                return;
+            if (mainTechnique == t)
+                mainTechnique = techniques.FirstOrDefault()?.def;
+            foreach (TechniqueSpell s in t.spells)
+            {
+                if (SpellUtility.TechniqueFor(this, s.ability) == null)
+                    pawn.abilities?.RemoveAbility(s.ability);
+            }
+            Notify_TechniquesChanged();
+        }
+
+        public string TechniquesDesc()
+        {
+            if (techniques.Count == 0)
+                return "WD_TechniqueNoneDesc".Translate(WenDaoTuningDef.Get.noTechniqueSpeed.ToString("0.0"));
+            var sb = new StringBuilder();
+            foreach (KnownTechnique k in techniques.OrderByDescending(k => k == Main))
+            {
+                sb.Append((k == Main ? "WD_TechniqueMain" : "WD_TechniqueSecondary").Translate(k.Label));
+                if (k == Main && !k.Mastered)
+                    sb.Append(" ").Append((k.progress / k.def.layerCosts[k.layer - 1]).ToStringPercent());
+                float affinity = TechniqueUtility.Affinity(pawn, k.def);
+                if (k == Main && affinity != 0f && pawn.GetSpiritRoot().revealed)
+                    sb.Append("  ").Append("WD_TechniqueAffinity".Translate(affinity.ToStringPercentSigned()));
+                sb.AppendLine();
+            }
+            sb.Append("WD_TechniqueBreakthrough".Translate(TechniqueUtility.BreakthroughBonus(this).ToStringPercentSigned()));
+            return sb.ToString();
+        }
+
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            IEnumerable<Gizmo> basis = base.GetGizmos();
+            return basis == null ? TechniqueUtility.Gizmos(this) : basis.Concat(TechniqueUtility.Gizmos(this));
+        }
 
         public float StageCost => realm.stageCosts[stage];
 
@@ -72,7 +190,8 @@ namespace WenDao
                 sb.AppendLine("WD_CultivationProgress".Translate(progress.ToString("0.#"), StageCost.ToString("0.#")));
                 if (CanAttemptBreakthrough)
                     sb.AppendLine("WD_InsightProgress".Translate(insight.ToString("0.#"), realm.insightRequired.ToString("0.#")));
-                sb.AppendLine("WD_ZhenyuanCapacity".Translate(realm.zhenyuanMax.ToString("0")));
+                sb.AppendLine("WD_ZhenyuanCapacity".Translate(ZhenyuanMax.ToString("0")));
+                sb.AppendLine(TechniquesDesc());
                 sb.AppendLine("WD_LifespanRemaining".Translate(LifespanRemainingYears.ToString("0.#"), realm.lifespanYears.ToString("0"), lifespanLost.ToString("0.#")));
                 if (AtBottleneck)
                     sb.AppendLine((CanAttemptBreakthrough ? "WD_BottleneckDesc" : "WD_BottleneckNoNextRealm").Translate());
@@ -85,7 +204,6 @@ namespace WenDao
             base.PostAdd(dinfo);
             if (realm == null)
                 realm = CultivationRealmDef.First;
-            SpellUtility.SyncSpells(pawn, false);
             pawn.Notify_DisabledWorkTypesChanged(); // 成為修士後可煉丹
         }
 
@@ -174,7 +292,6 @@ namespace WenDao
             if (realm == null || amount <= 0f || AtBottleneck)
                 return;
             progress += amount;
-            int oldStage = stage;
             while (progress >= StageCost && !IsLastStage)
             {
                 progress -= StageCost;
@@ -185,8 +302,6 @@ namespace WenDao
                         pawn, MessageTypeDefOf.PositiveEvent);
                 }
             }
-            if (stage != oldStage)
-                SpellUtility.SyncSpells(pawn, true);
             if (IsLastStage && progress >= StageCost)
             {
                 progress = StageCost;
@@ -221,8 +336,7 @@ namespace WenDao
             progress = 0f;
             insight = 0f;
             lifespanWarned = false;
-            pawn.health.Notify_HediffChanged(this);
-            SpellUtility.SyncSpells(pawn, true);
+            Notify_TechniquesChanged();
             return true;
         }
 
@@ -236,8 +350,15 @@ namespace WenDao
             Scribe_Values.Look(ref lifespanLost, "lifespanLost");
             Scribe_Values.Look(ref lifespanWarned, "lifespanWarned");
             Scribe_Values.Look(ref longevityTaken, "longevityTaken");
+            Scribe_Collections.Look(ref techniques, "techniques", LookMode.Deep);
+            Scribe_Defs.Look(ref mainTechnique, "mainTechnique");
+            // CurStage 在 PostLoadInit 之前就會被讀取；舊存檔沒有此節點，須立即補上。
+            if (techniques == null)
+                techniques = new List<KnownTechnique>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                techniques.RemoveAll(k => k?.def == null);
+                techniqueStage = null;
                 if (realm == null)
                     realm = CultivationRealmDef.First;
                 stage = Mathf.Clamp(stage, 0, realm.StageCount - 1);

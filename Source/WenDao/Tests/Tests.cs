@@ -200,21 +200,27 @@ namespace WenDao.Tests
         {
             ClearSite();
             Check(SpellUtility.AllSpells.Count == 6, "expected 6 spells, got " + SpellUtility.AllSpells.Count);
-            Pawn novice = Cultivator(Site + new IntVec3(-8, 0, -8), stage: 2);
-            Check(novice.abilities.GetAbility(Def<AbilityDef>("WD_Fireball")) != null, "layer 3 should know fireball");
-            Check(novice.abilities.GetAbility(Def<AbilityDef>("WD_GoldenShield")) == null, "layer 3 should not know golden shield");
-
-            Pawn p = Cultivator(Site, "WD_FoundationEstablishment");
+            Pawn p = Cultivator(Site, "WD_FoundationEstablishment", 3);
+            Check(p.abilities.abilities.All(a => a.def.SpellProps() == null), "realm alone still teaches spells");
+            Know(p, "WD_Technique_Evergreen", 1);
+            Check(p.abilities.GetAbility(Def<AbilityDef>("WD_SwiftWind")) != null, "layer 1 should teach swift wind");
+            Check(p.abilities.GetAbility(Def<AbilityDef>("WD_Heal")) == null, "healing art needs layer 2");
+            p.GetCultivation().AddTechniqueProgress(60f);
+            Check(p.abilities.GetAbility(Def<AbilityDef>("WD_Heal")) != null, "layer 2 should teach healing art");
+            Know(p, "WD_Technique_BlazingFire");
+            Know(p, "WD_Technique_MetalSword");
+            Pawn burner = Cultivator(Site + new IntVec3(-8, 0, -8), "WD_FoundationEstablishment");
+            Know(burner, "WD_Technique_BloodBurning", 2);
             Pawn dummy = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist);
             GenSpawn.Spawn(dummy, Site + new IntVec3(8, 0, 0), TestMap);
             foreach (Apparel a in dummy.apparel.WornApparel.ToList())
                 dummy.apparel.Remove(a);
 
             float speed = p.GetStatValue(StatDefOf.MoveSpeed);
-            Cast(p, "WD_SwiftWind", p, 3f);
+            Cast(p, "WD_SwiftWind", p, 9f);
             Check(p.GetStatValue(StatDefOf.MoveSpeed) > speed + 0.5f, "swift wind did not speed up");
 
-            foreach ((string spell, float cost) in new[] { ("WD_FlyingSword", 8f), ("WD_Fireball", 4f) })
+            foreach ((string spell, float cost) in new[] { ("WD_FlyingSword", 9f), ("WD_Fireball", 12f) })
             {
                 int before = Injuries(dummy);
                 dummy.stances.stunner.StunFor(300, null);
@@ -224,22 +230,164 @@ namespace WenDao.Tests
 
             p.TakeDamage(new DamageInfo(DamageDefOf.Cut, 8f, 999f));
             Check(Wounds(p) > 4f, "cut did not wound the caster");
-            Cast(p, "WD_Heal", p, 6f);
+            Cast(p, "WD_Heal", p, 18f);
             Near(Wounds(p), 0f, 0.001f, "wounds left after heal");
 
-            Hediff_Cultivation c = p.GetCultivation();
-            Zhenyuan(p).CurLevel = 1f;
-            float power = SpellUtility.Power(p, Def<AbilityDef>("WD_Fireball").SpellProps());
-            p.abilities.GetAbility(Def<AbilityDef>("WD_BloodBurning_Spell")).Activate(p, LocalTargetInfo.Invalid);
-            Near(c.lifespanLost, 5f, 0.01f, "blood burning lifespan");
-            Near(Zhenyuan(p).CurLevel, 60f, 0.01f, "blood burning refill");
-            Near(SpellUtility.Power(p, Def<AbilityDef>("WD_Fireball").SpellProps()) / power, 1.5f, 0.01f, "blood burning power");
+            // √(60 ÷ 20) × 屬性相合（天靈根同為火則 ×1.5）
+            SetElement(p, "WD_Fire");
+            Near(SpellUtility.Power(p, Def<AbilityDef>("WD_Fireball")), 1.732f * 1.5f, 0.01f, "fireball power at 60 true essence");
 
-            Pawn defender = Cultivator(Site + new IntVec3(-6, 0, 6), stage: 5);
+            Hediff_Cultivation c = burner.GetCultivation();
+            Zhenyuan(burner).CurLevel = 1f;
+            float power = SpellUtility.Power(burner, Def<AbilityDef>("WD_BloodBurning_Spell"));
+            burner.abilities.GetAbility(Def<AbilityDef>("WD_BloodBurning_Spell")).Activate(burner, LocalTargetInfo.Invalid);
+            Near(c.lifespanLost, 5f, 0.01f, "blood burning lifespan");
+            Near(Zhenyuan(burner).CurLevel, c.ZhenyuanMax, 0.01f, "blood burning refill");
+            Near(SpellUtility.Power(burner, Def<AbilityDef>("WD_BloodBurning_Spell")) / power, 1.5f, 0.01f, "blood burning power");
+
+            Pawn defender = Cultivator(Site + new IntVec3(-6, 0, 6));
+            Know(defender, "WD_Technique_ThickEarth", 2);
+            float before2 = defender.GetStatValue(StatDefOf.IncomingDamageFactor);
             defender.TakeDamage(new DamageInfo(DamageDefOf.Cut, 2f, 999f));
             Tick(60);
             Check(Hediff(defender, "WD_GoldenShieldBuff") != null, "golden shield did not auto-cast");
-            Near(defender.GetStatValue(StatDefOf.IncomingDamageFactor), 0.4f, 0.01f, "shield damage factor");
+            Near(defender.GetStatValue(StatDefOf.IncomingDamageFactor) / before2, 0.4f, 0.01f, "shield damage factor");
+        }
+
+        // ===== 功法 =====
+
+        [DebugAction(Cat, "Technique: rules", allowedGameStates = OnMap)]
+        private static void TechniqueRules()
+        {
+            ClearSite();
+            Pawn p = Cultivator(Site);
+            SetElement(p, "WD_Wood");
+            Hediff_Cultivation c = p.GetCultivation();
+            Check(p.needs.TryGetNeed(WD_DefOf.WD_Zhenyuan) != null, "no true essence need");
+            Near(TechniqueUtility.SpeedFactor(p), 0.6f, 0.001f, "speed without technique");
+            Near(BreakthroughUtility.SuccessChance(ReadyToBreakThrough(Site + new IntVec3(4, 0, 0), "WD_QiRefining").GetCultivation(), 0f), 0.75f, 0.001f, "chance without technique");
+
+            Check(!TechniqueUtility.CanLearn(p, Def<TechniqueDef>("WD_Technique_Evergreen")).Accepted, "untested root may learn");
+            p.GetSpiritRoot().revealed = true;
+            Check(TechniqueUtility.CanLearn(p, Def<TechniqueDef>("WD_Technique_Evergreen")).Accepted, "cannot learn a basic technique");
+            Check(!TechniqueUtility.CanLearn(p, Def<TechniqueDef>("WD_Technique_MetalSword")).Accepted, "minimum realm ignored");
+
+            // 主修同屬性：1.0 × 1.3；滿層突破 +15%
+            KnownTechnique wood = Know(p, "WD_Technique_Evergreen");
+            Check(c.Main == wood, "first technique should be the main one");
+            Near(TechniqueUtility.SpeedFactor(p), 1.3f, 0.001f, "matching element at layer 1");
+            wood.layer = 4;
+            Near(TechniqueUtility.SpeedFactor(p), 1.15f * 1.3f, 0.001f, "matching element at the last layer");
+            Near(TechniqueUtility.BreakthroughBonus(c), 0.15f, 0.001f, "mastered main technique bonus");
+            // 金剋木：相剋主修降低倍率與突破率
+            SetElement(p, "WD_Metal");
+            Near(TechniqueUtility.SpeedFactor(p), 1.15f * 0.8f, 0.001f, "conflicting element");
+            Near(TechniqueUtility.BreakthroughBonus(c), -0.15f, 0.001f, "conflicting main technique penalty");
+            SetElement(p, "WD_Fire");
+            Near(TechniqueUtility.SpeedFactor(p), 1.15f, 0.001f, "unrelated element");
+
+            // 輔修體質只有四分之一；轉為主修後全額、真元上限下降、損失一半本階修為
+            float damage = p.GetStatValue(StatDefOf.IncomingDamageFactor);
+            Know(p, "WD_Technique_ThickEarth", 4);
+            Near(p.GetStatValue(StatDefOf.IncomingDamageFactor) / damage, 0.95f, 0.001f, "secondary body effect");
+            Near(TechniqueUtility.BreakthroughBonus(c), 0.175f, 0.001f, "main plus one mastered secondary");
+            c.progress = 10f;
+            c.SetMain(Def<TechniqueDef>("WD_Technique_ThickEarth"));
+            Near(c.progress, 5f, 0.001f, "progress after switching");
+            Near(p.GetStatValue(StatDefOf.IncomingDamageFactor) / damage, 0.8f, 0.001f, "main body effect");
+            Near(Zhenyuan(p).MaxLevel, 16f, 0.001f, "body refining essence cap");
+            Check(Zhenyuan(p).CurLevel <= 16f, "essence above the new cap");
+            float raw = p.GetSpiritRoot().cultivationSpeed;
+            p.GetSpiritRoot().cultivationSpeed = 0.4f;
+            float weak = p.GetStatValue(WD_DefOf.WD_CultivationSpeed);
+            p.GetSpiritRoot().cultivationSpeed = 1f;
+            Near(weak / p.GetStatValue(WD_DefOf.WD_CultivationSpeed), 0.7f, 0.01f, "body refining halves root dependence");
+            p.GetSpiritRoot().cultivationSpeed = raw;
+
+            Know(p, "WD_Technique_BlazingFire");
+            Check(!TechniqueUtility.CanLearn(p, Def<TechniqueDef>("WD_Technique_Breathing")).Accepted, "fourth technique allowed");
+            Check(p.abilities.GetAbility(Def<AbilityDef>("WD_Heal")) != null, "healing art missing");
+            c.Forget(Def<TechniqueDef>("WD_Technique_Evergreen"));
+            Check(p.abilities.GetAbility(Def<AbilityDef>("WD_Heal")) == null && c.techniques.Count == 2, "abandoned technique left traces");
+            Check(p.GetGizmos().OfType<Command_Action>().Any(g => g.defaultLabel == "WD_Techniques".Translate()), "technique gizmo missing");
+            Check(TechniqueUtility.MenuOptions(c).Count() == 5, "unexpected technique menu");
+        }
+
+        [DebugAction(Cat, "Technique: grows by meditation", allowedGameStates = OnMap)]
+        private static void TechniqueGrowth()
+        {
+            ClearSite(1f);
+            Pawn p = Cultivator(Site);
+            KnownTechnique main = Know(p, "WD_Technique_Breathing"), other = Know(p, "WD_Technique_Evergreen");
+            main.progress = 49.9f;
+            Thing cushion = Place("WD_MeditationCushion", Site + new IntVec3(2, 0, 0), Stuff("WD_MeditationCushion"));
+            Order(p, WD_DefOf.WD_Cultivate, cushion);
+            TickUntil(() => main.layer == 2, 2500, "main technique layer 2");
+            Check(other.layer == 1 && other.progress == 0f, "secondary technique grew");
+            Hediff_Cultivation c = p.GetCultivation();
+            c.stage = c.realm.StageCount - 1;
+            c.progress = c.StageCost;
+            c.insight = c.realm.insightRequired;
+            Check(CultivationUtility.CanCultivateNow(p), "cannot refine the technique at a full bottleneck");
+            c.AddTechniqueProgress(1000f);
+            Check(main.Mastered && !CultivationUtility.CanCultivateNow(p), "keeps meditating with nothing to gain");
+        }
+
+        [DebugAction(Cat, "Technique: study a jade slip", allowedGameStates = OnMap)]
+        private static void StudySlip()
+        {
+            ClearSite();
+            Pawn p = Mortal(Site);
+            p.GetSpiritRoot().revealed = true;
+            p.workSettings.EnableAndInitialize();
+            foreach (WorkTypeDef w in DefDatabase<WorkTypeDef>.AllDefs)
+                p.workSettings.SetPriority(w, 0);
+            p.workSettings.SetPriority(Def<WorkTypeDef>("WD_Cultivate"), 1);
+            Thing slip = Place("WD_Slip_Evergreen", Site + new IntVec3(3, 0, 0));
+            CompTechniqueSlip comp = slip.TryGetComp<CompTechniqueSlip>();
+            comp.CompFloatMenuOptions(p).Single().action();
+            TickUntil(() => comp.progress > 0.1f, 9000, "study under way");
+            p.needs.food.CurLevelPercentage = 0.1f;
+            TickUntil(() => p.CurJobDef != WD_DefOf.WD_StudySlip, 1000, "hungry reader stops");
+            float kept = comp.progress;
+            FillNeeds(p);
+            p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            TickUntil(() => p.CurJobDef == WD_DefOf.WD_StudySlip, 2500, "reader resumes alone");
+            Check(comp.progress >= kept, "progress lost");
+            for (int i = 0; i < 30 && !slip.Destroyed; i++)
+            {
+                FillNeeds(p);
+                Tick(2500);
+            }
+            Check(slip.Destroyed, "slip never finished");
+            Check(p.MainTechnique()?.def.defName == "WD_Technique_Evergreen", "technique not learned");
+            Check(p.abilities.GetAbility(Def<AbilityDef>("WD_SwiftWind")) != null, "spell not learned");
+        }
+
+        [DebugAction(Cat, "Technique: oral teaching", allowedGameStates = OnMap)]
+        private static void OralTeaching()
+        {
+            ClearSite();
+            Pawn teacher = Cultivator(Site), student = Mortal(Site + new IntVec3(6, 0, 0));
+            student.GetSpiritRoot().revealed = true;
+            KnownTechnique k = Know(teacher, "WD_Technique_BlazingFire");
+            Check(TechniqueUtility.MenuOptions(teacher.GetCultivation()).First().Disabled, "layer 1 can already teach");
+            k.layer = 2;
+            TechniqueUtility.TryStartTeaching(teacher, student, k.def);
+            TickUntil(() => student.CurJobDef == WD_DefOf.WD_ListenTechnique, 1500, "student listens");
+            TickUntil(() => student.MainTechnique() != null, 12000, "student learns");
+            Tick(60);
+            Check(student.MainTechnique().layer == 1 && student.CurJobDef != WD_DefOf.WD_ListenTechnique, "lesson did not end cleanly");
+        }
+
+        [DebugAction(Cat, "Technique: traders sell slips", allowedGameStates = OnMap)]
+        private static void TradersSellSlips()
+        {
+            foreach (string trader in new[] { "Orbital_Exotic", "Caravan_Outlander_Exotic" })
+            {
+                var stock = ThingSetMakerDefOf.TraderStock.root.Generate(new ThingSetMakerParams { traderDef = Def<TraderKindDef>(trader), tile = TestMap.Tile });
+                Check(stock.Any(t => t.TryGetComp<CompTechniqueSlip>() != null), trader + " has no jade slips");
+            }
         }
 
         // ===== 丹藥 =====
@@ -472,19 +620,36 @@ namespace WenDao.Tests
             p.Name = new NameTriple("Save", "SaveProbe", "Probe");
             p.GetCultivation().lifespanLost = 7f;
             p.timetable.SetAssignment(3, WD_DefOf.WD_CultivationTime);
+            Know(p, "WD_Technique_ProfoundWater", 3).progress = 12f;
+            Know(p, "WD_Technique_ThickEarth", 2);
+            CompTechniqueSlip slip = Place("WD_Slip_BlazingFire", Site + new IntVec3(9, 0, 9)).TryGetComp<CompTechniqueSlip>();
+            slip.Study(p, 6000);
+            // 功法加入前的存檔：修士沒有 techniques 節點
+            Pawn legacy = Cultivator(Site + new IntVec3(-9, 0, -9));
+            legacy.Name = new NameTriple("Old", "LegacyProbe", "Save");
+            legacy.abilities.GainAbility(Def<AbilityDef>("WD_Fireball"));
             array.TryGetComp<CompQiArray>().Setup(p);
             Tick(5000);
+            legacy.GetCultivation().techniques = null;
         }
 
         [DebugAction(Cat, "Save 2: verify after reload", allowedGameStates = OnMap)]
         private static void SaveVerify()
         {
+            Pawn legacy = TestMap.mapPawns.FreeColonists.First(x => x.Name.ToStringShort == "LegacyProbe");
+            Check(legacy.GetCultivation().techniques.Count == 0 && Zhenyuan(legacy) != null, "legacy cultivator broken after load");
+            Check(legacy.abilities.GetAbility(Def<AbilityDef>("WD_Fireball")) != null, "legacy spell lost");
             Pawn p = TestMap.mapPawns.FreeColonists.FirstOrDefault(x => x.Name.ToStringShort == "SaveProbe");
             Check(p != null, "probe pawn missing after load");
             Hediff_Cultivation c = p.GetCultivation();
             Check(c.realm.defName == "WD_FoundationEstablishment" && c.InsightFull, "cultivation lost on load");
             Near(c.lifespanLost, 7f, 0.01f, "lifespan lost");
             Check(p.timetable.GetAssignment(3) == WD_DefOf.WD_CultivationTime, "schedule slot lost on load");
+            Check(c.Main?.def.defName == "WD_Technique_ProfoundWater" && c.Main.layer == 3 && c.techniques.Count == 2, "techniques lost on load");
+            Near(c.Main.progress, 12f, 0.01f, "technique progress");
+            Near(Zhenyuan(p).MaxLevel, 69f, 0.01f, "essence cap after load");
+            CompTechniqueSlip slip = TestMap.listerThings.ThingsOfDef(Def<ThingDef>("WD_Slip_BlazingFire")).Single().TryGetComp<CompTechniqueSlip>();
+            Check(slip.reader == p && slip.progress > 0.05f, "study progress lost on load");
             Check(p.GetSpiritRoot().grade.defName == "WD_HeavenlyRoot", "spirit root lost on load");
             CompQiArray comp = TestMap.listerThings.ThingsOfDef(Def<ThingDef>("WD_QiGatheringArray")).Single().TryGetComp<CompQiArray>();
             // 造詣 10 + 築基 3 = 13 → 0.45 + 0.35 × 0.3
@@ -517,7 +682,29 @@ namespace WenDao.Tests
             Find.MainTabsRoot.SetCurrentTab(Def<MainButtonDef>("Schedule"));
         }
 
+        [DebugAction(Cat, "View 3: technique menu", allowedGameStates = OnMap)]
+        private static void ViewTechniques()
+        {
+            Find.MainTabsRoot.EscapeCurrentTab(false);
+            ClearSite();
+            Pawn p = Cultivator(Site);
+            p.GetSpiritRoot().revealed = true;
+            Know(p, "WD_Technique_Evergreen", 2);
+            Know(p, "WD_Technique_ThickEarth");
+            Find.CameraDriver.SetRootPosAndSize(Site.ToVector3Shifted(), 14f);
+            Find.Selector.ClearSelection();
+            Find.Selector.Select(p, false);
+            Find.WindowStack.Add(new FloatMenu(TechniqueUtility.MenuOptions(p.GetCultivation()).ToList()));
+        }
+
         // ===== 小工具 =====
+
+        private static void SetElement(Pawn p, string element)
+        {
+            Hediff_SpiritRoot root = p.GetSpiritRoot();
+            root.elements.Clear();
+            root.elements.Add(Def<SpiritElementDef>(element));
+        }
 
         private static string Stuff(string def)
         {

@@ -6,14 +6,12 @@ using Verse;
 
 namespace WenDao
 {
-    /// <summary>每個法術必備：真元消耗、折壽、領悟條件、屬性。</summary>
+    /// <summary>每個法術必備：真元消耗、折壽、屬性。由哪部功法傳授見 TechniqueDef.spells。</summary>
     public class CompProperties_Spell : CompProperties_AbilityEffect
     {
-        public float zhenyuanCost;
+        /// <summary>消耗占真元上限的比例。</summary>
+        public float zhenyuanFraction;
         public float lifespanCost;
-        public CultivationRealmDef unlockRealm;
-        /// <summary>從 1 起算的小階。</summary>
-        public int unlockStage = 1;
         public List<SpiritElementDef> elements = new List<SpiritElementDef>();
         public bool autoCastDefensive;
 
@@ -26,8 +24,8 @@ namespace WenDao
         {
             foreach (string e in base.ConfigErrors(parentDef))
                 yield return e;
-            if (unlockRealm == null)
-                yield return "spell has no unlockRealm";
+            if (!DefDatabase<TechniqueDef>.AllDefs.Any(t => t.spells.Any(s => s.ability == parentDef)))
+                yield return "no technique teaches this spell";
         }
     }
 
@@ -37,7 +35,9 @@ namespace WenDao
 
         private Need Zhenyuan => parent.pawn.needs?.TryGetNeed(WD_DefOf.WD_Zhenyuan);
 
-        private bool EnoughZhenyuan => Props.zhenyuanCost <= 0f || (Zhenyuan?.CurLevel ?? 0f) >= Props.zhenyuanCost;
+        private float Cost => SpellUtility.Cost(parent.pawn, Props);
+
+        private bool EnoughZhenyuan => Cost <= 0f || (Zhenyuan?.CurLevel ?? 0f) >= Cost;
 
         private float LifespanLeft => parent.pawn.GetCultivation()?.LifespanRemainingYears ?? 0f;
 
@@ -49,7 +49,7 @@ namespace WenDao
         {
             if (!EnoughZhenyuan)
             {
-                reason = "WD_NotEnoughZhenyuan".Translate(Props.zhenyuanCost.ToString("0.#"));
+                reason = "WD_NotEnoughZhenyuan".Translate(Cost.ToString("0.#"));
                 return true;
             }
             if (!EnoughLifespan)
@@ -65,7 +65,7 @@ namespace WenDao
             base.Apply(target, dest);
             Need n = Zhenyuan;
             if (n != null)
-                n.CurLevel -= Props.zhenyuanCost;
+                n.CurLevel -= Cost;
             if (Props.lifespanCost > 0f)
                 parent.pawn.GetCultivation()?.LoseLifespan(Props.lifespanCost);
         }
@@ -81,14 +81,14 @@ namespace WenDao
         public override string ExtraTooltipPart()
         {
             var lines = new List<string>();
-            if (Props.zhenyuanCost > 0f)
-                lines.Add("WD_SpellCost".Translate(Props.zhenyuanCost.ToString("0.#")));
+            if (Cost > 0f)
+                lines.Add("WD_SpellCost".Translate(Cost.ToString("0.#")));
             if (Props.lifespanCost > 0f)
                 lines.Add("WD_SpellLifespanCost".Translate(Props.lifespanCost.ToString("0.#")));
             if (Props.elements.Count > 0)
                 lines.Add("WD_SpellElements".Translate(string.Join("WD_ElementSeparator".Translate().Resolve(),
                     Props.elements.Select(e => e.label))));
-            lines.Add("WD_SpellPower".Translate(SpellUtility.Power(parent.pawn, Props).ToStringPercent()));
+            lines.Add("WD_SpellPower".Translate(SpellUtility.Power(parent.pawn, parent.def).ToStringPercent()));
             if (Props.autoCastDefensive)
                 lines.Add("WD_SpellAutoCast".Translate());
             return string.Join("\n", lines);
@@ -98,7 +98,7 @@ namespace WenDao
     /// <summary>法術效果共用：取得威力。</summary>
     public abstract class CompAbilityEffect_SpellEffect : CompAbilityEffect
     {
-        protected float Power => SpellUtility.Power(parent.pawn, parent.def.SpellProps());
+        protected float Power => SpellUtility.Power(parent.pawn, parent.def);
     }
 
     // ---- 投射物 ----

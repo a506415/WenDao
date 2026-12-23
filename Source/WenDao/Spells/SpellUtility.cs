@@ -17,15 +17,21 @@ namespace WenDao
             return def.comps.OfType<CompProperties_Spell>().FirstOrDefault();
         }
 
-        public static bool IsUnlocked(CompProperties_Spell props, Hediff_Cultivation c)
+        /// <summary>傳授此法術的已知功法中，層數最高的一部；未達領悟層數者不算。</summary>
+        public static KnownTechnique TechniqueFor(Hediff_Cultivation c, AbilityDef spell)
         {
-            if (c?.realm == null || props.unlockRealm == null)
-                return false;
-            return c.realm.order > props.unlockRealm.order
-                   || (c.realm == props.unlockRealm && c.stage + 1 >= props.unlockStage);
+            return c.techniques.Where(k => k.def.spells.Any(s => s.ability == spell && k.layer >= s.layer))
+                .OrderByDescending(k => k.layer).FirstOrDefault();
         }
 
-        /// <summary>依境界補上該會的法術（MVP 按境界領悟；Phase 2 改由功法決定）。</summary>
+        /// <summary>真元消耗 = 上限 × 固定比例 × 主修功法的消耗係數。</summary>
+        public static float Cost(Pawn pawn, CompProperties_Spell props)
+        {
+            Hediff_Cultivation c = pawn.GetCultivation();
+            return c == null ? 0f : c.ZhenyuanMax * props.zhenyuanFraction * (c.Main?.def.spellCostFactor ?? 1f);
+        }
+
+        /// <summary>依功法層數補上該會的法術；只增不減，舊存檔已學會的保留。</summary>
         public static void SyncSpells(Pawn pawn, bool sendMessage)
         {
             Hediff_Cultivation c = pawn.GetCultivation();
@@ -33,7 +39,7 @@ namespace WenDao
                 return;
             foreach (AbilityDef def in AllSpells)
             {
-                if (pawn.abilities.GetAbility(def) != null || !IsUnlocked(def.SpellProps(), c))
+                if (pawn.abilities.GetAbility(def) != null || TechniqueFor(c, def) == null)
                     continue;
                 pawn.abilities.GainAbility(def);
                 if (sendMessage && PawnUtility.ShouldSendNotificationAbout(pawn))
@@ -41,11 +47,16 @@ namespace WenDao
             }
         }
 
-        /// <summary>法術威力 = 境界係數 × 屬性相合 × 燃血。屬性越雜，相合加成越小。</summary>
-        public static float Power(Pawn pawn, CompProperties_Spell props)
+        /// <summary>法術威力 = √(真元上限 ÷ 基準) × 功法層數 × 屬性相合 × 燃血。屬性越雜，相合加成越小。</summary>
+        public static float Power(Pawn pawn, AbilityDef spell)
         {
+            CompProperties_Spell props = spell.SpellProps();
+            Hediff_Cultivation c = pawn.GetCultivation();
             WenDaoTuningDef t = WenDaoTuningDef.Get;
-            float power = pawn.GetCultivation()?.realm?.spellPower ?? 1f;
+            float power = c == null ? 1f : UnityEngine.Mathf.Sqrt(c.ZhenyuanMax / t.spellBaseZhenyuan);
+            KnownTechnique k = c == null ? null : TechniqueFor(c, spell);
+            if (k != null)
+                power *= 1f + t.spellPowerPerLayer * (k.layer - 1);
             Hediff_SpiritRoot root = pawn.GetSpiritRoot();
             if (root != null && root.elements.Any(e => props.elements.Contains(e)))
                 power *= 1f + t.spellElementBonus / root.elements.Count;

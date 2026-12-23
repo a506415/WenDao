@@ -7,26 +7,31 @@
     <defName>WD_Metal</defName>
     <label>metal</label>
     <order>1</order>
+    <overcomes>WD_Wood</overcomes>
   </WenDao.SpiritElementDef>
   <WenDao.SpiritElementDef>
     <defName>WD_Wood</defName>
     <label>wood</label>
     <order>2</order>
+    <overcomes>WD_Earth</overcomes>
   </WenDao.SpiritElementDef>
   <WenDao.SpiritElementDef>
     <defName>WD_Water</defName>
     <label>water</label>
     <order>3</order>
+    <overcomes>WD_Fire</overcomes>
   </WenDao.SpiritElementDef>
   <WenDao.SpiritElementDef>
     <defName>WD_Fire</defName>
     <label>fire</label>
     <order>4</order>
+    <overcomes>WD_Metal</overcomes>
   </WenDao.SpiritElementDef>
   <WenDao.SpiritElementDef>
     <defName>WD_Earth</defName>
     <label>earth</label>
     <order>5</order>
+    <overcomes>WD_Water</overcomes>
   </WenDao.SpiritElementDef>
   <WenDao.SpiritElementDef>
     <defName>WD_Wind</defName>

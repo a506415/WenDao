@@ -8,6 +8,8 @@ namespace WenDao
     {
         public int order;
         public bool mutant;
+        /// <summary>所剋的屬性。</summary>
+        public SpiritElementDef overcomes;
     }
 
     /// <summary>靈根品階。數值全在 XML，方便調整。</summary>
@@ -57,6 +59,11 @@ namespace WenDao
         public static HediffDef WD_PillToxicity;
         public static WorkTypeDef WD_Alchemy;
         public static JobDef WD_SetupArray;
+        public static JobDef WD_StudySlip;
+        public static JobDef WD_TeachTechnique;
+        public static JobDef WD_ListenTechnique;
+        public static WorkGiverDef WD_ResumeStudy;
+        public static ThingDef WD_Slip_Breathing;
         public static TimeAssignmentDef WD_CultivationTime;
         public static WorkGiverDef WD_CultivateOnCushion;
         public static WorkGiverDef WD_CultivateOnGround;

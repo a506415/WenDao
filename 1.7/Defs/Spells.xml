@@ -2,8 +2,8 @@
 <Defs>
 
   <!-- ===== 法術 =====
-       真元消耗、領悟境界（unlockStage 從 1 起算）、屬性都在 CompProperties_Spell。
-       威力 = 境界 spellPower × 屬性相合 × 燃血；影響傷害、治療量與增益持續時間。
+       真元消耗（占上限比例）與屬性在 CompProperties_Spell；由哪部功法的第幾層傳授見 Techniques.xml。
+       威力 = √(真元上限 ÷ 20) × 功法層數 × 屬性相合 × 燃血；影響傷害、治療量與增益持續時間。
        圖示為原版貼圖佔位。 -->
 
   <JobDef>
@@ -46,9 +46,7 @@
     </verbProperties>
     <comps>
       <li Class="WenDao.CompProperties_Spell">
-        <zhenyuanCost>3</zhenyuanCost>
-        <unlockRealm>WD_QiRefining</unlockRealm>
-        <unlockStage>2</unlockStage>
+        <zhenyuanFraction>0.15</zhenyuanFraction>
         <elements>
           <li>WD_Wind</li>
           <li>WD_Wood</li>
@@ -83,9 +81,7 @@
     </verbProperties>
     <comps>
       <li Class="WenDao.CompProperties_Spell">
-        <zhenyuanCost>4</zhenyuanCost>
-        <unlockRealm>WD_QiRefining</unlockRealm>
-        <unlockStage>3</unlockStage>
+        <zhenyuanFraction>0.2</zhenyuanFraction>
         <elements>
           <li>WD_Fire</li>
         </elements>
@@ -122,9 +118,7 @@
     </verbProperties>
     <comps>
       <li Class="WenDao.CompProperties_Spell">
-        <zhenyuanCost>5</zhenyuanCost>
-        <unlockRealm>WD_QiRefining</unlockRealm>
-        <unlockStage>5</unlockStage>
+        <zhenyuanFraction>0.25</zhenyuanFraction>
         <elements>
           <li>WD_Metal</li>
           <li>WD_Earth</li>
@@ -165,9 +159,7 @@
     </verbProperties>
     <comps>
       <li Class="WenDao.CompProperties_Spell">
-        <zhenyuanCost>6</zhenyuanCost>
-        <unlockRealm>WD_QiRefining</unlockRealm>
-        <unlockStage>7</unlockStage>
+        <zhenyuanFraction>0.3</zhenyuanFraction>
         <elements>
           <li>WD_Wood</li>
           <li>WD_Water</li>
@@ -204,10 +196,8 @@
     </verbProperties>
     <comps>
       <li Class="WenDao.CompProperties_Spell">
-        <zhenyuanCost>0</zhenyuanCost>
+        <zhenyuanFraction>0</zhenyuanFraction>
         <lifespanCost>5</lifespanCost>
-        <unlockRealm>WD_QiRefining</unlockRealm>
-        <unlockStage>9</unlockStage>
       </li>
       <li Class="WenDao.CompProperties_SpellRefillZhenyuan" />
       <li Class="WenDao.CompProperties_SpellSelfHediff">
@@ -239,9 +229,7 @@
     </verbProperties>
     <comps>
       <li Class="WenDao.CompProperties_Spell">
-        <zhenyuanCost>8</zhenyuanCost>
-        <unlockRealm>WD_FoundationEstablishment</unlockRealm>
-        <unlockStage>1</unlockStage>
+        <zhenyuanFraction>0.15</zhenyuanFraction>
         <elements>
           <li>WD_Metal</li>
           <li>WD_Thunder</li>

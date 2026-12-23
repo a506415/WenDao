@@ -107,9 +107,21 @@ namespace WenDao.Tests
             Hediff_Cultivation c = CultivationUtility.GetOrStartCultivation(p);
             c.realm = Def<CultivationRealmDef>(realm);
             c.stage = stage;
-            SpellUtility.SyncSpells(p, false);
             FillNeeds(p);
             return p;
+        }
+
+        /// <summary>直接習得功法並設定層數。</summary>
+        public static KnownTechnique Know(Pawn p, string technique, int layer = 1)
+        {
+            Hediff_Cultivation c = p.GetCultivation();
+            TechniqueUtility.Learn(p, Def<TechniqueDef>(technique));
+            KnownTechnique k = c.Knows(Def<TechniqueDef>(technique));
+            k.layer = layer;
+            c.Notify_TechniquesChanged();
+            SpellUtility.SyncSpells(p, false);
+            FillNeeds(p);
+            return k;
         }
 
         /// <summary>瓶頸且感悟圓滿。</summary>

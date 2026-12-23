@@ -50,6 +50,7 @@ namespace WenDao
                 }
                 float gain = CultivationUtility.GainPerHour(pawn, pawn.Position, Efficiency) * Interval / 2500f;
                 c.AddCultivation(gain);
+                c.AddTechniqueProgress(gain);
                 MapComponent_SpiritQi.For(pawn.Map)?.Drain(pawn.Position, Interval);
                 if (!CultivationUtility.CanCultivateNow(pawn))
                     EndJobWith(JobCondition.Succeeded);

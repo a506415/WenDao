@@ -15,7 +15,7 @@ namespace WenDao
         {
         }
 
-        public override float MaxLevel => pawn.GetCultivation()?.realm?.zhenyuanMax ?? 1f;
+        public override float MaxLevel => pawn.GetCultivation() is Hediff_Cultivation c && c.realm != null ? c.ZhenyuanMax : 1f;
 
         public override int GUIChangeArrow => CurLevel < MaxLevel ? 1 : 0;
 

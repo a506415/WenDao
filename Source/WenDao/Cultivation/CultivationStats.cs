@@ -15,15 +15,21 @@ namespace WenDao
         }
     }
 
-    /// <summary>R：靈根倍率。無靈根為 0。</summary>
+    /// <summary>R：靈根倍率。無靈根為 0；主修體修功法時取 1 與原值的平均。</summary>
     public class StatPart_SpiritRoot : StatPart
     {
+        private static float Factor(Pawn pawn, Hediff_SpiritRoot root)
+        {
+            if (root == null || !root.CanCultivate)
+                return 0f;
+            return pawn.MainTechnique()?.def.body == true ? (1f + root.cultivationSpeed) / 2f : root.cultivationSpeed;
+        }
+
         public override void TransformValue(StatRequest req, ref float val)
         {
             if (req.Thing is Pawn pawn)
             {
-                Hediff_SpiritRoot root = pawn.GetSpiritRoot();
-                val *= root != null && root.CanCultivate ? root.cultivationSpeed : 0f;
+                val *= Factor(pawn, pawn.GetSpiritRoot());
             }
         }
 
@@ -33,7 +39,7 @@ namespace WenDao
             if (root == null)
                 return null;
             return "WD_StatPartSpiritRoot".Translate(root.LabelCap,
-                (root.CanCultivate ? root.cultivationSpeed : 0f).ToStringByStyle(ToStringStyle.PercentZero, ToStringNumberSense.Factor));
+                Factor((Pawn)req.Thing, root).ToStringByStyle(ToStringStyle.PercentZero, ToStringNumberSense.Factor));
         }
     }
 

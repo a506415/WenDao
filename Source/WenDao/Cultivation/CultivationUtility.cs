@@ -27,8 +27,8 @@ namespace WenDao
             if (BreakthroughUtility.IsBusyBreakingThrough(pawn))
                 return false;
             Hediff_Cultivation c = pawn.GetCultivation();
-            // 未到瓶頸累積修為；瓶頸時累積感悟直到圓滿。
-            return c == null || !c.AtBottleneck || (c.CanAttemptBreakthrough && !c.InsightFull);
+            // 未到瓶頸累積修為；瓶頸時累積感悟直到圓滿；主修功法未滿層也可繼續打坐。
+            return c == null || !c.AtBottleneck || c.Main?.Mastered == false || (c.CanAttemptBreakthrough && !c.InsightFull);
         }
 
         public static Hediff_Cultivation GetOrStartCultivation(Pawn pawn)

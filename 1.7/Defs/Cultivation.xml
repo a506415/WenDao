@@ -42,6 +42,29 @@
     <!-- 壽元：剩餘少於此年數時發警告信（應大於單次突破失敗的最大折壽，否則可能來不及警告） -->
     <lifespanWarningYears>15</lifespanWarningYears>
 
+    <!-- 功法：無功法時的修煉倍率；輔修上限與其體質比重；靈根契合（÷ 靈根屬性數）與相剋；
+         主修滿層與輔修合計的突破率加成（相剋的主修反為 -mainBreakthroughBonus）；轉修損失的本階修為；口傳與研讀。 -->
+    <noTechniqueSpeed>0.6</noTechniqueSpeed>
+    <maxSecondaryTechniques>2</maxSecondaryTechniques>
+    <secondaryBodyFactor>0.25</secondaryBodyFactor>
+    <affinityMatch>0.3</affinityMatch>
+    <affinityConflict>0.2</affinityConflict>
+    <mainBreakthroughBonus>0.15</mainBreakthroughBonus>
+    <secondaryBreakthroughBonus>0.05</secondaryBreakthroughBonus>
+    <switchProgressLoss>0.5</switchProgressLoss>
+    <teachMinLayer>2</teachMinLayer>
+    <teachTicksPerGrade>10000</teachTicksPerGrade>
+    <studySpeedBySkill>
+      <points>
+        <li>(0, 0.7)</li>
+        <li>(8, 1)</li>
+        <li>(20, 1.6)</li>
+      </points>
+    </studySpeedBySkill>
+    <!-- 法術威力：真元上限等於 spellBaseZhenyuan 時為 1；功法每多一層的加成。 -->
+    <spellBaseZhenyuan>20</spellBaseZhenyuan>
+    <spellPowerPerLayer>0.08</spellPowerPerLayer>
+
     <!-- 法術：屬性相合加成 = spellElementBonus ÷ 靈根屬性數；燃血期間威力倍率；非徵召時受傷後多久內會自動防禦。 -->
     <spellElementBonus>0.5</spellElementBonus>
     <bloodBurningSpellPower>1.5</bloodBurningSpellPower>
@@ -145,7 +168,6 @@
     <label>Foundation Establishment</label>
     <order>2</order>
     <zhenyuanMax>60</zhenyuanMax>
-    <spellPower>1.5</spellPower>
     <lifespanYears>200</lifespanYears>
     <delaysAgeing>true</delaysAgeing>
     <!-- 突破出此境界（→ 金丹） -->
@@ -182,7 +204,6 @@
     <label>Golden Core</label>
     <order>3</order>
     <zhenyuanMax>150</zhenyuanMax>
-    <spellPower>2.2</spellPower>
     <lifespanYears>400</lifespanYears>
     <delaysAgeing>true</delaysAgeing>
     <!-- 突破進此境界要渡天劫 -->
@@ -258,6 +279,7 @@
     <displayPriorityInCategory>3000</displayPriorityInCategory>
     <parts>
       <li Class="WenDao.StatPart_SpiritRoot" />
+      <li Class="WenDao.StatPart_Technique" />
       <li Class="WenDao.StatPart_MindState">
         <!-- 心境係數：心情 0 → ×0.6，0.5 → ×1.0，1 → ×1.2 -->
         <curve>

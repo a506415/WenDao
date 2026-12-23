@@ -92,4 +92,42 @@
   <WD_SetupArray>布陣</WD_SetupArray>
   <WD_ReSetupArray>重新布陣</WD_ReSetupArray>
   <WD_OnlyCultivatorsArray>只有修士能布陣</WD_OnlyCultivatorsArray>
+
+  <!-- 功法 -->
+  <WD_Techniques>功法</WD_Techniques>
+  <WD_TechniqueGrade1>黃階</WD_TechniqueGrade1>
+  <WD_TechniqueGrade2>玄階</WD_TechniqueGrade2>
+  <WD_TechniqueGrade3>地階</WD_TechniqueGrade3>
+  <WD_TechniqueGrade4>天階</WD_TechniqueGrade4>
+  <WD_TechniqueSpell>法修</WD_TechniqueSpell>
+  <WD_TechniqueBody>體修</WD_TechniqueBody>
+  <WD_TechniqueNoElement>無屬性</WD_TechniqueNoElement>
+  <WD_TechniqueKind>{0}．{1}．屬性：{2}．共 {3} 層</WD_TechniqueKind>
+  <WD_TechniqueMinRealm>最低境界：{0}</WD_TechniqueMinRealm>
+  <WD_TechniqueSpeed>主修修煉倍率：×{0} ～ ×{1}</WD_TechniqueSpeed>
+  <WD_TechniqueFactor>滿層{0}：×{1}</WD_TechniqueFactor>
+  <WD_SpellCostLabel>法術消耗</WD_SpellCostLabel>
+  <WD_TechniqueTeaches>第 {0} 層：{1}</WD_TechniqueTeaches>
+  <WD_TechniqueLayer>（{0}/{1} 層）</WD_TechniqueLayer>
+  <WD_TechniqueMain>主修：{0}</WD_TechniqueMain>
+  <WD_TechniqueSecondary>輔修：{0}</WD_TechniqueSecondary>
+  <WD_TechniqueAffinity>靈根契合 {0}</WD_TechniqueAffinity>
+  <WD_TechniqueBreakthrough>功法對突破率：{0}</WD_TechniqueBreakthrough>
+  <WD_TechniqueNone>尚無功法</WD_TechniqueNone>
+  <WD_TechniqueNoneDesc>尚無功法，修煉倍率只有 ×{0}。可研讀玉簡，或由其他修士口傳。</WD_TechniqueNoneDesc>
+  <WD_TechniqueSetMain>轉為主修：{0}</WD_TechniqueSetMain>
+  <WD_TechniqueSetMainConfirm>要讓 {0} 轉以{1}為主修嗎？將損失本階 {2} 的修為。</WD_TechniqueSetMainConfirm>
+  <WD_TechniqueTeach>傳授{0}…</WD_TechniqueTeach>
+  <WD_TechniqueTeachLayer>需練至第 {0} 層</WD_TechniqueTeachLayer>
+  <WD_CannotTeach>無法向 {0} 傳授{1}：{2}</WD_CannotTeach>
+  <WD_TechniqueForget>廢去{0}</WD_TechniqueForget>
+  <WD_TechniqueForgetConfirm>確定要讓 {0} 廢去{1}嗎？層數與僅由它傳授的法術將永久失去。</WD_TechniqueForgetConfirm>
+  <WD_TechniqueLearned>{0} 習得功法：{1}。</WD_TechniqueLearned>
+  <WD_TechniqueLayerUp>{0} 功法精進：{1}。</WD_TechniqueLayerUp>
+  <WD_TechniqueKnown>已習得</WD_TechniqueKnown>
+  <WD_TechniqueFull>功法已滿，須先廢去一部</WD_TechniqueFull>
+  <WD_RootNotTested>尚未測靈根</WD_RootNotTested>
+  <WD_StudySlip>研讀{0}</WD_StudySlip>
+  <WD_SlipProgress>{0} 已研讀 {1}</WD_SlipProgress>
+  <WD_StatPartTechnique>功法．{0}：{1}</WD_StatPartTechnique>
 </LanguageData>

@@ -34,6 +34,21 @@ namespace WenDao
 
         public float lifespanWarningYears = 15f;
 
+        // ---- 功法 ----
+        public float noTechniqueSpeed = 0.6f;
+        public int maxSecondaryTechniques = 2;
+        public float secondaryBodyFactor = 0.25f;
+        public float affinityMatch = 0.3f;
+        public float affinityConflict = 0.2f;
+        public float mainBreakthroughBonus = 0.15f;
+        public float secondaryBreakthroughBonus = 0.05f;
+        public float switchProgressLoss = 0.5f;
+        public int teachMinLayer = 2;
+        public int teachTicksPerGrade = 10000;
+        public SimpleCurve studySpeedBySkill;
+
+        public float spellBaseZhenyuan = 20f;
+        public float spellPowerPerLayer = 0.08f;
         public float spellElementBonus = 0.5f;
         public float bloodBurningSpellPower = 1.5f;
         public int autoDefendWindowTicks = 120;
@@ -73,9 +88,6 @@ namespace WenDao
 
         /// <summary>壽元將盡前不得原版老化疾病。</summary>
         public bool delaysAgeing;
-
-        /// <summary>法術威力的境界係數。</summary>
-        public float spellPower = 1f;
 
         // ---- 突破出此境界 ----
         public float insightRequired = 50f;

@@ -33,14 +33,14 @@ namespace WenDao
         }
 
         /// <summary>
-        /// 成功率 = 基礎 × 強行係數 × 靈根係數 + 護法加成，夾在範圍內。
+        /// 成功率 = 基礎 × 強行係數 × 靈根係數 + 護法、丹藥、功法加成，夾在範圍內。
         /// 感悟圓滿時強行係數為 1；否則 Lerp(forcedChanceMin, 1, 感悟比例)。
         /// </summary>
         public static float SuccessChance(Hediff_Cultivation c, float guardedFraction)
         {
             WenDaoTuningDef t = WenDaoTuningDef.Get;
             float forcedFactor = c.InsightFull ? 1f : Mathf.Lerp(t.forcedChanceMin, 1f, c.InsightPct);
-            float chance = c.realm.breakthroughChance * forcedFactor * RootFactor(c) + t.guardBonus * Mathf.Clamp01(guardedFraction) + AidBonus(c);
+            float chance = c.realm.breakthroughChance * forcedFactor * RootFactor(c) + t.guardBonus * Mathf.Clamp01(guardedFraction) + AidBonus(c) + TechniqueUtility.BreakthroughBonus(c);
             return Mathf.Clamp(chance, t.breakthroughChanceRange.min, t.breakthroughChanceRange.max);
         }
 
