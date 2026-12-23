@@ -72,6 +72,13 @@
     <spellElementBonus>0.5</spellElementBonus>
     <bloodBurningSpellPower>1.5</bloodBurningSpellPower>
     <autoDefendWindowTicks>120</autoDefendWindowTicks>
+    <!-- 非玩家修士施法：交戰後多久內仍算戰鬥中；疾風步的使用距離；自療與燃血的健康門檻；
+         太上長老的境界最多比殖民地最高境界高幾階（至少築基）。 -->
+    <aiEngageWindowTicks>600</aiEngageWindowTicks>
+    <aiApproachRange>8~40</aiApproachRange>
+    <aiHealBelow>0.7</aiHealBelow>
+    <aiDesperateBelow>0.5</aiDesperateBelow>
+    <realmsAboveColony>1</realmsAboveColony>
 
     <!-- 煉丹：造詣 = (醫療+智識)/2 + 每個大境界加成；炸爐；延壽丹每多服一顆的效果倍率；
          品質（0 極差 … 6 傳說）對藥效與丹毒的倍率。 -->
@@ -131,6 +138,7 @@
     <order>1</order>
     <zhenyuanMax>20</zhenyuanMax>
     <lifespanYears>120</lifespanYears>
+    <raidPoints>5~35</raidPoints>
     <!-- 突破出此境界（→ 築基） -->
     <insightRequired>60</insightRequired>
     <seclusionDays>1</seclusionDays>
@@ -172,6 +180,7 @@
     <order>2</order>
     <zhenyuanMax>60</zhenyuanMax>
     <lifespanYears>200</lifespanYears>
+    <raidPoints>60~120</raidPoints>
     <delaysAgeing>true</delaysAgeing>
     <!-- 突破出此境界（→ 金丹） -->
     <insightRequired>250</insightRequired>
@@ -208,6 +217,7 @@
     <order>3</order>
     <zhenyuanMax>150</zhenyuanMax>
     <lifespanYears>400</lifespanYears>
+    <raidPoints>180~280</raidPoints>
     <delaysAgeing>true</delaysAgeing>
     <!-- 突破進此境界要渡天劫 -->
     <tribulationStrikes>9</tribulationStrikes>

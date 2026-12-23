@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace WenDao
 {
@@ -83,6 +84,54 @@ namespace WenDao
             }
             if (p.Spawned)
                 FleckMaker.ThrowMetaIcon(p.Position, p.Map, FleckDefOf.HealingCross);
+        }
+
+        /// <summary>非玩家修士在戰鬥中施法。每次最多一個，保命優先於進攻。</summary>
+        public static void TryAIFight(Pawn pawn)
+        {
+            if (!pawn.Spawned || pawn.Faction == Faction.OfPlayer || pawn.IsPrisoner || pawn.Downed || !pawn.Awake() || pawn.abilities == null
+                || pawn.stances.FullBodyBusy || pawn.CurJobDef == WD_DefOf.WD_CastSpell || pawn.carryTracker.CarriedThing != null)
+                return;
+            WenDaoTuningDef t = WenDaoTuningDef.Get;
+            Thing enemy = pawn.mindState.enemyTarget;
+            if (enemy == null || !enemy.Spawned || enemy.Map != pawn.Map || !pawn.HostileTo(enemy) || (enemy as IAttackTarget)?.ThreatDisabled(pawn) == true
+                || Find.TickManager.TicksGame - pawn.mindState.lastEngageTargetTick > t.aiEngageWindowTicks)
+                return;
+            float health = pawn.health.summaryHealth.SummaryHealthPercent;
+            float distance = pawn.Position.DistanceTo(enemy.Position);
+            Ability best = null;
+            foreach (Ability a in pawn.abilities.abilities)
+            {
+                SpellAIUse use = a.def.SpellProps()?.aiUse ?? SpellAIUse.Never;
+                bool wanted = use switch
+                {
+                    SpellAIUse.Attack => a.verb.CanHitTarget(enemy) && !AlliesInBlast(pawn, a.def, enemy.Position),
+                    SpellAIUse.WhenHurt => Find.TickManager.TicksGame - pawn.mindState.lastHarmTick <= t.autoDefendWindowTicks,
+                    SpellAIUse.Approach => distance > t.aiApproachRange.min && distance < t.aiApproachRange.max,
+                    SpellAIUse.Heal => health < t.aiHealBelow && Healable(pawn).Any(),
+                    SpellAIUse.Desperate => health < t.aiDesperateBelow,
+                    _ => false
+                };
+                if (wanted && a.CanCast && (best == null || use > best.def.SpellProps().aiUse))
+                    best = a;
+            }
+            if (best == null)
+                return;
+            if (best.verb.verbProps.warmupTime <= 0f)
+            {
+                best.Activate(pawn, LocalTargetInfo.Invalid);
+                return;
+            }
+            LocalTargetInfo target = best.def.SpellProps().aiUse == SpellAIUse.Attack ? enemy : pawn;
+            pawn.jobs.StartJob(best.GetJob(target, target), JobCondition.InterruptForced);
+        }
+
+        /// <summary>爆炸範圍內有自己或同伴就不放。</summary>
+        private static bool AlliesInBlast(Pawn pawn, AbilityDef def, IntVec3 center)
+        {
+            float radius = def.comps.OfType<CompProperties_SpellProjectile>().FirstOrDefault()?.projectileDef.projectile.explosionRadius ?? 0f;
+            return radius > 0f && GenRadial.RadialDistinctThingsAround(center, pawn.Map, radius + 0.5f, true)
+                .Any(x => x is Pawn p && (p == pawn || (p.Faction == pawn.Faction && !p.Downed)));
         }
 
         /// <summary>非徵召時只自動施放防禦法術：剛受到攻擊、真元足夠才用。</summary>

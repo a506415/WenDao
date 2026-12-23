@@ -47,6 +47,7 @@
     <comps>
       <li Class="WenDao.CompProperties_Spell">
         <zhenyuanFraction>0.15</zhenyuanFraction>
+        <aiUse>Approach</aiUse>
         <elements>
           <li>WD_Wind</li>
           <li>WD_Wood</li>
@@ -82,6 +83,7 @@
     <comps>
       <li Class="WenDao.CompProperties_Spell">
         <zhenyuanFraction>0.2</zhenyuanFraction>
+        <aiUse>Attack</aiUse>
         <elements>
           <li>WD_Fire</li>
         </elements>
@@ -119,6 +121,7 @@
     <comps>
       <li Class="WenDao.CompProperties_Spell">
         <zhenyuanFraction>0.25</zhenyuanFraction>
+        <aiUse>WhenHurt</aiUse>
         <elements>
           <li>WD_Metal</li>
           <li>WD_Earth</li>
@@ -160,6 +163,7 @@
     <comps>
       <li Class="WenDao.CompProperties_Spell">
         <zhenyuanFraction>0.3</zhenyuanFraction>
+        <aiUse>Heal</aiUse>
         <elements>
           <li>WD_Wood</li>
           <li>WD_Water</li>
@@ -197,6 +201,7 @@
     <comps>
       <li Class="WenDao.CompProperties_Spell">
         <zhenyuanFraction>0</zhenyuanFraction>
+        <aiUse>Desperate</aiUse>
         <lifespanCost>5</lifespanCost>
       </li>
       <li Class="WenDao.CompProperties_SpellRefillZhenyuan" />
@@ -230,6 +235,7 @@
     <comps>
       <li Class="WenDao.CompProperties_Spell">
         <zhenyuanFraction>0.15</zhenyuanFraction>
+        <aiUse>Attack</aiUse>
         <elements>
           <li>WD_Metal</li>
           <li>WD_Thunder</li>

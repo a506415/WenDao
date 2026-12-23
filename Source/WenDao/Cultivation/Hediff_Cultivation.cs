@@ -221,7 +221,10 @@ namespace WenDao
         {
             base.TickInterval(delta);
             if (pawn.IsHashIntervalTick(AutoDefendInterval, delta))
+            {
                 SpellUtility.TryAutoDefend(pawn);
+                SpellUtility.TryAIFight(pawn);
+            }
             ticksSinceLifespanCheck += delta;
             if (ticksSinceLifespanCheck >= LifespanCheckInterval)
             {

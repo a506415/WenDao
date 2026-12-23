@@ -13,7 +13,7 @@ namespace WenDao.Tests
     /// 每個方法是一項獨立測試：丟出例外即失敗。依名稱排序執行；
     /// "Save 2" 開頭的在存檔並讀檔之後才跑。
     /// </summary>
-    public static class Tests
+    public static partial class Tests
     {
         private const string Cat = "WenDao Tests";
         private const AllowedGameStates OnMap = AllowedGameStates.PlayingOnMap;
@@ -623,7 +623,7 @@ namespace WenDao.Tests
         {
             var ext = p.kindDef.GetModExtension<CultivatorKindExtension>();
             Hediff_Cultivation c = p.GetCultivation();
-            Check(c != null && c.realm.order >= ext.realm.order, p.kindDef + " has the wrong realm");
+            Check(c != null && c.realm.order >= (ext.scalesWithColony ? 2 : ext.realm.order), p.kindDef + " has the wrong realm");
             Check(c.Main != null && f.def.GetModExtension<SectExtension>().techniques.Contains(c.Main.def), p.kindDef + " practises no technique of " + f.def);
             Check(TechniqueUtility.Affinity(p, c.Main.def) >= 0f, p.kindDef + " conflicts with the sect technique");
             Check(!p.Dead, p.kindDef + " generated dead");
@@ -845,7 +845,7 @@ namespace WenDao.Tests
             return d.MadeFromStuff ? GenStuff.DefaultStuffFor(d).defName : null;
         }
 
-        private static int Injuries(Pawn p) => p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Count();
+        private static int Injuries(Pawn p) => p.health.hediffSet.hediffs.Count(h => h is Hediff_Injury || h is Hediff_MissingPart);
 
         private static float Wounds(Pawn p) => p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(i => i.Severity);
 

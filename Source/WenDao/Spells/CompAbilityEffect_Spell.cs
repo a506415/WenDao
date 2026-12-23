@@ -6,6 +6,22 @@ using Verse;
 
 namespace WenDao
 {
+    /// <summary>非玩家修士在戰鬥中何時施放。</summary>
+    public enum SpellAIUse
+    {
+        Never,
+        /// <summary>對敵人施放。</summary>
+        Attack,
+        /// <summary>剛受到攻擊時。</summary>
+        WhenHurt,
+        /// <summary>敵人尚有一段距離，用來接近。</summary>
+        Approach,
+        /// <summary>自己受傷時。</summary>
+        Heal,
+        /// <summary>傷重時的最後手段。</summary>
+        Desperate
+    }
+
     /// <summary>每個法術必備：真元消耗、折壽、屬性。由哪部功法傳授見 TechniqueDef.spells。</summary>
     public class CompProperties_Spell : CompProperties_AbilityEffect
     {
@@ -14,6 +30,7 @@ namespace WenDao
         public float lifespanCost;
         public List<SpiritElementDef> elements = new List<SpiritElementDef>();
         public bool autoCastDefensive;
+        public SpellAIUse aiUse;
 
         public CompProperties_Spell()
         {

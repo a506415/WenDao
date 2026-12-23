@@ -54,6 +54,12 @@ namespace WenDao
         public float spellElementBonus = 0.5f;
         public float bloodBurningSpellPower = 1.5f;
         public int autoDefendWindowTicks = 120;
+        public int aiEngageWindowTicks = 600;
+        public FloatRange aiApproachRange = new FloatRange(8f, 40f);
+        public float aiHealBelow = 0.7f;
+        public float aiDesperateBelow = 0.5f;
+        /// <summary>高階修士的境界最多比殖民地最高境界多幾階。</summary>
+        public int realmsAboveColony = 1;
 
         public float alchemySkillPerRealm = 3f;
         public float arraySkillPerRealm = 3f;
@@ -87,6 +93,9 @@ namespace WenDao
 
         /// <summary>此境界的壽元上限（年）。</summary>
         public float lifespanYears = 100f;
+
+        /// <summary>殖民者在此境界初階與圓滿時，額外計入襲擊點數；沒有功法者不計。</summary>
+        public FloatRange raidPoints = FloatRange.Zero;
 
         /// <summary>壽元將盡前不得原版老化疾病。</summary>
         public bool delaysAgeing;

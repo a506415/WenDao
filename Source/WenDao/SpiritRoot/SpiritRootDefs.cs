@@ -56,6 +56,7 @@ namespace WenDao
         public static GameConditionDef WD_HeavenlyTribulation;
         public static JobDef WD_EndureTribulation;
         public static HediffDef WD_BloodBurning;
+        public static JobDef WD_CastSpell;
         public static HediffDef WD_PillToxicity;
         public static WorkTypeDef WD_Alchemy;
         public static JobDef WD_SetupArray;

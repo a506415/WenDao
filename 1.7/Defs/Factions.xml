@@ -29,6 +29,7 @@
         <realm>WD_QiRefining</realm>
         <stage>1~5</stage>
         <techniqueLayer>1~2</techniqueLayer>
+        <slipChance>0.03</slipChance>
       </li>
     </modExtensions>
   </PawnKindDef>
@@ -46,6 +47,7 @@
         <realm>WD_QiRefining</realm>
         <stage>5~9</stage>
         <techniqueLayer>2~4</techniqueLayer>
+        <slipChance>0.08</slipChance>
       </li>
     </modExtensions>
   </PawnKindDef>
@@ -68,6 +70,30 @@
         <realm>WD_FoundationEstablishment</realm>
         <stage>1~3</stage>
         <techniqueLayer>3~6</techniqueLayer>
+        <slipChance>0.3</slipChance>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="WD_CultivatorBase">
+    <defName>WD_GrandElder</defName>
+    <label>grand elder</label>
+    <combatPower>320</combatPower>
+    <weaponMoney>900~1800</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <minGenerationAge>70</minGenerationAge>
+    <maxGenerationAge>95</maxGenerationAge>
+    <itemQuality>Good</itemQuality>
+    <apparelMoney>600~1200</apparelMoney>
+    <modExtensions>
+      <li Class="WenDao.CultivatorKindExtension">
+        <realm>WD_GoldenCore</realm>
+        <scalesWithColony>true</scalesWithColony>
+        <stage>1~4</stage>
+        <techniqueLayer>4~6</techniqueLayer>
+        <slipChance>0.6</slipChance>
       </li>
     </modExtensions>
   </PawnKindDef>
@@ -110,6 +136,7 @@
           <WD_OuterDisciple>10</WD_OuterDisciple>
           <WD_InnerDisciple>6</WD_InnerDisciple>
           <WD_SectElder>2</WD_SectElder>
+          <WD_GrandElder>0.7</WD_GrandElder>
         </options>
       </li>
       <li>
@@ -141,6 +168,7 @@
           <WD_OuterDisciple>10</WD_OuterDisciple>
           <WD_InnerDisciple>7</WD_InnerDisciple>
           <WD_SectElder>3</WD_SectElder>
+          <WD_GrandElder>0.7</WD_GrandElder>
         </options>
       </li>
     </pawnGroupMakers>
