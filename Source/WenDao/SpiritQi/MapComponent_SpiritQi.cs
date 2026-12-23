@@ -174,7 +174,8 @@ namespace WenDao
             unsettled.RemoveWhere(i =>
             {
                 float gap = TargetQi(i) - qi[i];
-                if (Mathf.Abs(gap) <= 0.001f)
+                // 門檻須遠小於單次抽取量（約 0.001），否則單人打坐抽走的靈氣會立刻被補滿。
+                if (Mathf.Abs(gap) <= 0.0001f)
                 {
                     qi[i] = TargetQi(i);
                     return true;
