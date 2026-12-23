@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 宗門小人 =====
+       境界由 CultivatorKindExtension 決定，功法由所屬派系的 SectExtension 決定。裝備暫用原版部落與中世紀物品。 -->
+  <PawnKindDef Name="WD_CultivatorBase" ParentName="TribalBase" Abstract="True">
+    <defaultFactionDef>WD_Faction_Rogue</defaultFactionDef>
+    <minGenerationAge>16</minGenerationAge>
+    <itemQuality>Normal</itemQuality>
+    <gearHealthRange>0.7~2.0</gearHealthRange>
+    <apparelMoney>200~400</apparelMoney>
+    <requiredWorkTags>
+      <li>Violent</li>
+    </requiredWorkTags>
+    <initialWillRange>3~5</initialWillRange>
+    <initialResistanceRange>15~28</initialResistanceRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="WD_CultivatorBase">
+    <defName>WD_OuterDisciple</defName>
+    <label>outer disciple</label>
+    <combatPower>55</combatPower>
+    <weaponMoney>150~300</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeDecent</li>
+    </weaponTags>
+    <modExtensions>
+      <li Class="WenDao.CultivatorKindExtension">
+        <realm>WD_QiRefining</realm>
+        <stage>1~5</stage>
+        <techniqueLayer>1~2</techniqueLayer>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="WD_CultivatorBase">
+    <defName>WD_InnerDisciple</defName>
+    <label>inner disciple</label>
+    <combatPower>85</combatPower>
+    <weaponMoney>300~600</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <modExtensions>
+      <li Class="WenDao.CultivatorKindExtension">
+        <realm>WD_QiRefining</realm>
+        <stage>5~9</stage>
+        <techniqueLayer>2~4</techniqueLayer>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="WD_CultivatorBase">
+    <defName>WD_SectElder</defName>
+    <label>sect elder</label>
+    <combatPower>150</combatPower>
+    <weaponMoney>600~1200</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeAdvanced</li>
+    </weaponTags>
+    <factionLeader>true</factionLeader>
+    <minGenerationAge>45</minGenerationAge>
+    <maxGenerationAge>90</maxGenerationAge>
+    <itemQuality>Good</itemQuality>
+    <apparelMoney>400~800</apparelMoney>
+    <modExtensions>
+      <li Class="WenDao.CultivatorKindExtension">
+        <realm>WD_FoundationEstablishment</realm>
+        <stage>1~3</stage>
+        <techniqueLayer>3~6</techniqueLayer>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="WD_CultivatorBase">
+    <defName>WD_SectTrader</defName>
+    <label>sect steward</label>
+    <combatPower>60</combatPower>
+    <weaponMoney>150~300</weaponMoney>
+    <weaponTags>
+      <li>MedievalMeleeDecent</li>
+    </weaponTags>
+    <trader>true</trader>
+    <modExtensions>
+      <li Class="WenDao.CultivatorKindExtension">
+        <realm>WD_QiRefining</realm>
+        <stage>3~7</stage>
+        <techniqueLayer>1~3</techniqueLayer>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <!-- ===== 派系 ===== -->
+  <FactionDef Name="WD_SectBase" ParentName="TribeBase" Abstract="True">
+    <pawnSingular>disciple</pawnSingular>
+    <pawnsPlural>disciples</pawnsPlural>
+    <categoryTag>WD_Sect</categoryTag>
+    <leaderTitle>sect master</leaderTitle>
+    <listOrderPriority>25</listOrderPriority>
+    <settlementGenerationWeight>0.35</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <configurationListOrderPriority>35</configurationListOrderPriority>
+    <settlementNameMaker>WD_NamerSectSettlement</settlementNameMaker>
+    <pawnGroupMakers Inherit="False">
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <WD_OuterDisciple>10</WD_OuterDisciple>
+          <WD_InnerDisciple>6</WD_InnerDisciple>
+          <WD_SectElder>2</WD_SectElder>
+        </options>
+      </li>
+      <li>
+        <kindDef>Peaceful</kindDef>
+        <options>
+          <WD_OuterDisciple>10</WD_OuterDisciple>
+          <WD_InnerDisciple>5</WD_InnerDisciple>
+          <WD_SectElder>1</WD_SectElder>
+        </options>
+      </li>
+      <li>
+        <kindDef>Trader</kindDef>
+        <traders>
+          <WD_SectTrader>1</WD_SectTrader>
+        </traders>
+        <carriers>
+          <Muffalo>6</Muffalo>
+          <Dromedary>5</Dromedary>
+          <Alpaca>2</Alpaca>
+        </carriers>
+        <guards>
+          <WD_OuterDisciple>10</WD_OuterDisciple>
+          <WD_InnerDisciple>5</WD_InnerDisciple>
+        </guards>
+      </li>
+      <li>
+        <kindDef>Settlement</kindDef>
+        <options>
+          <WD_OuterDisciple>10</WD_OuterDisciple>
+          <WD_InnerDisciple>7</WD_InnerDisciple>
+          <WD_SectElder>3</WD_SectElder>
+        </options>
+      </li>
+    </pawnGroupMakers>
+  </FactionDef>
+
+  <FactionDef ParentName="WD_SectBase">
+    <defName>WD_Faction_Evergreen</defName>
+    <label>Evergreen Sect</label>
+    <fixedName>Evergreen Sect</fixedName>
+    <description>A righteous sect that lives among old forests and springs. Its elders are known for their elixirs and healing arts, and it trades openly with anyone who respects the land.</description>
+    <colorSpectrum Inherit="False">
+      <li>(0.35,0.75,0.4)</li>
+    </colorSpectrum>
+    <caravanTraderKinds Inherit="False">
+      <li>WD_Trader_Evergreen</li>
+    </caravanTraderKinds>
+    <visitorTraderKinds Inherit="False">
+      <li>WD_Trader_Evergreen</li>
+    </visitorTraderKinds>
+    <baseTraderKinds Inherit="False">
+      <li>WD_Trader_Evergreen</li>
+    </baseTraderKinds>
+    <modExtensions>
+      <li Class="WenDao.SectExtension">
+        <techniques>
+          <li>WD_Technique_Evergreen</li>
+          <li>WD_Technique_ProfoundWater</li>
+          <li>WD_Technique_Breathing</li>
+        </techniques>
+      </li>
+    </modExtensions>
+  </FactionDef>
+
+  <FactionDef ParentName="WD_SectBase">
+    <defName>WD_Faction_HeavenlySword</defName>
+    <label>Heavenly Sword Sect</label>
+    <fixedName>Heavenly Sword Sect</fixedName>
+    <description>A righteous sect of sword cultivators who guard rich spirit stone mines. Proud and blunt, but fair in trade.</description>
+    <colorSpectrum Inherit="False">
+      <li>(0.75,0.8,0.95)</li>
+    </colorSpectrum>
+    <caravanTraderKinds Inherit="False">
+      <li>WD_Trader_HeavenlySword</li>
+    </caravanTraderKinds>
+    <visitorTraderKinds Inherit="False">
+      <li>WD_Trader_HeavenlySword</li>
+    </visitorTraderKinds>
+    <baseTraderKinds Inherit="False">
+      <li>WD_Trader_HeavenlySword</li>
+    </baseTraderKinds>
+    <modExtensions>
+      <li Class="WenDao.SectExtension">
+        <techniques>
+          <li>WD_Technique_MetalSword</li>
+          <li>WD_Technique_BlazingFire</li>
+          <li>WD_Technique_Breathing</li>
+        </techniques>
+      </li>
+    </modExtensions>
+  </FactionDef>
+
+  <FactionDef ParentName="WD_SectBase">
+    <defName>WD_Faction_Rogue</defName>
+    <label>Rogue Cultivator League</label>
+    <fixedName>Rogue Cultivator League</fixedName>
+    <description>Cultivators without a sect, banded together for safety. They sell whatever they have found, without asking or answering many questions.</description>
+    <colorSpectrum Inherit="False">
+      <li>(0.75,0.65,0.4)</li>
+    </colorSpectrum>
+    <caravanTraderKinds Inherit="False">
+      <li>WD_Trader_Rogue</li>
+    </caravanTraderKinds>
+    <visitorTraderKinds Inherit="False">
+      <li>WD_Trader_Rogue</li>
+    </visitorTraderKinds>
+    <baseTraderKinds Inherit="False">
+      <li>WD_Trader_Rogue</li>
+    </baseTraderKinds>
+    <modExtensions>
+      <li Class="WenDao.SectExtension">
+        <techniques>
+          <li>WD_Technique_Breathing</li>
+          <li>WD_Technique_ThickEarth</li>
+          <li>WD_Technique_BlazingFire</li>
+          <li>WD_Technique_Evergreen</li>
+        </techniques>
+      </li>
+    </modExtensions>
+  </FactionDef>
+
+  <FactionDef ParentName="WD_SectBase">
+    <defName>WD_Faction_BloodFiend</defName>
+    <label>Blood Fiend Cult</label>
+    <fixedName>Blood Fiend Cult</fixedName>
+    <description>A demonic cult that treats other people's lives as fuel for its own cultivation. There is no reasoning with it.</description>
+    <colorSpectrum Inherit="False">
+      <li>(0.65,0.1,0.15)</li>
+    </colorSpectrum>
+    <caravanTraderKinds Inherit="False" />
+    <visitorTraderKinds Inherit="False" />
+    <baseTraderKinds Inherit="False" />
+    <permanentEnemy>true</permanentEnemy>
+    <raidLootMaker>WD_BloodFiendRaidLoot</raidLootMaker>
+    <modExtensions>
+      <li Class="WenDao.SectExtension">
+        <techniques>
+          <li>WD_Technique_BloodBurning</li>
+          <li>WD_Technique_BlazingFire</li>
+        </techniques>
+      </li>
+    </modExtensions>
+  </FactionDef>
+
+  <RulePackDef>
+    <defName>WD_NamerSectSettlement</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[first] [second]</li>
+        <li>first->Azure</li>
+        <li>first->Jade</li>
+        <li>first->Cloud</li>
+        <li>first->Moon</li>
+        <li>first->Crane</li>
+        <li>first->Pine</li>
+        <li>first->Mist</li>
+        <li>first->Star</li>
+        <li>second->Peak</li>
+        <li>second->Valley</li>
+        <li>second->Grotto</li>
+        <li>second->Cliff</li>
+        <li>second->Terrace</li>
+        <li>second->Pool</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <ThingSetMakerDef>
+    <defName>WD_BloodFiendRaidLoot</defName>
+    <root Class="ThingSetMaker_MarketValue">
+      <fixedParams>
+        <filter>
+          <thingDefs>
+            <li>Silver</li>
+            <li>WD_SpiritStone</li>
+            <li>WD_Slip_BloodBurning</li>
+            <li>WD_Slip_BlazingFire</li>
+          </thingDefs>
+        </filter>
+      </fixedParams>
+    </root>
+  </ThingSetMakerDef>
+
+</Defs>

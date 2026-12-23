@@ -130,4 +130,8 @@
   <WD_StudySlip>Study {0}</WD_StudySlip>
   <WD_SlipProgress>{0} has studied {1}</WD_SlipProgress>
   <WD_StatPartTechnique>Technique, {0}: {1}</WD_StatPartTechnique>
+
+  <!-- Factions -->
+  <WD_LetterSectsLabel>Sects of cultivators</WD_LetterSectsLabel>
+  <WD_LetterSects>Word has reached you that cultivators have settled in this world:\n\n{0}</WD_LetterSects>
 </LanguageData>

@@ -9,6 +9,9 @@
     <baseGainPerHour>1.0</baseGainPerHour>
     <groundEfficiency>0.6</groundEfficiency>
     <sessionTicks>5000</sessionTicks>
+    <!-- 蒲團放入靈石時的效率倍率，與每小時消耗 -->
+    <cushionStoneFactor>1.5</cushionStoneFactor>
+    <cushionStonesPerHour>0.5</cushionStonesPerHour>
 
     <!-- 天地靈氣 -->
     <mapBaseQi>0.7~1.3</mapBaseQi>

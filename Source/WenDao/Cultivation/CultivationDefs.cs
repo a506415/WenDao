@@ -10,6 +10,8 @@ namespace WenDao
         public float baseGainPerHour = 1f;
         public float groundEfficiency = 0.6f;
         public int sessionTicks = 5000;
+        public float cushionStoneFactor = 1.5f;
+        public float cushionStonesPerHour = 0.5f;
 
         public FloatRange mapBaseQi = new FloatRange(0.7f, 1.3f);
         public float qiNoiseAmplitude = 0.35f;

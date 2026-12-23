@@ -608,6 +608,124 @@ namespace WenDao.Tests
             Check(p.CurJobDef != WD_DefOf.WD_Cultivate, "cultivates outside the slot with the work type off");
         }
 
+        // ===== 派系與靈石 =====
+
+        private static readonly string[] Traders = { "WD_Faction_Evergreen", "WD_Faction_HeavenlySword", "WD_Faction_Rogue" };
+
+        private static Faction Sect(string def)
+        {
+            Faction f = Find.FactionManager.FirstFactionOfDef(Def<FactionDef>(def));
+            Check(f != null, def + " missing from the world");
+            return f;
+        }
+
+        private static void CheckCultivator(Pawn p, Faction f)
+        {
+            var ext = p.kindDef.GetModExtension<CultivatorKindExtension>();
+            Hediff_Cultivation c = p.GetCultivation();
+            Check(c != null && c.realm.order >= ext.realm.order, p.kindDef + " has the wrong realm");
+            Check(c.Main != null && f.def.GetModExtension<SectExtension>().techniques.Contains(c.Main.def), p.kindDef + " practises no technique of " + f.def);
+            Check(TechniqueUtility.Affinity(p, c.Main.def) >= 0f, p.kindDef + " conflicts with the sect technique");
+            Check(!p.Dead, p.kindDef + " generated dead");
+            Check(Zhenyuan(p)?.CurLevel > 0f, p.kindDef + " has no essence: " + (Zhenyuan(p)?.CurLevel.ToString() ?? "no need") + ", main " + c.Main.Label + ", max " + c.ZhenyuanMax);
+            Check(c.LifespanRemainingYears > 0f, p.kindDef + " has no lifespan, age " + p.ageTracker.AgeBiologicalYears);
+        }
+
+        private static void CheckLeaders(string when)
+        {
+            foreach (Faction f in Find.FactionManager.AllFactionsVisible.Where(f => !f.IsPlayer))
+                Check(f.leader != null && !f.leader.Dead && !f.leader.Destroyed && !f.leader.Discarded && (f.leader.Spawned || Find.WorldPawns.Contains(f.leader)),
+                    f.Name + " leader is broken " + when + ": " + (f.leader == null ? "null" : f.leader.LabelShort + " dead " + f.leader.Dead + " destroyed " + f.leader.Destroyed
+                    + " discarded " + f.leader.Discarded + " spawned " + f.leader.Spawned + " world " + Find.WorldPawns.Contains(f.leader)));
+        }
+
+        [DebugAction(Cat, "Faction: sects in the world", allowedGameStates = OnMap)]
+        private static void SectsInWorld()
+        {
+            foreach (string def in Traders)
+            {
+                Faction f = Sect(def);
+                Check(f.PlayerRelationKind == FactionRelationKind.Neutral, def + " does not start neutral");
+                Check(f.leader?.GetCultivation()?.realm.defName == "WD_FoundationEstablishment", def + " leader is not a foundation cultivator");
+                Check(Find.WorldObjects.Settlements.Any(s => s.Faction == f), def + " has no settlement");
+            }
+            Faction fiend = Sect("WD_Faction_BloodFiend");
+            Check(fiend.HostileTo(Faction.OfPlayer) && fiend.def.permanentEnemy, "blood fiends are not hostile");
+            Check(fiend.Name == "血煞教", "faction name not translated: " + fiend.Name);
+            CheckLeaders("at start");
+            foreach (string def in Traders.Append("WD_Faction_BloodFiend"))
+            {
+                foreach (PawnKindDef kind in DefDatabase<PawnKindDef>.AllDefs.Where(k => k.HasModExtension<CultivatorKindExtension>()))
+                {
+                    for (int i = 0; i < 25; i++)
+                    {
+                        Pawn p = PawnGenerator.GeneratePawn(kind, Sect(def));
+                        CheckCultivator(p, Sect(def));
+                        Dismiss(p);
+                    }
+                }
+                CheckLeaders("after generating pawns of " + def);
+            }
+        }
+
+        [DebugAction(Cat, "Faction: sect caravans trade", allowedGameStates = OnMap)]
+        private static void SectCaravans()
+        {
+            ClearSite();
+            Mortal(Site); // 沒有殖民者在場時原版會略過事件
+            var sellable = Def<ThingDef>("WD_Lingzhi");
+            foreach (string def in Traders.Concat(Traders).Concat(Traders))
+            {
+                Faction f = Sect(def);
+                TraderKindDef kind = f.def.caravanTraderKinds.Single();
+                Check(IncidentDefOf.TraderCaravanArrival.Worker.TryExecute(new IncidentParms { target = TestMap, faction = f, traderKind = kind, points = 500f }), def + " caravan did not arrive");
+                Pawn trader = TestMap.mapPawns.SpawnedPawnsInFaction(f).FirstOrDefault(p => p.TraderKind != null);
+                Check(trader != null, def + " caravan has no trader: " + string.Join(", ", TestMap.mapPawns.AllPawnsSpawned.Where(p => p.Faction == f).Select(p => p.kindDef.defName + (p.Dead ? " dead" : "") + (p.trader == null ? "" : " tracker"))));
+                CheckCultivator(trader, f);
+                var goods = trader.trader.Goods.ToList();
+                Check(goods.Any(t => t.def.defName == "WD_SpiritStone"), def + " sells no spirit stones");
+                Check(goods.Any(t => t.TryGetComp<CompTechniqueSlip>() != null), def + " sells no slips");
+                Check(kind.WillTrade(sellable), def + " does not buy lingzhi");
+                foreach (Pawn p in TestMap.mapPawns.SpawnedPawnsInFaction(f).ToList())
+                    Dismiss(p);
+            }
+            foreach (TraderKindDef kind in DefDatabase<TraderKindDef>.AllDefs.Where(k => !k.defName.StartsWith("WD_")))
+                Check(!kind.stockGenerators.OfType<StockGenerator_Category>().Any(g => g.HandlesThingDef(Def<ThingDef>("WD_LongevityPill"))), kind + " may stock elixirs");
+        }
+
+        [DebugAction(Cat, "Faction: blood fiend raid", allowedGameStates = OnMap)]
+        private static void BloodFiendRaid()
+        {
+            ClearSite();
+            Mortal(Site);
+            Faction f = Sect("WD_Faction_BloodFiend");
+            Check(IncidentDefOf.RaidEnemy.Worker.TryExecute(new IncidentParms { target = TestMap, faction = f, points = 600f, forced = true }), "raid did not start");
+            var raiders = TestMap.mapPawns.SpawnedPawnsInFaction(f).ToList();
+            Check(raiders.Count >= 3, "only " + raiders.Count + " raiders");
+            foreach (Pawn p in raiders)
+                CheckCultivator(p, f);
+            Tick(600);
+            Check(f.def.raidLootMaker.root.Generate(new ThingSetMakerParams { totalMarketValueRange = new FloatRange(800f, 900f) }).Count > 0, "raid loot is empty");
+        }
+
+        [DebugAction(Cat, "Cultivate: spirit stones in the cushion", allowedGameStates = OnMap)]
+        private static void CushionStones()
+        {
+            ClearSite(1f);
+            Pawn p = Cultivator(Site);
+            Thing cushion = Place("WD_MeditationCushion", Site, Stuff("WD_MeditationCushion"));
+            CompRefuelable fuel = cushion.TryGetComp<CompRefuelable>();
+            Check(!fuel.allowAutoRefuel, "cushion takes stones without being asked");
+            float plain = CultivationUtility.GainPerHour(p, Site, CultivationUtility.SpotEfficiency(cushion));
+            fuel.Refuel(2f);
+            Near(CultivationUtility.GainPerHour(p, Site, CultivationUtility.SpotEfficiency(cushion)) / plain, 1.5f, 0.001f, "stone speed");
+            Order(p, WD_DefOf.WD_Cultivate, cushion);
+            Tick(4900);
+            Near(fuel.Fuel, 1f, 0.11f, "stones left after two hours");
+            fuel.ConsumeFuel(10f);
+            Near(CultivationUtility.SpotEfficiency(cushion), 1f, 0.001f, "efficiency without stones");
+        }
+
         // ===== 存讀檔 =====
 
         [DebugAction(Cat, "Save 1: prepare", allowedGameStates = OnMap)]
@@ -631,6 +749,7 @@ namespace WenDao.Tests
             array.TryGetComp<CompQiArray>().Setup(p);
             Tick(5000);
             legacy.GetCultivation().techniques = null;
+            CheckLeaders("before saving");
         }
 
         [DebugAction(Cat, "Save 2: verify after reload", allowedGameStates = OnMap)]
@@ -695,6 +814,20 @@ namespace WenDao.Tests
             Find.Selector.ClearSelection();
             Find.Selector.Select(p, false);
             Find.WindowStack.Add(new FloatMenu(TechniqueUtility.MenuOptions(p.GetCultivation()).ToList()));
+        }
+
+        [DebugAction(Cat, "View 4: trade with a sect", allowedGameStates = OnMap)]
+        private static void ViewTrade()
+        {
+            Find.WindowStack.TryRemove(typeof(FloatMenu), false);
+            ClearSite();
+            Pawn p = Cultivator(Site);
+            Place("WD_SpiritStone", Site + new IntVec3(1, 0, 0), count: 50);
+            Place("Silver", Site + new IntVec3(2, 0, 0), count: 300);
+            Faction f = Sect("WD_Faction_Evergreen");
+            IncidentDefOf.TraderCaravanArrival.Worker.TryExecute(new IncidentParms { target = TestMap, faction = f, traderKind = f.def.caravanTraderKinds.Single(), points = 500f });
+            Pawn trader = TestMap.mapPawns.SpawnedPawnsInFaction(f).First(x => x.TraderKind != null);
+            Find.WindowStack.Add(new Dialog_Trade(p, trader));
         }
 
         // ===== 小工具 =====

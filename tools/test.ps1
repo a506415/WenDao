@@ -54,7 +54,7 @@ try {
         $r = Api POST "/dev/debug-actions/run?id=$([uri]::EscapeDataString($t.id))" @{} 300
         $bad = @()
         if (-not $r.success) { $bad += $r.errors }
-        else { $bad += (Api GET "/dev/logs?level=error&after_id=$mark&include_stack_trace=true").data.entries | ForEach-Object { "logged error: $($_.message)`n$($_.stack_trace)" } }
+        else { $bad += (Api GET "/dev/logs?level=error&after_id=$mark&include_stack_trace=true").data.entries | ForEach-Object { "logged error: $($_.message)`n$((($_.stack_trace -split "`n") | Select-Object -First 8) -join "`n")" } }
         $secs = $sw.Elapsed.TotalSeconds.ToString('0.0')
         if ($bad) { "FAIL $($t.name) (${secs}s)"; $bad | ForEach-Object { "     $_" }; $failed++ } else { "ok   $($t.name) (${secs}s)" }
         if ($t.name -match '^View (\d+)') {

@@ -78,11 +78,12 @@ namespace WenDao
         }
 
         /// <summary>生成時呼叫；任何例外都吞掉並記錄，絕不打斷原版小人生成。</summary>
-        public static void TryGiveOnGeneration(Pawn pawn)
+        public static void TryGiveOnGeneration(Pawn pawn, RimWorld.Faction faction = null)
         {
             try
             {
                 EnsureSpiritRoot(pawn);
+                SectUtility.TryMakeCultivator(pawn, faction ?? pawn?.Faction);
             }
             catch (Exception ex)
             {

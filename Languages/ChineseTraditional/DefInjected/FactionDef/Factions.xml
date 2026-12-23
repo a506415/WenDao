@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_Faction_Evergreen.label>青木宗</WD_Faction_Evergreen.label>
+  <WD_Faction_Evergreen.fixedName>青木宗</WD_Faction_Evergreen.fixedName>
+  <WD_Faction_Evergreen.description>隱居古木靈泉之間的正道宗門，以丹藥與療傷之術聞名，樂於與尊重山林者往來交易。</WD_Faction_Evergreen.description>
+  <WD_Faction_Evergreen.pawnSingular>弟子</WD_Faction_Evergreen.pawnSingular>
+  <WD_Faction_Evergreen.pawnsPlural>弟子</WD_Faction_Evergreen.pawnsPlural>
+  <WD_Faction_Evergreen.leaderTitle>掌門</WD_Faction_Evergreen.leaderTitle>
+  <WD_Faction_HeavenlySword.label>天劍宗</WD_Faction_HeavenlySword.label>
+  <WD_Faction_HeavenlySword.fixedName>天劍宗</WD_Faction_HeavenlySword.fixedName>
+  <WD_Faction_HeavenlySword.description>鎮守靈石礦脈的劍修宗門。門人心高氣傲，言行直率，交易卻極為公道。</WD_Faction_HeavenlySword.description>
+  <WD_Faction_HeavenlySword.pawnSingular>弟子</WD_Faction_HeavenlySword.pawnSingular>
+  <WD_Faction_HeavenlySword.pawnsPlural>弟子</WD_Faction_HeavenlySword.pawnsPlural>
+  <WD_Faction_HeavenlySword.leaderTitle>掌門</WD_Faction_HeavenlySword.leaderTitle>
+  <WD_Faction_Rogue.label>散修盟</WD_Faction_Rogue.label>
+  <WD_Faction_Rogue.fixedName>散修盟</WD_Faction_Rogue.fixedName>
+  <WD_Faction_Rogue.description>無門無派的修士為求自保而結成的鬆散同盟。什麼都賣，來歷不問也不答。</WD_Faction_Rogue.description>
+  <WD_Faction_Rogue.pawnSingular>散修</WD_Faction_Rogue.pawnSingular>
+  <WD_Faction_Rogue.pawnsPlural>散修</WD_Faction_Rogue.pawnsPlural>
+  <WD_Faction_Rogue.leaderTitle>盟主</WD_Faction_Rogue.leaderTitle>
+  <WD_Faction_BloodFiend.label>血煞教</WD_Faction_BloodFiend.label>
+  <WD_Faction_BloodFiend.fixedName>血煞教</WD_Faction_BloodFiend.fixedName>
+  <WD_Faction_BloodFiend.description>視他人性命為修煉資糧的魔道宗門，毫無和談餘地。</WD_Faction_BloodFiend.description>
+  <WD_Faction_BloodFiend.pawnSingular>魔修</WD_Faction_BloodFiend.pawnSingular>
+  <WD_Faction_BloodFiend.pawnsPlural>魔修</WD_Faction_BloodFiend.pawnsPlural>
+  <WD_Faction_BloodFiend.leaderTitle>教主</WD_Faction_BloodFiend.leaderTitle>
+</LanguageData>

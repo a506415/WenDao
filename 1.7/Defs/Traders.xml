@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 宗門商隊、訪客與據點共用貨單。countRange 為 0 表示只收購。 -->
+
+  <TraderKindDef>
+    <defName>WD_Trader_Evergreen</defName>
+    <label>elixir merchant</label>
+    <stockGenerators>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>Silver</li>
+        </thingDefs>
+        <countRange>500~900</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_SpiritStone</li>
+        </thingDefs>
+        <countRange>40~100</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_SpiritHerb</li>
+        </thingDefs>
+        <countRange>40~120</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Lingzhi</li>
+        </thingDefs>
+        <countRange>0~6</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_QiGatheringPill</li>
+          <li>WD_EssencePill</li>
+          <li>WD_HealingPill</li>
+        </thingDefs>
+        <countRange>2~6</countRange>
+        <kinds>2~3</kinds>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_FoundationPill</li>
+        </thingDefs>
+        <countRange>0~2</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_LongevityPill</li>
+        </thingDefs>
+        <countRange>0~1</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Slip_Breathing</li>
+          <li>WD_Slip_Evergreen</li>
+          <li>WD_Slip_ProfoundWater</li>
+        </thingDefs>
+        <countRange>1</countRange>
+        <kinds>1~2</kinds>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>MedicineHerbal</li>
+        </thingDefs>
+        <countRange>10~30</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <TraderKindDef>
+    <defName>WD_Trader_HeavenlySword</defName>
+    <label>spirit stone merchant</label>
+    <stockGenerators>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>Silver</li>
+        </thingDefs>
+        <countRange>600~1100</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_SpiritStone</li>
+        </thingDefs>
+        <countRange>120~280</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>Steel</li>
+        </thingDefs>
+        <countRange>100~300</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Slip_Breathing</li>
+          <li>WD_Slip_MetalSword</li>
+          <li>WD_Slip_BlazingFire</li>
+        </thingDefs>
+        <countRange>1</countRange>
+        <kinds>1~2</kinds>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_SpiritHerb</li>
+          <li>WD_Lingzhi</li>
+          <li>WD_QiGatheringPill</li>
+          <li>WD_EssencePill</li>
+          <li>WD_HealingPill</li>
+          <li>WD_FoundationPill</li>
+          <li>WD_LongevityPill</li>
+        </thingDefs>
+        <countRange>0</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+  <TraderKindDef>
+    <defName>WD_Trader_Rogue</defName>
+    <label>wandering peddler</label>
+    <stockGenerators>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>Silver</li>
+        </thingDefs>
+        <countRange>300~700</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_SpiritStone</li>
+        </thingDefs>
+        <countRange>20~80</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_QiGatheringPill</li>
+          <li>WD_EssencePill</li>
+          <li>WD_HealingPill</li>
+          <li>WD_FoundationPill</li>
+        </thingDefs>
+        <countRange>1~3</countRange>
+        <kinds>1~2</kinds>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Slip_Breathing</li>
+          <li>WD_Slip_Evergreen</li>
+          <li>WD_Slip_BlazingFire</li>
+          <li>WD_Slip_ThickEarth</li>
+          <li>WD_Slip_BloodBurning</li>
+        </thingDefs>
+        <countRange>1</countRange>
+        <kinds>1~2</kinds>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_SpiritHerb</li>
+          <li>WD_Lingzhi</li>
+          <li>WD_LongevityPill</li>
+        </thingDefs>
+        <countRange>0</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+</Defs>

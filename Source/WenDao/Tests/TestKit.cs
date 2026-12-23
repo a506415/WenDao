@@ -32,7 +32,7 @@ namespace WenDao.Tests
             foreach (Pawn p in TestMap.mapPawns.AllPawnsSpawned.ToList())
             {
                 if (!p.IsColonist || p.Position.InHorDistOf(Site, 30f))
-                    p.Destroy();
+                    Dismiss(p);
             }
             foreach (GameCondition c in TestMap.gameConditionManager.ActiveConditions.ToList())
                 c.End();
@@ -48,6 +48,16 @@ namespace WenDao.Tests
                 TestMap.fogGrid.Unfog(cell);
             }
             SetQi(qi);
+        }
+
+        /// <summary>移除小人；派系領袖可能親自帶隊，須送回世界，否則存檔後會遺失。</summary>
+        public static void Dismiss(Pawn p)
+        {
+            bool leader = PawnUtility.IsFactionLeader(p);
+            if (p.Spawned)
+                p.DeSpawn();
+            if (!Find.WorldPawns.Contains(p))
+                Find.WorldPawns.PassToWorld(p, leader ? RimWorld.Planet.PawnDiscardDecideMode.KeepForever : RimWorld.Planet.PawnDiscardDecideMode.Discard);
         }
 
         public static void SetQi(float value)

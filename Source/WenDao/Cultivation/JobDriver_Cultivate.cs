@@ -49,6 +49,7 @@ namespace WenDao
                     return;
                 }
                 float gain = CultivationUtility.GainPerHour(pawn, pawn.Position, Efficiency) * Interval / 2500f;
+                Spot.Thing?.TryGetComp<CompRefuelable>()?.ConsumeFuel(WenDaoTuningDef.Get.cushionStonesPerHour * Interval / GenDate.TicksPerHour);
                 c.AddCultivation(gain);
                 c.AddTechniqueProgress(gain);
                 MapComponent_SpiritQi.For(pawn.Map)?.Drain(pawn.Position, Interval);

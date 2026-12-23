@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_NamerSectSettlement.rulePack.rulesStrings>
+    <li>r_name->[first][second]</li>
+    <li>first->青雲</li>
+    <li>first->玉虛</li>
+    <li>first->凌霄</li>
+    <li>first->望月</li>
+    <li>first->棲鶴</li>
+    <li>first->蒼松</li>
+    <li>first->煙嵐</li>
+    <li>first->隱星</li>
+    <li>second->峰</li>
+    <li>second->谷</li>
+    <li>second->洞</li>
+    <li>second->崖</li>
+    <li>second->台</li>
+    <li>second->潭</li>
+  </WD_NamerSectSettlement.rulePack.rulesStrings>
+</LanguageData>

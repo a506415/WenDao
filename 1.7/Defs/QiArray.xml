@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ===== 靈石（打坐消耗與通貨用途屬 Phase 2）===== -->
+  <!-- ===== 靈石：供能、打坐加速，並可向宗門以物易物===== -->
   <ThingDef ParentName="ResourceBase">
     <defName>WD_SpiritStone</defName>
     <label>spirit stone</label>
-    <description>A crystal that has soaked up spirit qi over ages. It powers formations.</description>
+    <description>A crystal that has soaked up spirit qi over ages. It powers formations, speeds up meditation when placed in a cushion, and changes hands readily between cultivators.</description>
     <graphicData>
       <!-- 佔位貼圖：原版翡翠 -->
       <texPath>Things/Item/Resource/Jade</texPath>
@@ -19,6 +19,8 @@
     <soundDrop>ChunkRock_Drop</soundDrop>
     <statBases>
       <MarketValue>8</MarketValue>
+      <!-- 近似通貨：賣價接近買價（一般貨物為 1） -->
+      <SellPriceFactor>1.4</SellPriceFactor>
       <Mass>0.1</Mass>
       <Flammability>0</Flammability>
     </statBases>

@@ -36,6 +36,22 @@
       <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
     </building>
     <comps>
+      <!-- 選用：放入靈石加速打坐，預設不自動補充 -->
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <fuelCapacity>10</fuelCapacity>
+        <fuelLabel>Spirit stones</fuelLabel>
+        <fuelGizmoLabel>Spirit stones</fuelGizmoLabel>
+        <fuelFilter>
+          <thingDefs>
+            <li>WD_SpiritStone</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <initialAllowAutoRefuel>false</initialAllowAutoRefuel>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+      </li>
       <li Class="WenDao.CompProperties_CultivationSpot">
         <efficiency>1.0</efficiency>
       </li>

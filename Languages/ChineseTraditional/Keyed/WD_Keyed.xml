@@ -130,4 +130,8 @@
   <WD_StudySlip>研讀{0}</WD_StudySlip>
   <WD_SlipProgress>{0} 已研讀 {1}</WD_SlipProgress>
   <WD_StatPartTechnique>功法．{0}：{1}</WD_StatPartTechnique>
+
+  <!-- 派系 -->
+  <WD_LetterSectsLabel>修真宗門現世</WD_LetterSectsLabel>
+  <WD_LetterSects>有消息傳來，此界已有修士開宗立派：\n\n{0}</WD_LetterSects>
 </LanguageData>

@@ -55,7 +55,10 @@ namespace WenDao
         public static float SpotEfficiency(Thing spot)
         {
             CompCultivationSpot comp = spot?.TryGetComp<CompCultivationSpot>();
-            return comp != null ? comp.Props.efficiency : WenDaoTuningDef.Get.groundEfficiency;
+            if (comp == null)
+                return WenDaoTuningDef.Get.groundEfficiency;
+            bool stones = spot.TryGetComp<CompRefuelable>()?.HasFuel == true;
+            return comp.Props.efficiency * (stones ? WenDaoTuningDef.Get.cushionStoneFactor : 1f);
         }
     }
 
@@ -79,7 +82,7 @@ namespace WenDao
             MapComponent_SpiritQi grid = MapComponent_SpiritQi.For(parent.Map);
             if (grid == null)
                 return null;
-            return "WD_SpotInspect".Translate(grid.QiAt(parent.Position).ToString("0.00"), Props.efficiency.ToStringPercent());
+            return "WD_SpotInspect".Translate(grid.QiAt(parent.Position).ToString("0.00"), CultivationUtility.SpotEfficiency(parent).ToStringPercent());
         }
 
         /// <summary>右鍵：閉關突破／強行突破；有人在此閉關時可為其護法。</summary>

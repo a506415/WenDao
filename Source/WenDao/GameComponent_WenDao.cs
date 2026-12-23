@@ -8,8 +8,26 @@ namespace WenDao
     /// </summary>
     public class GameComponent_WenDao : GameComponent
     {
+        /// <summary>已檢查過宗門是否存在；新遊戲由玩家在開局設定決定，不強加。</summary>
+        private bool sectsChecked;
+
         public GameComponent_WenDao(Game game)
         {
+        }
+
+        public override void StartedNewGame() => sectsChecked = true;
+
+        public override void LoadedGame()
+        {
+            if (sectsChecked)
+                return;
+            sectsChecked = true;
+            SectUtility.AddMissingFactions();
+        }
+
+        public override void ExposeData()
+        {
+            Scribe_Values.Look(ref sectsChecked, "sectsChecked");
         }
 
         public override void FinalizeInit()

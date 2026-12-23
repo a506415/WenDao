@@ -108,7 +108,7 @@
     <thingCategories>
       <li>PlantMatter</li>
     </thingCategories>
-    <tradeability>Sellable</tradeability>
+    <tradeability>All</tradeability>
     <comps>
       <li Class="CompProperties_Rottable">
         <daysToRotStart>60</daysToRotStart>
@@ -141,7 +141,7 @@
     <thingCategories>
       <li>PlantMatter</li>
     </thingCategories>
-    <tradeability>Sellable</tradeability>
+    <tradeability>All</tradeability>
     <comps>
       <li Class="CompProperties_Rottable">
         <daysToRotStart>60</daysToRotStart>
@@ -241,11 +241,22 @@
   </WorkGiverDef>
 
   <!-- ===== 丹藥 ===== -->
+  <!-- 獨立分類：不放在 Drugs 底下，否則原版藥商與部落會隨機販售 -->
+  <ThingCategoryDef>
+    <defName>WD_Elixirs</defName>
+    <label>elixirs</label>
+    <parent>Root</parent>
+    <iconPath>UI/Icons/ThingCategories/Drugs</iconPath>
+  </ThingCategoryDef>
+
   <ThingDef Name="WD_ElixirBase" ParentName="DrugPillBase" Abstract="True">
+    <thingCategories Inherit="False">
+      <li>WD_Elixirs</li>
+    </thingCategories>
     <thingClass>WenDao.Elixir</thingClass>
     <rotatable>false</rotatable>
     <stackLimit>25</stackLimit>
-    <tradeability>Sellable</tradeability>
+    <tradeability>All</tradeability>
     <generateCommonality>0</generateCommonality>
     <statBases>
       <Mass>0.01</Mass>
