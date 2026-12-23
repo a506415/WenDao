@@ -41,6 +41,8 @@ namespace WenDao
         public float alchemySkillPerRealm = 3f;
         public float arraySkillPerRealm = 3f;
         public SimpleCurve arrayStrengthBySkill;
+        public SimpleCurve wardReductionBySkill;
+        public float wardFuelPerStrike = 1f;
         public float furnaceExplosionRadius = 1.9f;
         public int furnaceExplosionDamage = 8;
         public float longevityRepeatFactor = 0.5f;
@@ -68,6 +70,9 @@ namespace WenDao
 
         /// <summary>此境界的壽元上限（年）。</summary>
         public float lifespanYears = 100f;
+
+        /// <summary>壽元將盡前不得原版老化疾病。</summary>
+        public bool delaysAgeing;
 
         /// <summary>法術威力的境界係數。</summary>
         public float spellPower = 1f;

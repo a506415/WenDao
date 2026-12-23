@@ -6,4 +6,6 @@
   <WD_MineableSpiritStone.description>蘊含靈石的岩石。</WD_MineableSpiritStone.description>
   <WD_QiGatheringArray.label>聚靈陣</WD_QiGatheringArray.label>
   <WD_QiGatheringArray.description>聚靈陣的陣眼，將靈氣引聚至周圍。建成或搬移後須由修士布陣，並以靈石供能。範圍重疊時不疊加，取最強者。</WD_QiGatheringArray.description>
+  <WD_LightningWardArray.label>避雷陣</WD_LightningWardArray.label>
+  <WD_LightningWardArray.description>避雷陣的陣眼，替陣中渡劫者卸去每道天雷的部分威力。建成或搬移後須由修士布陣，每擋一道雷消耗靈石。範圍重疊時不疊加，取最強者。</WD_LightningWardArray.description>
 </LanguageData>

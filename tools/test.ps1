@@ -1,7 +1,7 @@
 # 遊戲內自動測試：建置 Debug（含 Tests/）→ 開隔離的測試實例 → 透過 RIMAPI 逐項執行 → 還原 Release 建置。
-# 用法：pwsh tools/test.ps1 [-Filter Array] [-Screenshot]
+# 用法：pwsh tools/test.ps1 [-Filter 'Array|View']（正規表示式）；View 開頭的項目會截圖到 %TEMP%\WenDaoTest\Screenshots
 # 需要 Workshop 的 Harmony 與 RIMAPI。使用獨立存檔資料夾與埠，不碰玩家的存檔和設定；遊戲開著時 DLL 會被鎖住。
-param([string]$Filter = '', [switch]$Screenshot, [int]$Port = 8766)
+param([string]$Filter = '', [int]$Port = 8766)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
 $game = 'C:\Program Files (x86)\Steam\steamapps\common\RimWorld'
@@ -42,7 +42,7 @@ try {
     foreach ($e in (Api GET '/dev/logs?level=warning,error&limit=200').data.entries) {
         if ($e.message -notmatch '^Translation data for language .* has 276 errors') { "LOAD $($e.level): $($e.message)"; $failed++ }
     }
-    $tests = (Api GET '/dev/debug-actions?filter=WenDao.Tests').data.actions | Where-Object { $_.is_runnable -and $_.name -like "*$Filter*" } | Sort-Object name
+    $tests = (Api GET '/dev/debug-actions?filter=WenDao.Tests').data.actions | Where-Object { $_.is_runnable -and $_.name -match $Filter } | Sort-Object name
     if (-not $tests) { throw "no test matches '$Filter'" }
     foreach ($t in $tests) {
         if ($t.name -like 'Save 2*') {
@@ -57,8 +57,13 @@ try {
         else { $bad += (Api GET "/dev/logs?level=error&after_id=$mark&include_stack_trace=true").data.entries | ForEach-Object { "logged error: $($_.message)`n$($_.stack_trace)" } }
         $secs = $sw.Elapsed.TotalSeconds.ToString('0.0')
         if ($bad) { "FAIL $($t.name) (${secs}s)"; $bad | ForEach-Object { "     $_" }; $failed++ } else { "ok   $($t.name) (${secs}s)" }
+        if ($t.name -match '^View (\d+)') {
+            Start-Sleep 1
+            $shot = Api POST '/camera/screenshot/native' @{ file_name = "view$($Matches[1])"; hide_ui = $false }
+            if (-not $shot.success) { "     screenshot failed: $($shot.errors)" }
+            Start-Sleep 1
+        }
     }
-    if ($Screenshot) { (Api POST '/camera/screenshot/native' @{}) | ConvertTo-Json -Depth 4 }
 }
 finally {
     if (-not $proc.HasExited) {

@@ -74,7 +74,7 @@ namespace WenDao.Tests
             Hediff_Cultivation c = p.GetCultivation();
             Tick(4000);
             Near(c.progress, perHour * 1.6f, perHour * 0.25f, "progress after 1.6 h");
-            Check(Grid.QiAt(cushion.Position) < Grid.BaseQiAt(cushion.Position), "qi was not drained");
+            Near(Grid.BaseQiAt(cushion.Position) - Grid.QiAt(cushion.Position), 0.015f, 0.004f, "qi drained in 1.6 h");
             Check(Zhenyuan(p).CurLevel > 0f, "true essence did not recover");
 
             c.AddCultivation(20f);
@@ -380,6 +380,86 @@ namespace WenDao.Tests
             Near((float)factor.Invoke(herb, null), 0.5f, 0.001f, "spirit herb growth factor");
         }
 
+        [DebugAction(Cat, "Array: lightning ward", allowedGameStates = OnMap)]
+        private static void LightningWard()
+        {
+            ClearSite();
+            Pawn p = ReadyToBreakThrough(Site, "WD_FoundationEstablishment");
+            Thing ward = Place("WD_LightningWardArray", Site + new IntVec3(3, 0, 0), "BlocksGranite");
+            CompRefuelable fuel = ward.TryGetComp<CompRefuelable>();
+            fuel.Refuel(20f);
+            Near(CompLightningWard.Absorb(TestMap, Site), 0f, 0f, "ward works before it is laid");
+            ward.TryGetComp<CompLightningWard>().CompFloatMenuOptions(p).Single().action();
+            TickUntil(() => ward.TryGetComp<CompLightningWard>().Active, 4000, "ward laid");
+            Tick(2500);
+            Near(fuel.Fuel, 20f, 0.001f, "idle ward burned fuel");
+            // 造詣 10 + 築基 3 = 13 → 0.3 + 0.2 × 0.3
+            Near(CompLightningWard.Absorb(TestMap, Site), 0.36f, 0.001f, "damage reduction");
+            Near(CompLightningWard.Absorb(TestMap, Site + new IntVec3(-5, 0, 0)), 0f, 0f, "reduction out of range");
+            Near(fuel.Fuel, 19f, 0.001f, "fuel per bolt");
+            p.Position = Site; // 等待期間會閒晃出陣外
+            p.Notify_Teleported();
+            GameCondition_HeavenlyTribulation.Start(p, p.GetCultivation().realm.Next, false);
+            Tick(100);
+            TickUntil(() => BreakthroughUtility.ActiveTribulationFor(p) == null, 9500, "tribulation over");
+            Near(fuel.Fuel, 10f, 0.001f, "fuel after nine bolts");
+            Check(p.GetCultivation().realm.defName == "WD_GoldenCore", "did not advance under the ward");
+        }
+
+        [DebugAction(Cat, "Array: spirit stone veins can generate", allowedGameStates = OnMap)]
+        private static void SpiritStoneVeins()
+        {
+            var step = new GenStep_ScatterLumpsMineable();
+            var choose = AccessTools.Method(typeof(GenStep_ScatterLumpsMineable), "ChooseThingDef");
+            Check(Enumerable.Range(0, 3000).Any(_ => ((ThingDef)choose.Invoke(step, null))?.defName == "WD_MineableSpiritStone"), "map generation never picks spirit stone");
+        }
+
+        [DebugAction(Cat, "Lifespan: ageing diseases delayed", allowedGameStates = OnMap)]
+        private static void AgeingDiseases()
+        {
+            ClearSite();
+            Pawn p = Cultivator(Site, "WD_FoundationEstablishment");
+            Hediff_Cultivation c = p.GetCultivation();
+            int Rolls() => Enumerable.Range(0, 300).Sum(_ => AgeInjuryUtility.RandomHediffsToGainOnBirthday(p, 90f).Count());
+            Check(Rolls() == 0, "foundation cultivator got an ageing disease with a century left");
+            c.LoseLifespan(c.LifespanRemainingYears - 14f);
+            Check(Rolls() > 0, "no ageing diseases near the end of life");
+            Pawn novice = Cultivator(Site + new IntVec3(3, 0, 0));
+            Check(Enumerable.Range(0, 300).Sum(_ => AgeInjuryUtility.RandomHediffsToGainOnBirthday(novice, 90f).Count()) > 0, "qi refining should age normally");
+        }
+
+        [DebugAction(Cat, "Cultivate: schedule slot", allowedGameStates = OnMap)]
+        private static void Schedule()
+        {
+            ClearSite();
+            Pawn p = Cultivator(Site), mortal = Mortal(Site + new IntVec3(-3, 0, 0));
+            SetRoot(mortal, "WD_NoRoot");
+            Thing cushion = Place("WD_MeditationCushion", Site + new IntVec3(4, 0, 0), Stuff("WD_MeditationCushion"));
+            foreach (Pawn x in new[] { p, mortal })
+            {
+                x.workSettings.EnableAndInitialize();
+                x.workSettings.SetPriority(Def<WorkTypeDef>("WD_Cultivate"), 0);
+                for (int h = 0; h < 24; h++)
+                    x.timetable.SetAssignment(h, WD_DefOf.WD_CultivationTime);
+                x.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            }
+            Check(p.timetable.CurrentAssignment == TimeAssignmentDefOf.Anything, "vanilla code sees the custom slot");
+            TickUntil(() => p.CurJobDef == WD_DefOf.WD_Cultivate, 2500, "scheduled pawn cultivates");
+            Check(p.CurJob.targetA.Thing == cushion, "did not use the cushion");
+            Tick(2500);
+            Check(mortal.CurJobDef != WD_DefOf.WD_Cultivate, "pawn without a root cultivates");
+
+            p.needs.rest.CurLevel = 0.1f;
+            p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            TickUntil(() => p.CurJobDef == JobDefOf.LayDown, 1500, "tired pawn sleeps first");
+            FillNeeds(p);
+            for (int h = 0; h < 24; h++)
+                p.timetable.SetAssignment(h, TimeAssignmentDefOf.Anything);
+            p.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            Tick(1000);
+            Check(p.CurJobDef != WD_DefOf.WD_Cultivate, "cultivates outside the slot with the work type off");
+        }
+
         // ===== 存讀檔 =====
 
         [DebugAction(Cat, "Save 1: prepare", allowedGameStates = OnMap)]
@@ -391,6 +471,7 @@ namespace WenDao.Tests
             Pawn p = ReadyToBreakThrough(Site + new IntVec3(6, 0, 6), "WD_FoundationEstablishment");
             p.Name = new NameTriple("Save", "SaveProbe", "Probe");
             p.GetCultivation().lifespanLost = 7f;
+            p.timetable.SetAssignment(3, WD_DefOf.WD_CultivationTime);
             array.TryGetComp<CompQiArray>().Setup(p);
             Tick(5000);
         }
@@ -403,12 +484,37 @@ namespace WenDao.Tests
             Hediff_Cultivation c = p.GetCultivation();
             Check(c.realm.defName == "WD_FoundationEstablishment" && c.InsightFull, "cultivation lost on load");
             Near(c.lifespanLost, 7f, 0.01f, "lifespan lost");
+            Check(p.timetable.GetAssignment(3) == WD_DefOf.WD_CultivationTime, "schedule slot lost on load");
             Check(p.GetSpiritRoot().grade.defName == "WD_HeavenlyRoot", "spirit root lost on load");
             CompQiArray comp = TestMap.listerThings.ThingsOfDef(Def<ThingDef>("WD_QiGatheringArray")).Single().TryGetComp<CompQiArray>();
             // 造詣 10 + 築基 3 = 13 → 0.45 + 0.35 × 0.3
             Near(comp.ActiveStrength, 0.555f, 0.001f, "array strength after load");
             Near(Grid.BaseQiAt(Site), 1.355f, 0.002f, "target qi after load");
             Check(Grid.QiAt(Site) > 0.85f && Grid.QiAt(Site) < 1.1f, "current qi after load: " + Grid.QiAt(Site));
+        }
+
+        // ===== 畫面：test.ps1 會在每個 View 之後截圖，供人工檢視 =====
+
+        [DebugAction(Cat, "View 1: qi overlay", allowedGameStates = OnMap)]
+        private static void ViewOverlay()
+        {
+            ClearSite();
+            Thing array = Place("WD_QiGatheringArray", Site, "BlocksGranite");
+            array.TryGetComp<CompRefuelable>().Refuel(30f);
+            array.TryGetComp<CompQiArray>().Setup(Cultivator(Site + new IntVec3(2, 0, 0), skill: 20));
+            Tick(10000);
+            MapComponent_SpiritQi.showOverlay = true;
+            Place("WD_LightningWardArray", Site + new IntVec3(-4, 0, 0), "BlocksGranite");
+            Find.Selector.ClearSelection();
+            Find.Selector.Select(array, false);
+            Find.CameraDriver.SetRootPosAndSize(Site.ToVector3Shifted(), 18f);
+        }
+
+        [DebugAction(Cat, "View 2: schedule tab", allowedGameStates = OnMap)]
+        private static void ViewSchedule()
+        {
+            MapComponent_SpiritQi.showOverlay = false;
+            Find.MainTabsRoot.SetCurrentTab(Def<MainButtonDef>("Schedule"));
         }
 
         // ===== 小工具 =====

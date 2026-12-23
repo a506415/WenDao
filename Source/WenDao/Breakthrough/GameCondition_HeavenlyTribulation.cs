@@ -87,11 +87,12 @@ namespace WenDao
         {
             Map map = SingleMap;
             IntVec3 center = target.Position;
+            float factor = 1f - CompLightningWard.Absorb(map, center);
             map.weatherManager.eventHandler.AddEvent(new WeatherEvent_TribulationBolt(map, center));
             GenExplosion.DoExplosion(center, map, WenDaoTuningDef.Get.tribulationSplashRadius, WD_DefOf.WD_TribulationLightning, null,
-                damAmount: GenMath.RoundRandom(targetRealm.tribulationDamage.RandomInRange),
+                damAmount: GenMath.RoundRandom(targetRealm.tribulationDamage.RandomInRange * factor),
                 ignoredThings: new List<Thing> { target }, doSoundEffects: false);
-            target.TakeDamage(new DamageInfo(WD_DefOf.WD_TribulationLightning, targetRealm.tribulationDamage.RandomInRange));
+            target.TakeDamage(new DamageInfo(WD_DefOf.WD_TribulationLightning, targetRealm.tribulationDamage.RandomInRange * factor));
         }
 
         private void Finish()

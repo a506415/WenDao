@@ -57,6 +57,9 @@ namespace WenDao
         public static HediffDef WD_PillToxicity;
         public static WorkTypeDef WD_Alchemy;
         public static JobDef WD_SetupArray;
+        public static TimeAssignmentDef WD_CultivationTime;
+        public static WorkGiverDef WD_CultivateOnCushion;
+        public static WorkGiverDef WD_CultivateOnGround;
         public static DamageDef WD_TribulationLightning;
 
         static WD_DefOf()

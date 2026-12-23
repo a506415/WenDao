@@ -84,9 +84,10 @@
   <WD_ElixirWeaker>{0} is already under a stronger dose; the {1} had no effect.</WD_ElixirWeaker>
 
   <!-- 聚靈陣 -->
-  <WD_ArraySetUp>{0} finished laying the formation: spirit qi +{1}.</WD_ArraySetUp>
+  <WD_ArraySetUp>{0} finished laying the formation. {1}.</WD_ArraySetUp>
   <WD_ArrayNotSetUp>Formation not laid yet (a cultivator must lay it)</WD_ArrayNotSetUp>
   <WD_ArrayStrength>Formation strength: spirit qi +{0}</WD_ArrayStrength>
+  <WD_WardStrength>Formation strength: tribulation damage -{0}</WD_WardStrength>
   <WD_ArrayInactive>inactive</WD_ArrayInactive>
   <WD_SetupArray>Lay formation</WD_SetupArray>
   <WD_ReSetupArray>Re-lay formation</WD_ReSetupArray>

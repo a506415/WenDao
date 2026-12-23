@@ -58,6 +58,15 @@
         <li>(20, 0.8)</li>
       </points>
     </arrayStrengthBySkill>
+    <!-- 避雷陣：同一造詣公式；擋下的天雷傷害比例，以及每道雷耗的靈石。 -->
+    <wardReductionBySkill>
+      <points>
+        <li>(0, 0.15)</li>
+        <li>(10, 0.3)</li>
+        <li>(20, 0.5)</li>
+      </points>
+    </wardReductionBySkill>
+    <wardFuelPerStrike>1</wardFuelPerStrike>
     <alchemySkillPerRealm>3</alchemySkillPerRealm>
     <furnaceExplosionRadius>1.9</furnaceExplosionRadius>
     <furnaceExplosionDamage>8</furnaceExplosionDamage>
@@ -138,6 +147,7 @@
     <zhenyuanMax>60</zhenyuanMax>
     <spellPower>1.5</spellPower>
     <lifespanYears>200</lifespanYears>
+    <delaysAgeing>true</delaysAgeing>
     <!-- 突破出此境界（→ 金丹） -->
     <insightRequired>250</insightRequired>
     <seclusionDays>2</seclusionDays>
@@ -174,6 +184,7 @@
     <zhenyuanMax>150</zhenyuanMax>
     <spellPower>2.2</spellPower>
     <lifespanYears>400</lifespanYears>
+    <delaysAgeing>true</delaysAgeing>
     <!-- 突破進此境界要渡天劫 -->
     <tribulationStrikes>9</tribulationStrikes>
     <tribulationDamage>5~8</tribulationDamage>
@@ -191,6 +202,13 @@
       <li>650</li>
     </stageCosts>
   </WenDao.CultivationRealmDef>
+
+  <!-- ===== 時間表「修煉」時段 ===== -->
+  <TimeAssignmentDef>
+    <defName>WD_CultivationTime</defName>
+    <label>cultivate</label>
+    <color>(70,125,120)</color>
+  </TimeAssignmentDef>
 
   <!-- ===== 修為 Hediff ===== -->
   <HediffDef>

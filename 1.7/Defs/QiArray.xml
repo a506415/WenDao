@@ -108,7 +108,8 @@
         </fuelFilter>
         <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
       </li>
-      <li Class="WenDao.CompProperties_QiArray">
+      <li Class="WenDao.CompProperties_Formation">
+        <compClass>WenDao.CompQiArray</compClass>
         <radius>5.9</radius>
         <setupTicks>2500</setupTicks>
       </li>
@@ -116,6 +117,68 @@
     <placeWorkers>
       <li>WenDao.PlaceWorker_ShowSpiritQi</li>
     </placeWorkers>
+    <designationCategory>WD_Cultivation</designationCategory>
+  </ThingDef>
+
+  <!-- ===== 避雷陣 ===== -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>WD_LightningWardArray</defName>
+    <label>lightning ward array</label>
+    <description>The eye of a formation that bleeds off part of each tribulation bolt striking a cultivator within it. A cultivator must lay the formation after it is built or moved. Each bolt it weakens uses up spirit stones. Overlapping arrays do not stack; the strongest applies.</description>
+    <graphicData>
+      <!-- 佔位貼圖：原版空投信標 -->
+      <texPath>Things/Building/Misc/DropBeacon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.75, 0.6, 1.0)</color>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <rotatable>false</rotatable>
+    <specialDisplayRadius>5.9</specialDisplayRadius>
+    <drawPlaceWorkersWhileSelected>true</drawPlaceWorkersWhileSelected>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Mass>15</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>60</costStuffCount>
+    <costList>
+      <WD_SpiritStone>20</WD_SpiritStone>
+    </costList>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <!-- 只在擋雷時由程式扣除 -->
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <fuelCapacity>20</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>WD_SpiritStone</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+      <li Class="WenDao.CompProperties_Formation">
+        <compClass>WenDao.CompLightningWard</compClass>
+        <radius>5.9</radius>
+        <setupTicks>2500</setupTicks>
+      </li>
+    </comps>
     <designationCategory>WD_Cultivation</designationCategory>
   </ThingDef>
 
