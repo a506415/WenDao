@@ -1,0 +1,452 @@
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using LudeonTK;
+using RimWorld;
+using Verse;
+using Verse.AI;
+using static WenDao.Tests.TestKit;
+
+namespace WenDao.Tests
+{
+    /// <summary>
+    /// 每個方法是一項獨立測試：丟出例外即失敗。依名稱排序執行；
+    /// "Save 2" 開頭的在存檔並讀檔之後才跑。
+    /// </summary>
+    public static class Tests
+    {
+        private const string Cat = "WenDao Tests";
+        private const AllowedGameStates OnMap = AllowedGameStates.PlayingOnMap;
+
+        // ===== 靈根 =====
+
+        [DebugAction(Cat, "Root: distribution and generation", allowedGameStates = OnMap)]
+        private static void RootDistribution()
+        {
+            const int n = 20000;
+            var grades = DefDatabase<SpiritRootGradeDef>.AllDefsListForReading;
+            float total = grades.Sum(g => g.commonality);
+            var rolls = Enumerable.Range(0, n).Select(_ => SpiritRootUtility.RollGrade()).GroupBy(g => g).ToDictionary(g => g.Key, g => g.Count());
+            foreach (SpiritRootGradeDef g in grades)
+                Near(rolls.TryGetValue(g, 0) / (float)n, g.commonality / total, 0.015f, g.defName + " share");
+            Pawn p = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+            Check(p.GetSpiritRoot() != null, "generated pawn has no spirit root");
+        }
+
+        [DebugAction(Cat, "Root: breakthrough factor per grade", allowedGameStates = OnMap)]
+        private static void RootBreakthroughFactor()
+        {
+            ClearSite();
+            Pawn p = ReadyToBreakThrough(Site, "WD_QiRefining");
+            foreach ((string grade, float chance) in new[]
+                     { ("WD_FiveRoot", 0.075f), ("WD_FourRoot", 0.15f), ("WD_ThreeRoot", 0.75f), ("WD_HeavenlyRoot", 0.75f) })
+            {
+                SetRoot(p, grade);
+                Near(BreakthroughUtility.SuccessChance(p.GetCultivation(), 0f), chance, 0.001f, grade + " chance");
+                Near(BreakthroughUtility.GuardBonus(p.GetCultivation(), 1f), 0.15f, 0.001f, grade + " guard bonus");
+            }
+        }
+
+        [DebugAction(Cat, "Root: testing plate reveals", allowedGameStates = OnMap)]
+        private static void TestingPlate()
+        {
+            ClearSite();
+            Pawn p = Mortal(Site);
+            Check(!p.GetSpiritRoot().Visible, "root visible before testing");
+            Thing plate = Place("WD_SpiritTestingPlate", Site + new IntVec3(4, 0, 0), Stuff("WD_SpiritTestingPlate"));
+            plate.TryGetComp<CompSpiritTester>().CompFloatMenuOptions(p).Single().action();
+            TickUntil(() => p.GetSpiritRoot().revealed, 2500, "root revealed");
+            Check(plate.TryGetComp<CompSpiritTester>().CompFloatMenuOptions(p).Single().Disabled, "tested pawn can be tested again");
+        }
+
+        // ===== 修煉 =====
+
+        [DebugAction(Cat, "Cultivate: progress, qi drain, stages, insight", allowedGameStates = OnMap)]
+        private static void Cultivate()
+        {
+            ClearSite(1f);
+            Pawn p = Mortal(Site);
+            Thing cushion = Place("WD_MeditationCushion", Site + new IntVec3(3, 0, 0), Stuff("WD_MeditationCushion"));
+            Order(p, WD_DefOf.WD_Cultivate, cushion);
+            TickUntil(() => p.GetCultivation() != null, 2000, "cultivation started");
+            Check(Zhenyuan(p) != null, "cultivator has no true essence need");
+            float perHour = CultivationUtility.GainPerHour(p, cushion.Position, 1f);
+            Hediff_Cultivation c = p.GetCultivation();
+            Tick(4000);
+            Near(c.progress, perHour * 1.6f, perHour * 0.25f, "progress after 1.6 h");
+            Check(Grid.QiAt(cushion.Position) < Grid.BaseQiAt(cushion.Position), "qi was not drained");
+            Check(Zhenyuan(p).CurLevel > 0f, "true essence did not recover");
+
+            c.AddCultivation(20f);
+            Check(c.stage == 1, "did not reach layer 2");
+            c.stage = c.realm.StageCount - 1;
+            c.progress = c.StageCost - 1f;
+            c.AddCultivation(5f);
+            Check(c.AtBottleneck && c.insight == 0f, "bottleneck should cap progress");
+            c.AddCultivation(5f);
+            Near(c.insight, 5f, 0.01f, "insight at bottleneck");
+        }
+
+        // ===== 突破 =====
+
+        [DebugAction(Cat, "Breakthrough: guarded seclusion", allowedGameStates = OnMap)]
+        private static void GuardedSeclusion()
+        {
+            ClearSite();
+            Pawn p = ReadyToBreakThrough(Site, "WD_QiRefining");
+            Pawn guard = Mortal(Site + new IntVec3(0, 0, 4));
+            Thing cushion = Place("WD_MeditationCushion", Site + new IntVec3(2, 0, 0), Stuff("WD_MeditationCushion"));
+            CompCultivationSpot spot = cushion.TryGetComp<CompCultivationSpot>();
+            spot.CompFloatMenuOptions(p).Single().action();
+            TickUntil(() => BreakthroughUtility.IsInSeclusion(p), 1500, "seclusion started");
+            spot.CompFloatMenuOptions(guard).Single().action();
+            var driver = (JobDriver_Seclusion)p.jobs.curDriver;
+
+            float last = 0f;
+            bool left = false, returned = false;
+            for (int i = 0; i < 260 && BreakthroughUtility.IsInSeclusion(p); i++)
+            {
+                if (i == 40)
+                    guard.needs.food.CurLevelPercentage = 0.1f;
+                bool guarding = guard.CurJobDef == WD_DefOf.WD_GuardSeclusion;
+                if (i > 40 && !guarding && !left)
+                {
+                    left = true;
+                    FillNeeds(guard);
+                }
+                returned |= left && guarding;
+                if (i != 40 && (i < 40 || returned) && i % 8 == 0)
+                    FillNeeds(guard);
+                Check(driver.GuardedFraction >= last, "guard fraction dropped from " + last + " to " + driver.GuardedFraction);
+                last = driver.GuardedFraction;
+                Tick(250);
+            }
+            Check(!BreakthroughUtility.IsInSeclusion(p), "seclusion never ended");
+            Check(left, "hungry guard never left");
+            Check(returned, "guard did not come back");
+            Check(last > 0.85f, "guard fraction only reached " + last);
+            Check(p.needs.food.CurLevelPercentage > 0.6f, "needs fell during seclusion: food " + p.needs.food.CurLevelPercentage);
+            Hediff_Cultivation c = p.GetCultivation();
+            Check(c.realm.defName == "WD_FoundationEstablishment" || (c.insight == 0f && Hediff(p, "WD_QiBacklash") != null),
+                "seclusion ended with neither success nor backlash");
+        }
+
+        [DebugAction(Cat, "Breakthrough: interruption, forced cost, foundation pill", allowedGameStates = OnMap)]
+        private static void BreakthroughOutcomes()
+        {
+            ClearSite();
+            Pawn p = ReadyToBreakThrough(Site, "WD_QiRefining");
+            Thing cushion = Place("WD_MeditationCushion", Site + new IntVec3(2, 0, 0), Stuff("WD_MeditationCushion"));
+            Order(p, WD_DefOf.WD_Seclusion, cushion);
+            TickUntil(() => BreakthroughUtility.IsInSeclusion(p), 1500, "seclusion started");
+            p.TakeDamage(new DamageInfo(DamageDefOf.Blunt, 3f));
+            Tick(5);
+            Hediff_Cultivation c = p.GetCultivation();
+            Check(!BreakthroughUtility.IsInSeclusion(p) && c.insight == 0f, "damage did not interrupt seclusion");
+            Check(Hediff(p, "WD_QiBacklash") != null, "no backlash after interruption");
+            Check(c.lifespanLost >= 1f && c.lifespanLost <= 3f, "lifespan lost out of range: " + c.lifespanLost);
+
+            Pawn forced = ReadyToBreakThrough(Site, "WD_QiRefining");
+            c = forced.GetCultivation();
+            c.insight = 0f;
+            Near(BreakthroughUtility.SuccessChance(c, 0f), 0.225f, 0.001f, "forced chance");
+            Eat(forced, "WD_FoundationPill", QualityCategory.Normal);
+            Near(BreakthroughUtility.SuccessChance(c, 0f), 0.425f, 0.001f, "chance with foundation pill");
+            BreakthroughUtility.Succeed(forced, true);
+            Check(c.realm.defName == "WD_FoundationEstablishment" && c.stage == 0, "did not advance");
+            Near(c.lifespanLost, 20f, 0.01f, "forced breakthrough cost");
+
+            c.stage = c.realm.StageCount - 1;
+            c.progress = c.StageCost;
+            BreakthroughUtility.Fail(forced, "test");
+            Check(Hediff(forced, "WD_DamagedFoundation") != null, "no permanent damage after failing foundation breakthrough");
+        }
+
+        [DebugAction(Cat, "Breakthrough: tribulation", allowedGameStates = OnMap)]
+        private static void Tribulation()
+        {
+            ClearSite();
+            Pawn p = ReadyToBreakThrough(Site, "WD_FoundationEstablishment");
+            GameCondition_HeavenlyTribulation.Start(p, p.GetCultivation().realm.Next, false);
+            Tick(2400);
+            Check(p.CurJobDef == WD_DefOf.WD_EndureTribulation, "target is not enduring: " + p.CurJobDef);
+            Check(!p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Any(), "injured before the first bolt");
+            Tick(400);
+            Check(p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Any(), "first bolt caused no injury");
+            TickUntil(() => BreakthroughUtility.ActiveTribulationFor(p) == null, 9000, "tribulation over");
+            Check(!p.Dead, "healthy pawn died in the tribulation");
+            Check(p.GetCultivation().realm.defName == "WD_GoldenCore", "survived but did not advance");
+            Check(!TestMap.listerThings.ThingsOfDef(ThingDefOf.Fire).Any(f => f.Position.InHorDistOf(Site, 15f)), "tribulation started a fire");
+        }
+
+        [DebugAction(Cat, "Lifespan: warning then death", allowedGameStates = OnMap)]
+        private static void Lifespan()
+        {
+            ClearSite();
+            Pawn p = Cultivator(Site);
+            Hediff_Cultivation c = p.GetCultivation();
+            Near(c.LifespanRemainingYears, 95f, 0.1f, "remaining lifespan");
+            int letters = Find.LetterStack.LettersListForReading.Count;
+            c.LoseLifespan(c.LifespanRemainingYears - 14f);
+            Check(!p.Dead && Find.LetterStack.LettersListForReading.Count == letters + 1, "no warning letter below 15 years");
+            c.LoseLifespan(14.5f);
+            Check(p.Dead, "pawn outlived its lifespan");
+        }
+
+        // ===== 法術 =====
+
+        [DebugAction(Cat, "Spells: unlock, cost and effects", allowedGameStates = OnMap)]
+        private static void Spells()
+        {
+            ClearSite();
+            Check(SpellUtility.AllSpells.Count == 6, "expected 6 spells, got " + SpellUtility.AllSpells.Count);
+            Pawn novice = Cultivator(Site + new IntVec3(-8, 0, -8), stage: 2);
+            Check(novice.abilities.GetAbility(Def<AbilityDef>("WD_Fireball")) != null, "layer 3 should know fireball");
+            Check(novice.abilities.GetAbility(Def<AbilityDef>("WD_GoldenShield")) == null, "layer 3 should not know golden shield");
+
+            Pawn p = Cultivator(Site, "WD_FoundationEstablishment");
+            Pawn dummy = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist);
+            GenSpawn.Spawn(dummy, Site + new IntVec3(8, 0, 0), TestMap);
+            foreach (Apparel a in dummy.apparel.WornApparel.ToList())
+                dummy.apparel.Remove(a);
+
+            float speed = p.GetStatValue(StatDefOf.MoveSpeed);
+            Cast(p, "WD_SwiftWind", p, 3f);
+            Check(p.GetStatValue(StatDefOf.MoveSpeed) > speed + 0.5f, "swift wind did not speed up");
+
+            foreach ((string spell, float cost) in new[] { ("WD_FlyingSword", 8f), ("WD_Fireball", 4f) })
+            {
+                int before = Injuries(dummy);
+                dummy.stances.stunner.StunFor(300, null);
+                Cast(p, spell, dummy, cost);
+                TickUntil(() => dummy.Dead || Injuries(dummy) > before, 300, spell + " hits");
+            }
+
+            p.TakeDamage(new DamageInfo(DamageDefOf.Cut, 8f, 999f));
+            Check(Wounds(p) > 4f, "cut did not wound the caster");
+            Cast(p, "WD_Heal", p, 6f);
+            Near(Wounds(p), 0f, 0.001f, "wounds left after heal");
+
+            Hediff_Cultivation c = p.GetCultivation();
+            Zhenyuan(p).CurLevel = 1f;
+            float power = SpellUtility.Power(p, Def<AbilityDef>("WD_Fireball").SpellProps());
+            p.abilities.GetAbility(Def<AbilityDef>("WD_BloodBurning_Spell")).Activate(p, LocalTargetInfo.Invalid);
+            Near(c.lifespanLost, 5f, 0.01f, "blood burning lifespan");
+            Near(Zhenyuan(p).CurLevel, 60f, 0.01f, "blood burning refill");
+            Near(SpellUtility.Power(p, Def<AbilityDef>("WD_Fireball").SpellProps()) / power, 1.5f, 0.01f, "blood burning power");
+
+            Pawn defender = Cultivator(Site + new IntVec3(-6, 0, 6), stage: 5);
+            defender.TakeDamage(new DamageInfo(DamageDefOf.Cut, 2f, 999f));
+            Tick(60);
+            Check(Hediff(defender, "WD_GoldenShieldBuff") != null, "golden shield did not auto-cast");
+            Near(defender.GetStatValue(StatDefOf.IncomingDamageFactor), 0.4f, 0.01f, "shield damage factor");
+        }
+
+        // ===== 丹藥 =====
+
+        [DebugAction(Cat, "Elixirs: effects and quality", allowedGameStates = OnMap)]
+        private static void Elixirs()
+        {
+            ClearSite();
+            Pawn p = Cultivator(Site);
+            float speed = p.GetStatValue(WD_DefOf.WD_CultivationSpeed);
+            foreach ((QualityCategory q, float factor) in new[]
+                     { (QualityCategory.Awful, 1.15f), (QualityCategory.Normal, 1.3f), (QualityCategory.Legendary, 1.6f) })
+            {
+                Eat(p, "WD_QiGatheringPill", q);
+                ClearToxicity(p);
+                Near(p.GetStatValue(WD_DefOf.WD_CultivationSpeed) / speed, factor, 0.01f, "qi-gathering pill " + q);
+            }
+            Tick(500);
+            int left = Hediff(p, "WD_QiGathering").TryGetComp<HediffComp_Disappears>().ticksToDisappear;
+            Eat(p, "WD_QiGatheringPill", QualityCategory.Normal);
+            Near(Hediff(p, "WD_QiGathering").Severity, 2f, 0.01f, "weaker pill must not replace stronger");
+            Check(Hediff(p, "WD_QiGathering").TryGetComp<HediffComp_Disappears>().ticksToDisappear <= left, "weaker pill extended the effect");
+            Near(Hediff(p, "WD_PillToxicity").Severity, 0.12f, 0.005f, "toxicity");
+            ClearToxicity(p);
+
+            Zhenyuan(p).CurLevel = 0f;
+            Eat(p, "WD_EssencePill", QualityCategory.Normal);
+            Near(Zhenyuan(p).CurLevel, 8f, 0.01f, "essence pill");
+
+            Hediff_Cultivation c = p.GetCultivation();
+            Eat(p, "WD_LongevityPill", QualityCategory.Normal);
+            Eat(p, "WD_LongevityPill", QualityCategory.Normal);
+            Near(-c.lifespanLost, 22.5f, 0.01f, "two longevity pills");
+
+            Pawn mortal = Mortal(Site + new IntVec3(3, 0, 0));
+            mortal.TakeDamage(new DamageInfo(DamageDefOf.Cut, 8f, 999f));
+            Eat(mortal, "WD_HealingPill", QualityCategory.Normal);
+            Near(Wounds(mortal), 0f, 0.001f, "wounds left after healing pill");
+        }
+
+        [DebugAction(Cat, "Alchemy: furnace work and restriction", allowedGameStates = OnMap)]
+        private static void Alchemy()
+        {
+            ClearSite();
+            Pawn mortal = Mortal(Site + new IntVec3(-5, 0, 0));
+            Pawn p = Cultivator(Site, skill: 12);
+            Check(mortal.WorkTypeIsDisabled(WD_DefOf.WD_Alchemy), "mortal can be assigned to alchemy");
+            Check(!p.WorkTypeIsDisabled(WD_DefOf.WD_Alchemy), "cultivator cannot be assigned to alchemy");
+
+            var furnace = (Building_WorkTable)Place("WD_AlchemyFurnace", Site + new IntVec3(4, 0, 0), "Steel");
+            furnace.GetComp<CompRefuelable>().Refuel(50f);
+            Place("WD_SpiritHerb", Site + new IntVec3(2, 0, 2), count: 6);
+            var bill = (Bill_Production)Def<RecipeDef>("WD_Make_QiGatheringPill").MakeNewBill();
+            furnace.BillStack.AddBill(bill);
+
+            var giver = (WorkGiver_Alchemy)Def<WorkGiverDef>("WD_DoBillsAlchemy").Worker;
+            Check(giver.JobOnThing(mortal, furnace, true) == null, "mortal got an alchemy job");
+            Job job = giver.JobOnThing(p, furnace, true);
+            Check(job != null, "cultivator got no alchemy job");
+            p.jobs.TryTakeOrderedJob(job, JobTag.Misc);
+            ThingDef pill = Def<ThingDef>("WD_QiGatheringPill");
+            TickUntil(() => TestMap.listerThings.ThingsOfDef(pill).Any() || p.carryTracker.CarriedThing?.def == pill, 10000, "pills refined");
+
+            var ext = Def<ThingDef>("WD_FoundationPill").GetModExtension<ElixirExtension>();
+            Near(AlchemyUtility.ExplodeChance(ext, 0), 0.25f, 0.001f, "explosion chance at level 0");
+            Near(AlchemyUtility.ExplodeChance(ext, 20), 0.05f, 0.001f, "explosion chance at level 20");
+        }
+
+        // ===== 靈植與聚靈陣 =====
+
+        [DebugAction(Cat, "Array: laying, power and drift", allowedGameStates = OnMap)]
+        private static void ArrayLifecycle()
+        {
+            ClearSite();
+            Pawn mortal = Mortal(Site + new IntVec3(0, 0, -3));
+            Pawn p = Cultivator(Site + new IntVec3(3, 0, 0));
+            Thing array = Place("WD_QiGatheringArray", Site, "BlocksGranite");
+            CompQiArray comp = array.TryGetComp<CompQiArray>();
+            CompRefuelable fuel = array.TryGetComp<CompRefuelable>();
+            Check(array.GetInspectString().Contains("WD_ArrayNotSetUp".Translate()), "new array does not say it is not laid");
+            FloatMenuOption denied = comp.CompFloatMenuOptions(mortal).Single();
+            Check(denied.Disabled && denied.Label.Contains("WD_OnlyCultivatorsArray".Translate()), "mortal may lay the formation");
+
+            comp.CompFloatMenuOptions(p).Single().action();
+            TickUntil(() => p.CurJobDef != WD_DefOf.WD_SetupArray, 4000, "formation laid");
+            Check(!comp.Active, "array active without fuel");
+            fuel.Refuel(30f);
+            Near(comp.ActiveStrength, 0.45f, 0.001f, "strength at skill 10");
+
+            IntVec3 inside = Site + new IntVec3(5, 0, 0), outside = Site + new IntVec3(8, 0, 0);
+            Tick(250);
+            Near(Grid.BaseQiAt(inside), 1.25f, 0.001f, "target qi inside");
+            Near(Grid.BaseQiAt(outside), 0.8f, 0.001f, "target qi outside");
+            Check(Grid.QiAt(inside) < 0.85f, "qi jumped at once");
+            float fuelBefore = fuel.Fuel;
+            Tick(17500);
+            Near(Grid.QiAt(inside), 0.8f + 0.45f * 0.5f, 0.03f, "qi after 7 h");
+            Near(fuelBefore - fuel.Fuel, 2f * 17500 / 60000, 0.05f, "fuel used in 7 h");
+
+            // 重疊取最強，不疊加
+            Thing second = Place("WD_QiGatheringArray", Site + new IntVec3(3, 0, 3), "BlocksGranite");
+            second.TryGetComp<CompRefuelable>().Refuel(30f);
+            second.TryGetComp<CompQiArray>().Setup(Cultivator(Site + new IntVec3(-4, 0, 0), skill: 20));
+            Tick(250);
+            Near(Grid.BaseQiAt(inside), 1.6f, 0.001f, "overlap uses the stronger array");
+            second.Destroy();
+            Near(Grid.BaseQiAt(inside), 1.25f, 0.001f, "target after the stronger array is gone");
+
+            AccessTools.Field(typeof(CompFlickable), "switchOnInt").SetValue(array.TryGetComp<CompFlickable>(), false);
+            Tick(250);
+            Near(Grid.BaseQiAt(inside), 0.8f, 0.001f, "target after switching off");
+            float peak = Grid.QiAt(inside);
+            Tick(5000);
+            Check(Grid.QiAt(inside) < peak - 0.02f, "qi did not fall after switching off");
+
+            AccessTools.Field(typeof(CompFlickable), "switchOnInt").SetValue(array.TryGetComp<CompFlickable>(), true);
+            fuel.ConsumeFuel(100f);
+            Check(!comp.Active, "array active after running dry");
+            fuel.Refuel(30f);
+            Check(comp.Active, "array did not resume after refuelling");
+            array.DeSpawn();
+            GenSpawn.Spawn(array, Site + new IntVec3(1, 0, 0), TestMap);
+            Check(!comp.Active, "moved array still active");
+        }
+
+        [DebugAction(Cat, "Array: lingzhi needs dense qi", allowedGameStates = OnMap)]
+        private static void SpiritPlants()
+        {
+            ClearSite(0.9f);
+            var plant = (Plant_Spirit)Place("WD_Plant_Lingzhi", Site);
+            var factor = AccessTools.PropertyGetter(typeof(Plant_Spirit), "QiFactor");
+            Near((float)factor.Invoke(plant, null), 0f, 0.001f, "lingzhi grows below 1.0 qi");
+            Check(plant.GetInspectString().Contains("0.90"), "inspect string does not show qi");
+            SetQi(1.2f);
+            Near((float)factor.Invoke(plant, null), 1.2f, 0.001f, "lingzhi growth factor");
+            var herb = (Plant_Spirit)Place("WD_Plant_SpiritHerb", Site + new IntVec3(1, 0, 0));
+            SetQi(0.5f);
+            Near((float)factor.Invoke(herb, null), 0.5f, 0.001f, "spirit herb growth factor");
+        }
+
+        // ===== 存讀檔 =====
+
+        [DebugAction(Cat, "Save 1: prepare", allowedGameStates = OnMap)]
+        private static void SavePrepare()
+        {
+            ClearSite();
+            Thing array = Place("WD_QiGatheringArray", Site, "BlocksGranite");
+            array.TryGetComp<CompRefuelable>().Refuel(30f);
+            Pawn p = ReadyToBreakThrough(Site + new IntVec3(6, 0, 6), "WD_FoundationEstablishment");
+            p.Name = new NameTriple("Save", "SaveProbe", "Probe");
+            p.GetCultivation().lifespanLost = 7f;
+            array.TryGetComp<CompQiArray>().Setup(p);
+            Tick(5000);
+        }
+
+        [DebugAction(Cat, "Save 2: verify after reload", allowedGameStates = OnMap)]
+        private static void SaveVerify()
+        {
+            Pawn p = TestMap.mapPawns.FreeColonists.FirstOrDefault(x => x.Name.ToStringShort == "SaveProbe");
+            Check(p != null, "probe pawn missing after load");
+            Hediff_Cultivation c = p.GetCultivation();
+            Check(c.realm.defName == "WD_FoundationEstablishment" && c.InsightFull, "cultivation lost on load");
+            Near(c.lifespanLost, 7f, 0.01f, "lifespan lost");
+            Check(p.GetSpiritRoot().grade.defName == "WD_HeavenlyRoot", "spirit root lost on load");
+            CompQiArray comp = TestMap.listerThings.ThingsOfDef(Def<ThingDef>("WD_QiGatheringArray")).Single().TryGetComp<CompQiArray>();
+            // 造詣 10 + 築基 3 = 13 → 0.45 + 0.35 × 0.3
+            Near(comp.ActiveStrength, 0.555f, 0.001f, "array strength after load");
+            Near(Grid.BaseQiAt(Site), 1.355f, 0.002f, "target qi after load");
+            Check(Grid.QiAt(Site) > 0.85f && Grid.QiAt(Site) < 1.1f, "current qi after load: " + Grid.QiAt(Site));
+        }
+
+        // ===== 小工具 =====
+
+        private static string Stuff(string def)
+        {
+            ThingDef d = Def<ThingDef>(def);
+            return d.MadeFromStuff ? GenStuff.DefaultStuffFor(d).defName : null;
+        }
+
+        private static int Injuries(Pawn p) => p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Count();
+
+        private static float Wounds(Pawn p) => p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(i => i.Severity);
+
+        private static void ClearToxicity(Pawn p)
+        {
+            Hediff h = Hediff(p, "WD_PillToxicity");
+            if (h != null)
+                p.health.RemoveHediff(h);
+        }
+
+        private static void Eat(Pawn p, string def, QualityCategory quality)
+        {
+            Thing t = ThingMaker.MakeThing(Def<ThingDef>(def));
+            t.TryGetComp<CompQuality>().SetQuality(quality, ArtGenerationContext.Outsider);
+            GenSpawn.Spawn(t, p.Position, TestMap);
+            t.Ingested(p, 0f);
+        }
+
+        private static void Cast(Pawn p, string def, LocalTargetInfo target, float cost)
+        {
+            Ability a = p.abilities.GetAbility(Def<AbilityDef>(def));
+            Check(a != null, p + " does not know " + def);
+            Need n = Zhenyuan(p);
+            n.CurLevel = n.MaxLevel;
+            Check(a.CanCast, def + " cannot be cast");
+            a.Activate(target, LocalTargetInfo.Invalid);
+            Near(n.CurLevel, n.MaxLevel - cost, 0.01f, def + " cost");
+        }
+    }
+}
