@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_Branch_Assault.label>攻伐之道</WD_Branch_Assault.label>
+  <WD_Branch_Assault.description>一切只為出手：法術威力大增。</WD_Branch_Assault.description>
+  <WD_Branch_Guardian.label>護道之道</WD_Branch_Guardian.label>
+  <WD_Branch_Guardian.description>比誰都撐得久：真元更深、肉身更韌。</WD_Branch_Guardian.description>
+  <WD_Branch_Ferocity.label>狂戰之道</WD_Branch_Ferocity.label>
+  <WD_Branch_Ferocity.description>以身為兵：出手更重、步伐更快。</WD_Branch_Ferocity.description>
+  <WD_Branch_Immovable.label>不動之道</WD_Branch_Immovable.label>
+  <WD_Branch_Immovable.description>以身為城：受創更輕、癒合更快。</WD_Branch_Immovable.description>
+</LanguageData>

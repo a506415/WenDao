@@ -119,6 +119,8 @@ namespace WenDao
                 defaultIconColor = WD_DefOf.WD_Slip_Breathing.uiIconColor,
                 action = () => Find.WindowStack.Add(new FloatMenu(MenuOptions(c).ToList()))
             };
+            foreach (Gizmo g in CompArtifact.Gizmos(c))
+                yield return g;
         }
 
         public static IEnumerable<FloatMenuOption> MenuOptions(Hediff_Cultivation c)
@@ -128,6 +130,12 @@ namespace WenDao
             foreach (KnownTechnique k in c.techniques)
             {
                 TechniqueDef t = k.def;
+                if (k == c.Main && k.Mastered && k.branch == null)
+                {
+                    foreach (TechniqueBranchDef b in DefDatabase<TechniqueBranchDef>.AllDefs.Where(b => b.body == t.body))
+                        yield return new FloatMenuOption("WD_BranchChoose".Translate(b.label), () => Confirm(
+                            "WD_BranchConfirm".Translate(c.pawn.LabelShort, t.label, b.label, b.Summary()), () => ChooseBranch(c, k, b)));
+                }
                 if (k != c.Main)
                     yield return new FloatMenuOption("WD_TechniqueSetMain".Translate(k.Label), () => Confirm(
                         "WD_TechniqueSetMainConfirm".Translate(c.pawn.LabelShort, t.label, WenDaoTuningDef.Get.switchProgressLoss.ToStringPercent()), () => c.SetMain(t)));
@@ -140,6 +148,15 @@ namespace WenDao
                 yield return new FloatMenuOption("WD_TechniqueForget".Translate(t.label), () => Confirm(
                     "WD_TechniqueForgetConfirm".Translate(c.pawn.LabelShort, t.label), () => c.Forget(t)));
             }
+        }
+
+        public static void ChooseBranch(Hediff_Cultivation c, KnownTechnique k, TechniqueBranchDef branch)
+        {
+            if (!k.Mastered || k.branch != null)
+                return;
+            k.branch = branch;
+            c.Notify_TechniquesChanged();
+            Messages.Message("WD_BranchChosen".Translate(c.pawn.LabelShort, k.def.label, branch.label), c.pawn, MessageTypeDefOf.PositiveEvent);
         }
 
         private static void Confirm(string text, System.Action action) =>

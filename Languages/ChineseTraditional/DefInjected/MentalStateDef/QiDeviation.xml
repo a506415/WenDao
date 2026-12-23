@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_QiDeviation.label>走火入魔</WD_QiDeviation.label>
+  <WD_QiDeviation.beginLetter>{0} 體內靈力暴走，走火入魔！\n\n在平息之前，[PAWN_pronoun]會攻擊見到的每一個人。</WD_QiDeviation.beginLetter>
+  <WD_QiDeviation.recoveryMessage>{0} 體內的靈力平息了。</WD_QiDeviation.recoveryMessage>
+  <WD_QiDeviation.baseInspectLine>精神狀態：走火入魔</WD_QiDeviation.baseInspectLine>
+</LanguageData>

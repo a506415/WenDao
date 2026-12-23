@@ -5,4 +5,9 @@
   <WD_Alchemy.gerundLabel>煉丹</WD_Alchemy.gerundLabel>
   <WD_Alchemy.description>在丹爐煉製丹藥。只有修士能從事。</WD_Alchemy.description>
   <WD_Alchemy.verb>煉丹</WD_Alchemy.verb>
+  <WD_Forging.labelShort>煉器</WD_Forging.labelShort>
+  <WD_Forging.pawnLabel>煉器師</WD_Forging.pawnLabel>
+  <WD_Forging.gerundLabel>煉器</WD_Forging.gerundLabel>
+  <WD_Forging.description>在煉器台煉製法寶。只有修士能從事。</WD_Forging.description>
+  <WD_Forging.verb>煉器</WD_Forging.verb>
 </LanguageData>

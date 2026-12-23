@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 護體罡氣與境界壓制：須在受傷前調整傷害，掛 ThingComp 即可，不必用 Harmony -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Human"]/comps</xpath>
+    <value>
+      <li Class="WenDao.CompProperties_ProtectiveQi" />
+    </value>
+  </Operation>
+</Patch>

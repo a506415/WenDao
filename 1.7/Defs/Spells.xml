@@ -203,6 +203,7 @@
         <zhenyuanFraction>0</zhenyuanFraction>
         <aiUse>Desperate</aiUse>
         <lifespanCost>5</lifespanCost>
+        <innerDemon>0.05</innerDemon>
       </li>
       <li Class="WenDao.CompProperties_SpellRefillZhenyuan" />
       <li Class="WenDao.CompProperties_SpellSelfHediff">

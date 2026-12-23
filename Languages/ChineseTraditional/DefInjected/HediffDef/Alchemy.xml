@@ -10,4 +10,6 @@
   <WD_PillToxicity.stages.mild.label>輕度</WD_PillToxicity.stages.mild.label>
   <WD_PillToxicity.stages.heavy.label>沉積</WD_PillToxicity.stages.heavy.label>
   <WD_PillToxicity.stages.meridian_damage.label>經脈受損</WD_PillToxicity.stages.meridian_damage.label>
+  <WD_NascentAid.label>凝嬰丹藥力</WD_NascentAid.label>
+  <WD_NascentAid.description>凝嬰丹藥力未散，提高突破至元嬰的成功率，突破判定後消耗。</WD_NascentAid.description>
 </LanguageData>

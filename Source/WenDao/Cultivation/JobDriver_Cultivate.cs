@@ -52,6 +52,10 @@ namespace WenDao
                 Spot.Thing?.TryGetComp<CompRefuelable>()?.ConsumeFuel(WenDaoTuningDef.Get.cushionStonesPerHour * Interval / GenDate.TicksPerHour);
                 c.AddCultivation(gain);
                 c.AddTechniqueProgress(gain);
+                if (c.Main != null && TechniqueUtility.Affinity(pawn, c.Main.def) < 0f
+                    && Rand.MTBEventOccurs(WenDaoTuningDef.Get.conflictDeviationMtbDays, GenDate.TicksPerDay, Interval)
+                    && InnerDemonUtility.StartQiDeviation(pawn, "WD_DeviationConflict".Translate(c.Main.def.label)))
+                    return;
                 MapComponent_SpiritQi.For(pawn.Map)?.Drain(pawn.Position, Interval);
                 if (!CultivationUtility.CanCultivateNow(pawn))
                     EndJobWith(JobCondition.Succeeded);

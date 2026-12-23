@@ -72,7 +72,7 @@
 
   <!-- 煉丹 -->
   <WD_FurnaceExploded>{0} 煉製{1}時炸爐！</WD_FurnaceExploded>
-  <WD_OnlyCultivators>只有修士能煉丹</WD_OnlyCultivators>
+  <WD_OnlyCultivators>只有修士能從事</WD_OnlyCultivators>
   <WD_ElixirWastedMortal>{0} 並非修士，無法煉化{1}，藥力白白浪費。</WD_ElixirWastedMortal>
   <WD_LifespanGained>{0} 增加 {1} 年壽元。</WD_LifespanGained>
   <WD_PlantQi>靈氣濃度的影響：{0}</WD_PlantQi>
@@ -150,4 +150,39 @@
   <WD_LetterFleeing>{1}弟子 {0} 正遭{2}追殺，懇求加入你的殖民地。\n\n境界：{3}\n功法：{4}\n\n若收留，追兵將在數小時內殺到（襲擊點數約 {5}）。</WD_LetterFleeing>
   <WD_LetterFleeingLabel>{0} 請求庇護</WD_LetterFleeingLabel>
   <WD_NoLongerPossible>已無法進行</WD_NoLongerPossible>
+
+  <!-- 元嬰以上、心魔、法寶 -->
+  <WD_ProtectiveQi>護體罡氣</WD_ProtectiveQi>
+  <WD_ProtectiveQiDesc>開啟時抵去 {0} 的傷害，每抵 1 點傷害消耗 {1} 真元。對爆炸與高穿甲攻擊只有一半效果，真元耗盡即失效。</WD_ProtectiveQiDesc>
+  <WD_DeviationInnerDemon>心魔失控</WD_DeviationInnerDemon>
+  <WD_DeviationBreakthrough>突破失敗，靈力逆行</WD_DeviationBreakthrough>
+  <WD_DeviationConflict>{0}與靈根相剋</WD_DeviationConflict>
+  <WD_LetterRealmFell>境界跌落至{0}{1}</WD_LetterRealmFell>
+  <WD_LetterBreakthroughDeath>{0} 沒能撐過反噬，就此隕落。</WD_LetterBreakthroughDeath>
+  <WD_LetterRemnantSoul>{0} 的元嬰出竅逃生，留下一縷殘魂。它會在數日內消散；修士可將它引入具有靈根的俘虜體內奪舍。</WD_LetterRemnantSoul>
+  <WD_SoulLabel>{0} 的殘魂</WD_SoulLabel>
+  <WD_HostNoRoot>沒有靈根</WD_HostNoRoot>
+  <WD_NoHost>沒有俘虜可作宿主</WD_NoHost>
+  <WD_OnlyCultivatorsPossess>只有修士能施行</WD_OnlyCultivatorsPossess>
+  <WD_Possess>為{0}奪舍</WD_Possess>
+  <WD_PossessHost>讓{0}奪舍 {1}</WD_PossessHost>
+  <WD_PossessConfirm>要讓{0}奪取 {1} 的身體嗎？\n\n{1} 的人格將幾乎不復存在，此事無法挽回。</WD_PossessConfirm>
+  <WD_LetterPossessedLabel>{0} 奪舍重生</WD_LetterPossessedLabel>
+  <WD_LetterPossessed>{0} 奪取了 {1} 的身體，重新睜開雙眼。境界跌至{2}，但往日的體悟仍在。</WD_LetterPossessed>
+  <WD_StrikeRoofed>有屋頂遮蔽，天雷無法落下。</WD_StrikeRoofed>
+  <WD_SpellPowerLabel>法術威力</WD_SpellPowerLabel>
+  <WD_BranchFactor>{0}：×{1}</WD_BranchFactor>
+  <WD_BranchChoose>悟道：{0}</WD_BranchChoose>
+  <WD_BranchConfirm>{0} 已將{1}修至圓滿，可由此悟入{2}。\n\n{3}\n\n只在此功法為主修時生效，選定後不能更改。</WD_BranchConfirm>
+  <WD_BranchChosen>{0} 自{1}悟入{2}。</WD_BranchChosen>
+  <WD_ArtifactBind>煉為本命</WD_ArtifactBind>
+  <WD_ArtifactBindDesc>將手中法寶煉為本命法寶：折壽 {0} 年，此後威力 {1}、真元消耗 {2}，且只有本人能驅使。法寶若毀，其主將受重創並滋生心魔。</WD_ArtifactBindDesc>
+  <WD_ArtifactBindConfirm>要讓 {0} 將{1}煉為本命法寶嗎？將折損 {2} 年壽元（目前剩餘 {3} 年）。</WD_ArtifactBindConfirm>
+  <WD_ArtifactAlreadyBound>已有本命法寶：{0}</WD_ArtifactAlreadyBound>
+  <WD_ArtifactBound>{0} 將{1}煉為本命法寶。</WD_ArtifactBound>
+  <WD_ArtifactOwner>{0} 的本命法寶</WD_ArtifactOwner>
+  <WD_ArtifactCost>真元消耗</WD_ArtifactCost>
+  <WD_ArtifactCostDesc>每次出手消耗的真元；真元不足時只能當近戰武器使用。</WD_ArtifactCostDesc>
+  <WD_LetterArtifactLostLabel>本命法寶被毀：{0}</WD_LetterArtifactLostLabel>
+  <WD_LetterArtifactLost>{0} 的本命法寶{1}被毀，心神重創。</WD_LetterArtifactLost>
 </LanguageData>

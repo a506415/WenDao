@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_InnerDemon.label>心魔</WD_InnerDemon.label>
+  <WD_InnerDemon.description>恐懼、悔恨與執念在心中生根。心魔會拖慢修煉、降低突破率；滋長過盛時，可能令宿主走火入魔。心情好時緩慢消退，清心丹可壓制。</WD_InnerDemon.description>
+  <WD_PastLife.label>前世體悟</WD_PastLife.label>
+  <WD_PastLife.description>曾踏足該境界的記憶，重新突破時稍微容易。突破判定後消耗。</WD_PastLife.description>
+  <WD_InnerDemon.stages.stirring.label>萌動</WD_InnerDemon.stages.stirring.label>
+  <WD_InnerDemon.stages.rooted.label>生根</WD_InnerDemon.stages.rooted.label>
+  <WD_InnerDemon.stages.raging.label>熾盛</WD_InnerDemon.stages.raging.label>
+</LanguageData>

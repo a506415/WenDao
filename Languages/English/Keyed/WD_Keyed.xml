@@ -150,4 +150,39 @@
   <WD_LetterFleeing>{0}, a disciple of {1}, is being hunted by {2} and begs to join your colony.\n\nRealm: {3}\nTechnique: {4}\n\nIf you take them in, the hunters will arrive within a few hours (about {5} points).</WD_LetterFleeing>
   <WD_LetterFleeingLabel>{0} asks for shelter</WD_LetterFleeingLabel>
   <WD_NoLongerPossible>no longer possible</WD_NoLongerPossible>
+
+  <!-- high realms, inner demons, artifacts -->
+  <WD_ProtectiveQi>protective qi</WD_ProtectiveQi>
+  <WD_ProtectiveQiDesc>While on, absorbs {0} of incoming damage at {1} true essence per point. Only half as effective against explosions and armor-piercing attacks, and fails once essence runs out.</WD_ProtectiveQiDesc>
+  <WD_DeviationInnerDemon>the inner demon broke loose</WD_DeviationInnerDemon>
+  <WD_DeviationBreakthrough>a failed breakthrough turned the qi against its host</WD_DeviationBreakthrough>
+  <WD_DeviationConflict>{0} conflicts with the spirit root</WD_DeviationConflict>
+  <WD_LetterRealmFell>realm fell to {0} ({1})</WD_LetterRealmFell>
+  <WD_LetterBreakthroughDeath>{0} did not survive the backlash.</WD_LetterBreakthroughDeath>
+  <WD_LetterRemnantSoul>{0}'s nascent soul escaped the body. The remnant soul will fade within days; a cultivator can guide it into a prisoner who has a spirit root.</WD_LetterRemnantSoul>
+  <WD_SoulLabel>remnant soul of {0}</WD_SoulLabel>
+  <WD_HostNoRoot>no spirit root</WD_HostNoRoot>
+  <WD_NoHost>no prisoner to host it</WD_NoHost>
+  <WD_OnlyCultivatorsPossess>only cultivators can do this</WD_OnlyCultivatorsPossess>
+  <WD_Possess>guide {0} into a new body</WD_Possess>
+  <WD_PossessHost>guide {0} into {1}</WD_PossessHost>
+  <WD_PossessConfirm>Let {0} take the body of {1}?\n\nAlmost nothing of {1} will remain. This cannot be undone.</WD_PossessConfirm>
+  <WD_LetterPossessedLabel>{0} lives again</WD_LetterPossessedLabel>
+  <WD_LetterPossessed>{0} opened their eyes in the body of {1}. Their realm has fallen to {2}, but the old insights remain.</WD_LetterPossessed>
+  <WD_StrikeRoofed>Thunder cannot reach a roofed target.</WD_StrikeRoofed>
+  <WD_SpellPowerLabel>spell power</WD_SpellPowerLabel>
+  <WD_BranchFactor>{0}: x{1}</WD_BranchFactor>
+  <WD_BranchChoose>comprehend: {0}</WD_BranchChoose>
+  <WD_BranchConfirm>{0} has mastered {1} and can follow it into the {2}.\n\n{3}\n\nIt only applies while this is the main technique, and the choice is permanent.</WD_BranchConfirm>
+  <WD_BranchChosen>{0} followed {1} into the {2}.</WD_BranchChosen>
+  <WD_ArtifactBind>bind as life artifact</WD_ArtifactBind>
+  <WD_ArtifactBindDesc>Bind the held artifact to life itself: costs {0} years of lifespan. From then on it has {1} power and {2} essence cost, and answers to no one else. If it is destroyed, its owner is badly hurt and an inner demon grows.</WD_ArtifactBindDesc>
+  <WD_ArtifactBindConfirm>Have {0} bind {1}? This costs {2} years of lifespan ({3} remaining).</WD_ArtifactBindConfirm>
+  <WD_ArtifactAlreadyBound>already bound to {0}</WD_ArtifactAlreadyBound>
+  <WD_ArtifactBound>{0} has bound {1}.</WD_ArtifactBound>
+  <WD_ArtifactOwner>life artifact of {0}</WD_ArtifactOwner>
+  <WD_ArtifactCost>essence per shot</WD_ArtifactCost>
+  <WD_ArtifactCostDesc>True essence used by each shot. Without enough essence it can only be used in melee.</WD_ArtifactCostDesc>
+  <WD_LetterArtifactLostLabel>life artifact destroyed: {0}</WD_LetterArtifactLostLabel>
+  <WD_LetterArtifactLost>{1}, the life artifact of {0}, has been destroyed. Its owner is wounded in body and mind.</WD_LetterArtifactLost>
 </LanguageData>

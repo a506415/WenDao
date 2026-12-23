@@ -80,6 +80,44 @@
     <aiDesperateBelow>0.5</aiDesperateBelow>
     <realmsAboveColony>1</realmsAboveColony>
 
+    <!-- 境界壓制：修士之間每差一個大境界的傷害增減。護體罡氣：每抵 1 點傷害耗的真元；爆炸與穿甲達此值的攻擊只抵一半。 -->
+    <realmSuppression>0.15</realmSuppression>
+    <guardEssencePerDamage>1</guardEssencePerDamage>
+    <guardPiercingAP>0.4</guardPiercingAP>
+    <guardPiercedFactor>0.5</guardPiercedFactor>
+
+    <!-- 心魔：滿值時對突破率的扣減；每天依心情的增減；達 outbreak 後走火入魔的平均間隔與發作後的減輕；
+         強行突破增加的心魔；走火入魔的內傷；主修與靈根相剋時打坐走火入魔的平均間隔（累計打坐天數）。 -->
+    <innerDemonChancePenalty>0.25</innerDemonChancePenalty>
+    <innerDemonPerDayByMood>
+      <points>
+        <li>(0, 0.05)</li>
+        <li>(0.3, 0.01)</li>
+        <li>(0.5, -0.01)</li>
+        <li>(1, -0.05)</li>
+      </points>
+    </innerDemonPerDayByMood>
+    <innerDemonOutbreak>0.6</innerDemonOutbreak>
+    <innerDemonMtbDays>8</innerDemonMtbDays>
+    <innerDemonOutbreakRelief>0.2</innerDemonOutbreakRelief>
+    <forcedInnerDemon>0.1</forcedInnerDemon>
+    <deviationBacklash>0.3</deviationBacklash>
+    <conflictDeviationMtbDays>20</conflictDeviationMtbDays>
+
+    <!-- 奪舍：殘魂與宿主境界相差在此階數內時保留宿主一個特性；重返原境界所帶的感悟比例與成功率加成。 -->
+    <possessionHostTraitMaxGap>2</possessionHostTraitMaxGap>
+    <possessionInsight>0.3</possessionInsight>
+    <possessionBreakthroughBonus>0.15</possessionBreakthroughBonus>
+
+    <!-- 法寶：威力 =（真元上限 ÷ 20）^ 指數；本命法寶的威力、消耗、煉化折壽、被毀的內傷與心魔；煉器每個大境界加的造詣。 -->
+    <artifactPowerExponent>0.3</artifactPowerExponent>
+    <lifeboundPower>1.3</lifeboundPower>
+    <lifeboundCostFactor>0.5</lifeboundCostFactor>
+    <lifeboundLifespanCost>5</lifeboundLifespanCost>
+    <lifeboundLossBacklash>0.4</lifeboundLossBacklash>
+    <lifeboundLossDemon>0.3</lifeboundLossDemon>
+    <forgingSkillPerRealm>2</forgingSkillPerRealm>
+
     <!-- 宗門事件：收徒的最低靈根品階（3＝三靈根）、每階給的靈石、好感；收留逃難弟子的追兵點數與延遲；
          大比天數、三輪對手戰力（與 raidPoints 同尺度）、依勝場 0～3 的靈石、每勝一場的好感。 -->
     <discipleMinGrade>3</discipleMinGrade>
@@ -167,6 +205,7 @@
     <seclusionDays>1</seclusionDays>
     <breakthroughChance>0.75</breakthroughChance>
     <failureLifespanLoss>1~3</failureLifespanLoss>
+    <failureInnerDemon>0.05</failureInnerDemon>
     <failureHediffs>
       <li>
         <hediff>WD_QiBacklash</hediff>
@@ -210,6 +249,7 @@
     <seclusionDays>2</seclusionDays>
     <breakthroughChance>0.55</breakthroughChance>
     <failureLifespanLoss>5~10</failureLifespanLoss>
+    <failureInnerDemon>0.15</failureInnerDemon>
     <failureHediffs>
       <li>
         <hediff>WD_QiBacklash</hediff>
@@ -245,7 +285,26 @@
     <!-- 突破進此境界要渡天劫 -->
     <tribulationStrikes>9</tribulationStrikes>
     <tribulationDamage>5~8</tribulationDamage>
-    <!-- 突破出金丹（→ 元嬰）屬 Phase 3：走火入魔、境界跌落、折壽 20–50 年 -->
+    <guardAbsorb>0.5</guardAbsorb>
+    <!-- 突破出金丹（→ 元嬰）：走火入魔、境界跌落、折壽 -->
+    <insightRequired>500</insightRequired>
+    <seclusionDays>3</seclusionDays>
+    <breakthroughChance>0.45</breakthroughChance>
+    <failureLifespanLoss>20~50</failureLifespanLoss>
+    <failureHediffs>
+      <li>
+        <hediff>WD_QiBacklash</hediff>
+        <severity>0.4</severity>
+      </li>
+      <li>
+        <hediff>WD_DamagedFoundation</hediff>
+        <severity>1</severity>
+      </li>
+    </failureHediffs>
+    <failureDeviation>true</failureDeviation>
+    <failureResetsStage>true</failureResetsStage>
+    <failureRealmDropChance>0.3</failureRealmDropChance>
+    <failureInnerDemon>0.25</failureInnerDemon>
     <stageLabels>
       <li>early</li>
       <li>middle</li>

@@ -2,4 +2,6 @@
 <LanguageData>
   <WD_TribulationLightning.label>天雷</WD_TribulationLightning.label>
   <WD_TribulationLightning.deathMessage>{0} 死於天劫。</WD_TribulationLightning.deathMessage>
+  <WD_Thunder.label>雷擊</WD_Thunder.label>
+  <WD_Thunder.deathMessage>{0} 被雷擊斃了。</WD_Thunder.deathMessage>
 </LanguageData>

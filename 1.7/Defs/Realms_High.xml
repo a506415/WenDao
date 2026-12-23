@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 元嬰、化神 =====
+       頭級資質配地階以上功法：元嬰 3700 ≈ 3～4 年；化神 5000 ≈ 4～5 年。 -->
+  <WenDao.CultivationRealmDef>
+    <defName>WD_NascentSoul</defName>
+    <label>Nascent Soul</label>
+    <order>4</order>
+    <zhenyuanMax>320</zhenyuanMax>
+    <lifespanYears>800</lifespanYears>
+    <raidPoints>380~520</raidPoints>
+    <delaysAgeing>true</delaysAgeing>
+    <guardAbsorb>0.6</guardAbsorb>
+    <!-- 突破出此境界（→ 化神）：重傷或死亡 -->
+    <insightRequired>700</insightRequired>
+    <seclusionDays>4</seclusionDays>
+    <breakthroughChance>0.35</breakthroughChance>
+    <failureLifespanLoss>30~80</failureLifespanLoss>
+    <failureHediffs>
+      <li>
+        <hediff>WD_QiBacklash</hediff>
+        <severity>0.85</severity>
+      </li>
+      <li>
+        <hediff>WD_DamagedFoundation</hediff>
+        <severity>1</severity>
+      </li>
+    </failureHediffs>
+    <failureDeathChance>0.3</failureDeathChance>
+    <failureInnerDemon>0.3</failureInnerDemon>
+    <tribulationStrikes>14</tribulationStrikes>
+    <tribulationDamage>7~10</tribulationDamage>
+    <stageLabels>
+      <li>early</li>
+      <li>middle</li>
+      <li>late</li>
+      <li>perfected</li>
+    </stageLabels>
+    <stageCosts>
+      <li>800</li>
+      <li>900</li>
+      <li>950</li>
+      <li>1050</li>
+    </stageCosts>
+  </WenDao.CultivationRealmDef>
+
+  <WenDao.CultivationRealmDef>
+    <defName>WD_SpiritTransformation</defName>
+    <label>Spirit Transformation</label>
+    <order>5</order>
+    <zhenyuanMax>600</zhenyuanMax>
+    <lifespanYears>1500</lifespanYears>
+    <raidPoints>700~900</raidPoints>
+    <delaysAgeing>true</delaysAgeing>
+    <guardAbsorb>0.7</guardAbsorb>
+    <!-- 突破出此境界（→ 渡劫）：高機率死亡，元嬰可能出竅留下殘魂 -->
+    <insightRequired>900</insightRequired>
+    <seclusionDays>5</seclusionDays>
+    <breakthroughChance>0.4</breakthroughChance>
+    <failureLifespanLoss>50~150</failureLifespanLoss>
+    <failureHediffs>
+      <li>
+        <hediff>WD_QiBacklash</hediff>
+        <severity>0.9</severity>
+      </li>
+      <li>
+        <hediff>WD_DamagedFoundation</hediff>
+        <severity>1</severity>
+      </li>
+    </failureHediffs>
+    <failureDeathChance>0.7</failureDeathChance>
+    <remnantSoulChance>0.6</remnantSoulChance>
+    <failureInnerDemon>0.4</failureInnerDemon>
+    <tribulationStrikes>20</tribulationStrikes>
+    <tribulationDamage>9~12</tribulationDamage>
+    <stageLabels>
+      <li>early</li>
+      <li>middle</li>
+      <li>late</li>
+      <li>perfected</li>
+    </stageLabels>
+    <stageCosts>
+      <li>1100</li>
+      <li>1200</li>
+      <li>1300</li>
+      <li>1400</li>
+    </stageCosts>
+  </WenDao.CultivationRealmDef>
+
+  <!-- ===== 殘魂與奪舍 ===== -->
+  <ThingDef ParentName="ResourceBase">
+    <defName>WD_RemnantSoul</defName>
+    <label>remnant soul</label>
+    <description>The nascent soul of a cultivator who died breaking through, still clinging to the world. It fades within days. Another cultivator can guide it into the body of a prisoner who has a spirit root.</description>
+    <thingClass>WenDao.RemnantSoul</thingClass>
+    <graphicData>
+      <!-- 佔位貼圖：原版翡翠 -->
+      <texPath>Things/Item/Resource/Jade</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(0.75,0.9,1)</color>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <resourceReadoutPriority>Uncounted</resourceReadoutPriority>
+    <tickerType>Normal</tickerType>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <tradeability>None</tradeability>
+    <soundInteract>ChunkRock_Drop</soundInteract>
+    <soundDrop>ChunkRock_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>1</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <burnableByRecipe>false</burnableByRecipe>
+    <smeltable>false</smeltable>
+    <comps>
+      <li Class="CompProperties_Lifespan">
+        <lifespanTicks>600000</lifespanTicks>
+      </li>
+    </comps>
+  </ThingDef>
+  <JobDef>
+    <defName>WD_PossessHost</defName>
+    <driverClass>WenDao.JobDriver_PossessHost</driverClass>
+    <reportString>guiding TargetA into TargetB.</reportString>
+  </JobDef>
+  <HediffDef>
+    <defName>WD_PastLife</defName>
+    <label>past-life insight</label>
+    <description>Memories of a realm once reached. Breaking through to it again is a little easier. Used up by the attempt.</description>
+    <hediffClass>WenDao.Hediff_BreakthroughAid</hediffClass>
+    <defaultLabelColor>(0.75, 0.9, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <modExtensions>
+      <li Class="WenDao.BreakthroughAidExtension">
+        <realm>WD_NascentSoul</realm>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
+  <!-- ===== 心魔 =====
+       嚴重度 0～1：突破失敗、強行突破、燃血、本命法寶被毀會加重；心情好時緩慢消退。
+       降低修煉速度與突破率（WD_Tuning.innerDemonChancePenalty），達 innerDemonOutbreak 後可能走火入魔。 -->
+  <HediffDef>
+    <defName>WD_InnerDemon</defName>
+    <label>inner demon</label>
+    <description>Fear, regret and obsession have taken root in the heart. An inner demon slows cultivation and makes breakthroughs riskier; when it grows strong it can drive its host into qi deviation. It fades slowly while the mood is good, and elixirs can calm it.</description>
+    <hediffClass>WenDao.Hediff_InnerDemon</hediffClass>
+    <defaultLabelColor>(0.7, 0.35, 0.8)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li>
+        <compClass>WenDao.HediffComp_ShowSeverity</compClass>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>stirring</label>
+      </li>
+      <li>
+        <minSeverity>0.3</minSeverity>
+        <label>rooted</label>
+        <statFactors>
+          <WD_CultivationSpeed>0.85</WD_CultivationSpeed>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>raging</label>
+        <statFactors>
+          <WD_CultivationSpeed>0.65</WD_CultivationSpeed>
+        </statFactors>
+        <restFallFactor>1.2</restFallFactor>
+      </li>
+    </stages>
+  </HediffDef>
+  <ThoughtDef>
+    <defName>WD_InnerDemonThought</defName>
+    <workerClass>ThoughtWorker_Hediff</workerClass>
+    <hediff>WD_InnerDemon</hediff>
+    <validWhileDespawned>true</validWhileDespawned>
+    <stages>
+      <li>
+        <label>inner demon stirring</label>
+        <description>Something whispers whenever I close my eyes.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+      <li>
+        <label>inner demon rooted</label>
+        <description>My failures speak to me in my own voice.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+      <li>
+        <label>inner demon raging</label>
+        <description>I can no longer tell which thoughts are mine.</description>
+        <baseMoodEffect>-12</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===== 走火入魔 ===== -->
+  <MentalStateDef ParentName="Berserk">
+    <defName>WD_QiDeviation</defName>
+    <label>qi deviation</label>
+    <beginLetter>The qi of {0} has run wild.\n\n[PAWN_pronoun] will attack anyone [PAWN_pronoun] sees until it settles.</beginLetter>
+    <minTicksBeforeRecovery>15000</minTicksBeforeRecovery>
+    <maxTicksBeforeRecovery>40000</maxTicksBeforeRecovery>
+    <recoveryMessage>{0}'s qi has settled.</recoveryMessage>
+    <baseInspectLine>Mental state: Qi deviation</baseInspectLine>
+  </MentalStateDef>
+
+  <!-- ===== 悟道分支：主修功法修滿後二選一，只在擔任主修時生效 ===== -->
+  <WenDao.TechniqueBranchDef>
+    <defName>WD_Branch_Assault</defName>
+    <label>Way of Assault</label>
+    <description>Everything for the strike: spells hit much harder.</description>
+    <spellPower>1.3</spellPower>
+  </WenDao.TechniqueBranchDef>
+  <WenDao.TechniqueBranchDef>
+    <defName>WD_Branch_Guardian</defName>
+    <label>Way of the Guardian</label>
+    <description>Outlast everyone: a deeper reservoir and a tougher body.</description>
+    <zhenyuanFactor>1.2</zhenyuanFactor>
+    <statFactors>
+      <IncomingDamageFactor>0.8</IncomingDamageFactor>
+    </statFactors>
+  </WenDao.TechniqueBranchDef>
+  <WenDao.TechniqueBranchDef>
+    <defName>WD_Branch_Ferocity</defName>
+    <label>Way of Ferocity</label>
+    <description>The body as a weapon: heavier, faster blows.</description>
+    <body>true</body>
+    <statFactors>
+      <MeleeDamageFactor>1.3</MeleeDamageFactor>
+      <MoveSpeed>1.1</MoveSpeed>
+    </statFactors>
+  </WenDao.TechniqueBranchDef>
+  <WenDao.TechniqueBranchDef>
+    <defName>WD_Branch_Immovable</defName>
+    <label>Way of the Mountain</label>
+    <description>The body as a fortress: wounds land lighter and close faster.</description>
+    <body>true</body>
+    <statFactors>
+      <IncomingDamageFactor>0.75</IncomingDamageFactor>
+      <InjuryHealingFactor>1.4</InjuryHealingFactor>
+    </statFactors>
+  </WenDao.TechniqueBranchDef>
+
+</Defs>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Make_WD_Artifact_FlyingSword.label>煉製飛劍</Make_WD_Artifact_FlyingSword.label>
+  <Make_WD_Artifact_FlyingSword.description>煉製飛劍。</Make_WD_Artifact_FlyingSword.description>
+  <Make_WD_Artifact_FlyingSword.jobString>正在煉製飛劍。</Make_WD_Artifact_FlyingSword.jobString>
+  <Make_WD_Artifact_FireGourd.label>煉製離火葫蘆</Make_WD_Artifact_FireGourd.label>
+  <Make_WD_Artifact_FireGourd.description>煉製離火葫蘆。</Make_WD_Artifact_FireGourd.description>
+  <Make_WD_Artifact_FireGourd.jobString>正在煉製離火葫蘆。</Make_WD_Artifact_FireGourd.jobString>
+  <Make_WD_Artifact_MountainSeal.label>煉製鎮山印</Make_WD_Artifact_MountainSeal.label>
+  <Make_WD_Artifact_MountainSeal.description>煉製鎮山印。</Make_WD_Artifact_MountainSeal.description>
+  <Make_WD_Artifact_MountainSeal.jobString>正在煉製鎮山印。</Make_WD_Artifact_MountainSeal.jobString>
+</LanguageData>

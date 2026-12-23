@@ -82,6 +82,7 @@
     <weaponMoney>900~1800</weaponMoney>
     <weaponTags>
       <li>MedievalMeleeAdvanced</li>
+      <li>WD_Artifact</li>
     </weaponTags>
     <minGenerationAge>70</minGenerationAge>
     <maxGenerationAge>95</maxGenerationAge>
@@ -89,7 +90,7 @@
     <apparelMoney>600~1200</apparelMoney>
     <modExtensions>
       <li Class="WenDao.CultivatorKindExtension">
-        <realm>WD_GoldenCore</realm>
+        <realm>WD_NascentSoul</realm>
         <scalesWithColony>true</scalesWithColony>
         <stage>1~4</stage>
         <techniqueLayer>4~6</techniqueLayer>
@@ -223,6 +224,7 @@
       <li Class="WenDao.SectExtension">
         <techniques>
           <li>WD_Technique_MetalSword</li>
+          <li>WD_Technique_ThunderSword</li>
           <li>WD_Technique_BlazingFire</li>
           <li>WD_Technique_Breathing</li>
         </techniques>
@@ -252,6 +254,7 @@
         <techniques>
           <li>WD_Technique_Breathing</li>
           <li>WD_Technique_ThickEarth</li>
+          <li>WD_Technique_VajraBody</li>
           <li>WD_Technique_BlazingFire</li>
           <li>WD_Technique_Evergreen</li>
         </techniques>
@@ -276,6 +279,7 @@
       <li Class="WenDao.SectExtension">
         <techniques>
           <li>WD_Technique_BloodBurning</li>
+          <li>WD_Technique_VajraBody</li>
           <li>WD_Technique_BlazingFire</li>
         </techniques>
       </li>

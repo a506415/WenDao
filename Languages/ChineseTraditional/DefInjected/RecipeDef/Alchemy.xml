@@ -15,4 +15,10 @@
   <WD_Make_LongevityPill.label>煉製延壽丹</WD_Make_LongevityPill.label>
   <WD_Make_LongevityPill.description>煉製延壽丹。</WD_Make_LongevityPill.description>
   <WD_Make_LongevityPill.jobString>正在煉製延壽丹。</WD_Make_LongevityPill.jobString>
+  <WD_Make_ClearHeartPill.label>煉製清心丹 x2</WD_Make_ClearHeartPill.label>
+  <WD_Make_ClearHeartPill.description>煉製清心丹。</WD_Make_ClearHeartPill.description>
+  <WD_Make_ClearHeartPill.jobString>正在煉製清心丹。</WD_Make_ClearHeartPill.jobString>
+  <WD_Make_SoulCondensingPill.label>煉製凝嬰丹</WD_Make_SoulCondensingPill.label>
+  <WD_Make_SoulCondensingPill.description>煉製凝嬰丹。</WD_Make_SoulCondensingPill.description>
+  <WD_Make_SoulCondensingPill.jobString>正在煉製凝嬰丹。</WD_Make_SoulCondensingPill.jobString>
 </LanguageData>

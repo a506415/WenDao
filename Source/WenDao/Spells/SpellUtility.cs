@@ -58,6 +58,7 @@ namespace WenDao
             KnownTechnique k = c == null ? null : TechniqueFor(c, spell);
             if (k != null)
                 power *= 1f + t.spellPowerPerLayer * (k.layer - 1);
+            power *= c?.Main?.branch?.spellPower ?? 1f;
             Hediff_SpiritRoot root = pawn.GetSpiritRoot();
             if (root != null && root.elements.Any(e => props.elements.Contains(e)))
                 power *= 1f + t.spellElementBonus / root.elements.Count;
@@ -105,7 +106,7 @@ namespace WenDao
                 SpellAIUse use = a.def.SpellProps()?.aiUse ?? SpellAIUse.Never;
                 bool wanted = use switch
                 {
-                    SpellAIUse.Attack => a.verb.CanHitTarget(enemy) && !AlliesInBlast(pawn, a.def, enemy.Position),
+                    SpellAIUse.Attack => a.verb.CanHitTarget(enemy) && a.CanApplyOn((LocalTargetInfo)enemy) && a.EffectComps.All(e => e.Valid((LocalTargetInfo)enemy)) && !AlliesInBlast(pawn, a.def, enemy.Position),
                     SpellAIUse.WhenHurt => Find.TickManager.TicksGame - pawn.mindState.lastHarmTick <= t.autoDefendWindowTicks,
                     SpellAIUse.Approach => distance > t.aiApproachRange.min && distance < t.aiApproachRange.max,
                     SpellAIUse.Heal => health < t.aiHealBelow && Healable(pawn).Any(),
@@ -129,7 +130,8 @@ namespace WenDao
         /// <summary>爆炸範圍內有自己或同伴就不放。</summary>
         private static bool AlliesInBlast(Pawn pawn, AbilityDef def, IntVec3 center)
         {
-            float radius = def.comps.OfType<CompProperties_SpellProjectile>().FirstOrDefault()?.projectileDef.projectile.explosionRadius ?? 0f;
+            float radius = def.comps.OfType<CompProperties_SpellProjectile>().FirstOrDefault()?.projectileDef.projectile.explosionRadius
+                           ?? def.comps.OfType<CompProperties_SpellStrike>().FirstOrDefault()?.radius ?? 0f;
             return radius > 0f && GenRadial.RadialDistinctThingsAround(center, pawn.Map, radius + 0.5f, true)
                 .Any(x => x is Pawn p && (p == pawn || (p.Faction == pawn.Faction && !p.Downed)));
         }

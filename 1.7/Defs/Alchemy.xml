@@ -762,4 +762,192 @@
     </stages>
   </HediffDef>
 
+  <!-- ===== 高階丹藥 ===== -->
+  <ThingDef ParentName="WD_ElixirBase">
+    <defName>WD_ClearHeartPill</defName>
+    <label>clear heart pill</label>
+    <description>Quiets the inner demon.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/Penoxycyline</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(0.85,0.95,1)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>120</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="WenDao.IngestionOutcomeDoer_ElixirCalm">
+          <amount>0.25</amount>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>2005</listOrder>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="WenDao.ElixirExtension">
+        <toxicity>0.15</toxicity>
+        <explodeChance>0.1</explodeChance>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_ElixirBase">
+    <defName>WD_SoulCondensingPill</defName>
+    <label>soul-condensing pill</label>
+    <description>Raises the chance of the next breakthrough from Golden Core to Nascent Soul. Used up by the attempt, and fades after some days. Does not stack.</description>
+    <graphicData>
+      <texPath>Things/Item/Drug/Penoxycyline</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(0.8,0.6,1)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>1200</MarketValue>
+    </statBases>
+    <ingestible>
+      <outcomeDoers>
+        <li Class="WenDao.IngestionOutcomeDoer_ElixirBreakthrough">
+          <hediff>WD_NascentAid</hediff>
+          <bonus>0.15</bonus>
+        </li>
+      </outcomeDoers>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Drug">
+        <listOrder>2006</listOrder>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="WenDao.ElixirExtension">
+        <toxicity>0.3</toxicity>
+        <explodeChance>0.4</explodeChance>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>WD_Make_ClearHeartPill</defName>
+    <label>refine clear heart pill x2</label>
+    <description>Refine clear heart pill.</description>
+    <jobString>Refining clear heart pill.</jobString>
+    <workAmount>2000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <recipeUsers>
+      <li>WD_AlchemyFurnace</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_SpiritHerb</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_Lingzhi</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WD_SpiritHerb</li>
+        <li>WD_Lingzhi</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <WD_ClearHeartPill>2</WD_ClearHeartPill>
+    </products>
+    <skillRequirements>
+      <Medicine>7</Medicine>
+    </skillRequirements>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>WD_Make_SoulCondensingPill</defName>
+    <label>refine soul-condensing pill</label>
+    <description>Refine soul-condensing pill.</description>
+    <jobString>Refining soul-condensing pill.</jobString>
+    <workAmount>6000</workAmount>
+    <workSkill>Medicine</workSkill>
+    <workSpeedStat>DrugSynthesisSpeed</workSpeedStat>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <recipeUsers>
+      <li>WD_AlchemyFurnace</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_SpiritHerb</li>
+          </thingDefs>
+        </filter>
+        <count>40</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_Lingzhi</li>
+          </thingDefs>
+        </filter>
+        <count>8</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>WD_SpiritStone</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>WD_SpiritHerb</li>
+        <li>WD_Lingzhi</li>
+        <li>WD_SpiritStone</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <WD_SoulCondensingPill>1</WD_SoulCondensingPill>
+    </products>
+    <skillRequirements>
+      <Medicine>12</Medicine>
+    </skillRequirements>
+  </RecipeDef>
+
+  <HediffDef>
+    <defName>WD_NascentAid</defName>
+    <label>soul-condensing pill</label>
+    <description>The power of a soul-condensing pill lingers, raising the chance of breaking through to Nascent Soul. It is used up by the attempt.</description>
+    <hediffClass>WenDao.Hediff_BreakthroughAid</hediffClass>
+    <defaultLabelColor>(0.8, 0.6, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>480000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="WenDao.BreakthroughAidExtension">
+        <realm>WD_GoldenCore</realm>
+      </li>
+    </modExtensions>
+  </HediffDef>
+
 </Defs>

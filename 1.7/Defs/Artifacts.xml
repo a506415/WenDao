@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 煉器台 ===== -->
+  <ThingDef ParentName="BenchBase">
+    <defName>WD_ForgingTable</defName>
+    <label>artifact forge</label>
+    <description>A wood-fired forge for refining magical artifacts. Only cultivators can work it.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <!-- 佔位貼圖：原版鍛造台 -->
+      <texPath>Things/Building/Production/TableSmithingFueled</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <color>(0.7,0.8,1)</color>
+      <drawSize>(3.5,1.5)</drawSize>
+    </graphicData>
+    <costList>
+      <Steel>120</Steel>
+      <WD_SpiritStone>20</WD_SpiritStone>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.5</fillPercent>
+    <useHitPoints>true</useHitPoints>
+    <statBases>
+      <WorkToBuild>4000</WorkToBuild>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <size>(3,1)</size>
+    <designationCategory>WD_Cultivation</designationCategory>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <surfaceType>Item</surfaceType>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>40</fuelConsumptionRate>
+        <fuelCapacity>50</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>WoodLog</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <WorkTypeDef>
+    <defName>WD_Forging</defName>
+    <labelShort>forging</labelShort>
+    <pawnLabel>artificer</pawnLabel>
+    <gerundLabel>refining artifacts</gerundLabel>
+    <description>Refine magical artifacts at an artifact forge. Only cultivators can do this work.</description>
+    <verb>Refine artifacts</verb>
+    <naturalPriority>470</naturalPriority>
+    <relevantSkills>
+      <li>Crafting</li>
+    </relevantSkills>
+    <workTags>
+      <li>ManualSkilled</li>
+      <li>Crafting</li>
+      <li>AllWork</li>
+    </workTags>
+  </WorkTypeDef>
+
+  <WorkGiverDef>
+    <defName>WD_DoBillsForging</defName>
+    <label>refine artifacts</label>
+    <giverClass>WenDao.WorkGiver_Alchemy</giverClass>
+    <workType>WD_Forging</workType>
+    <priorityInType>100</priorityInType>
+    <fixedBillGiverDefs>
+      <li>WD_ForgingTable</li>
+    </fixedBillGiverDefs>
+    <verb>refine artifacts at</verb>
+    <gerund>refining artifacts at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+    <canBeDoneByMechs>false</canBeDoneByMechs>
+  </WorkGiverDef>
+
+  <!-- ===== 法寶（貼圖為原版改色佔位）=====
+       每次出手消耗真元（essencePerShot），真元不足時只能近戰；威力隨持有者真元上限提高。 -->
+  <ThingDef Name="WD_ArtifactBase" ParentName="BaseWeapon" Abstract="True">
+    <thingClass>WenDao.ArtifactWeapon</thingClass>
+    <techLevel>Medieval</techLevel>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <tradeability>All</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <statBases>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>0</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>WeaponsRanged</li>
+    </thingCategories>
+    <weaponTags>
+      <li>WD_Artifact</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>Ranged</li>
+    </weaponClasses>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedWeapon</unfinishedThingDef>
+      <recipeUsers>
+        <li>WD_ForgingTable</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_ArtifactBase">
+    <defName>WD_Artifact_FlyingSword</defName>
+    <label>flying sword</label>
+    <description>A slender blade moved by true essence alone. It leaves the hand, strikes, and returns.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.7,0.9,1)</color>
+    </graphicData>
+    <costList>
+      <Steel>60</Steel>
+      <WD_SpiritStone>25</WD_SpiritStone>
+    </costList>
+    <statBases>
+      <WorkToMake>14000</WorkToMake>
+      <MarketValue>600</MarketValue>
+      <Mass>1.5</Mass>
+      <AccuracyTouch>0.9</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.75</AccuracyMedium>
+      <AccuracyLong>0.55</AccuracyLong>
+      <RangedWeapon_Cooldown>1.3</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>WenDao.Verb_ShootArtifact</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>WD_Bullet_FlyingSword</defaultProjectile>
+        <warmupTime>0.8</warmupTime>
+        <range>25.9</range>
+        <soundCast>Bow_Recurve</soundCast>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>edge</label>
+        <capacities>
+          <li>Cut</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>point</label>
+        <capacities>
+          <li>Stab</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="WenDao.CompProperties_Artifact">
+        <essencePerShot>1</essencePerShot>
+      </li>
+    </comps>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_ArtifactBase">
+    <defName>WD_Artifact_FireGourd</defName>
+    <label>fire gourd</label>
+    <description>A gourd that swallows flame and gives it back all at once.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/Molotov</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(1,0.6,0.35)</color>
+    </graphicData>
+    <costList>
+      <WoodLog>40</WoodLog>
+      <WD_SpiritStone>40</WD_SpiritStone>
+      <WD_SpiritHerb>20</WD_SpiritHerb>
+    </costList>
+    <statBases>
+      <WorkToMake>18000</WorkToMake>
+      <MarketValue>900</MarketValue>
+      <Mass>2</Mass>
+      <AccuracyTouch>0.8</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.6</AccuracyMedium>
+      <AccuracyLong>0.4</AccuracyLong>
+      <RangedWeapon_Cooldown>2.4</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>WenDao.Verb_ShootArtifact</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>WD_Bullet_FireGourd</defaultProjectile>
+        <warmupTime>1.6</warmupTime>
+        <range>21.9</range>
+        <soundCast>ThrowMolotovCocktail</soundCast>
+        <forcedMissRadius>1.4</forcedMissRadius>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>body</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="WenDao.CompProperties_Artifact">
+        <essencePerShot>3</essencePerShot>
+      </li>
+    </comps>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_ArtifactBase">
+    <defName>WD_Artifact_MountainSeal</defName>
+    <label>mountain seal</label>
+    <description>A small jade seal carrying the weight of a mountain. It crushes and staggers whatever it lands on.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/Mace</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.75,0.65,0.5)</color>
+    </graphicData>
+    <costList>
+      <Steel>80</Steel>
+      <Jade>30</Jade>
+      <WD_SpiritStone>50</WD_SpiritStone>
+    </costList>
+    <statBases>
+      <WorkToMake>24000</WorkToMake>
+      <MarketValue>1300</MarketValue>
+      <Mass>5</Mass>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.6</AccuracyMedium>
+      <AccuracyLong>0.4</AccuracyLong>
+      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>WenDao.Verb_ShootArtifact</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>WD_Bullet_MountainSeal</defaultProjectile>
+        <warmupTime>1.4</warmupTime>
+        <range>19.9</range>
+        <soundCast>Bow_Large</soundCast>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>seal</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>2.4</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li Class="WenDao.CompProperties_Artifact">
+        <essencePerShot>3</essencePerShot>
+      </li>
+    </comps>
+    <recipeMaker>
+      <skillRequirements>
+        <Crafting>10</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>WD_Bullet_FlyingSword</defName>
+    <label>flying sword</label>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/LongSword</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(180,230,255)</color>
+      <drawSize>1</drawSize>
+    </graphicData>
+    <thingClass>WenDao.Projectile_SpellBullet</thingClass>
+    <projectile>
+      <speed>65</speed>
+      <damageDef>Cut</damageDef>
+      <damageAmountBase>12</damageAmountBase>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>WD_Bullet_FireGourd</defName>
+    <label>gourd flame</label>
+    <graphicData>
+      <texPath>Things/Projectile/LauncherShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,120,40)</color>
+      <drawSize>1.8</drawSize>
+    </graphicData>
+    <thingClass>WenDao.Projectile_SpellExplosive</thingClass>
+    <projectile>
+      <speed>32</speed>
+      <damageDef>Flame</damageDef>
+      <damageAmountBase>12</damageAmountBase>
+      <explosionRadius>2.4</explosionRadius>
+      <explosionChanceToStartFire>0.3</explosionChanceToStartFire>
+      <soundExplode>MortarIncendiary_Explode</soundExplode>
+      <ai_IsIncendiary>true</ai_IsIncendiary>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>WD_Bullet_MountainSeal</defName>
+    <label>mountain seal</label>
+    <graphicData>
+      <texPath>Things/Projectile/LauncherShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(200,170,120)</color>
+      <drawSize>2.2</drawSize>
+    </graphicData>
+    <thingClass>WenDao.Projectile_SpellBullet</thingClass>
+    <projectile>
+      <speed>40</speed>
+      <damageDef>Blunt</damageDef>
+      <damageAmountBase>24</damageAmountBase>
+      <armorPenetrationBase>0.5</armorPenetrationBase>
+      <stoppingPower>3</stoppingPower>
+    </projectile>
+  </ThingDef>
+
+</Defs>

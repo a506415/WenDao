@@ -103,6 +103,19 @@ namespace WenDao
         }
     }
 
+    /// <summary>清心丹：壓制心魔。</summary>
+    public class IngestionOutcomeDoer_ElixirCalm : IngestionOutcomeDoer_Elixir
+    {
+        public float amount = 0.25f;
+
+        protected override void Apply(Pawn pawn, Hediff_Cultivation c, Thing elixir, float factor)
+        {
+            Hediff demon = pawn.health.hediffSet.GetFirstHediffOfDef(WD_DefOf.WD_InnerDemon);
+            if (demon != null)
+                demon.Severity -= amount * factor;
+        }
+    }
+
     /// <summary>延壽丹：增加剩餘壽元，同種丹藥每服一顆效果遞減。</summary>
     public class IngestionOutcomeDoer_ElixirLongevity : IngestionOutcomeDoer_Elixir
     {

@@ -32,11 +32,14 @@ namespace WenDao
         public TechniqueDef mainTechnique;
         private HediffStage techniqueStage;
 
+        /// <summary>本命法寶。</summary>
+        public Thing lifeArtifact;
+
         public KnownTechnique Main => Knows(mainTechnique);
 
         public KnownTechnique Knows(TechniqueDef t) => t == null ? null : techniques.FirstOrDefault(k => k.def == t);
 
-        public float ZhenyuanMax => realm.zhenyuanMax * (Main == null ? 1f : Mathf.Lerp(1f, Main.def.zhenyuanFactor, Main.Fraction));
+        public float ZhenyuanMax => realm.zhenyuanMax * (Main == null ? 1f : Mathf.Lerp(1f, Main.def.zhenyuanFactor, Main.Fraction)) * (Main?.branch?.zhenyuanFactor ?? 1f);
 
         /// <summary>以功法的體質加成組成的階段；輔修只取一部分。</summary>
         public override HediffStage CurStage => techniqueStage ?? (techniqueStage = BuildStage());
@@ -52,6 +55,8 @@ namespace WenDao
                 foreach (StatModifier m in k.def.statFactors)
                     factors[m.stat] = factors.TryGetValue(m.stat, 1f) * Mathf.Lerp(1f, m.value, weight);
             }
+            foreach (StatModifier m in Main?.branch?.statFactors ?? new List<StatModifier>())
+                factors[m.stat] = factors.TryGetValue(m.stat, 1f) * m.value;
             return new HediffStage
             {
                 enablesNeeds = def.stages[0].enablesNeeds,
@@ -139,7 +144,7 @@ namespace WenDao
         public override IEnumerable<Gizmo> GetGizmos()
         {
             IEnumerable<Gizmo> basis = base.GetGizmos();
-            return basis == null ? TechniqueUtility.Gizmos(this) : basis.Concat(TechniqueUtility.Gizmos(this));
+            return (basis ?? Enumerable.Empty<Gizmo>()).Concat(TechniqueUtility.Gizmos(this));
         }
 
         public float StageCost => realm.stageCosts[stage];
@@ -343,6 +348,25 @@ namespace WenDao
             return true;
         }
 
+        /// <summary>境界跌落：掉回上一大境界圓滿（須重新突破），或退到本境界初階。</summary>
+        public void FallBack(bool wholeRealm)
+        {
+            CultivationRealmDef lower = CultivationRealmDef.AllInOrder.LastOrDefault(r => r.order < realm.order);
+            if (wholeRealm && lower != null)
+            {
+                realm = lower;
+                stage = realm.StageCount - 1;
+                progress = StageCost;
+            }
+            else
+            {
+                stage = 0;
+                progress = 0f;
+            }
+            insight = 0f;
+            Notify_TechniquesChanged();
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -355,6 +379,7 @@ namespace WenDao
             Scribe_Values.Look(ref longevityTaken, "longevityTaken");
             Scribe_Collections.Look(ref techniques, "techniques", LookMode.Deep);
             Scribe_Defs.Look(ref mainTechnique, "mainTechnique");
+            Scribe_References.Look(ref lifeArtifact, "lifeArtifact");
             // CurStage 在 PostLoadInit 之前就會被讀取；舊存檔沒有此節點，須立即補上。
             if (techniques == null)
                 techniques = new List<KnownTechnique>();

@@ -199,7 +199,7 @@ namespace WenDao.Tests
         private static void Spells()
         {
             ClearSite();
-            Check(SpellUtility.AllSpells.Count == 6, "expected 6 spells, got " + SpellUtility.AllSpells.Count);
+            Check(SpellUtility.AllSpells.Count == 8, "expected 8 spells, got " + SpellUtility.AllSpells.Count);
             Pawn p = Cultivator(Site, "WD_FoundationEstablishment", 3);
             Check(p.abilities.abilities.All(a => a.def.SpellProps() == null), "realm alone still teaches spells");
             Know(p, "WD_Technique_Evergreen", 1);
@@ -310,7 +310,7 @@ namespace WenDao.Tests
             c.Forget(Def<TechniqueDef>("WD_Technique_Evergreen"));
             Check(p.abilities.GetAbility(Def<AbilityDef>("WD_Heal")) == null && c.techniques.Count == 2, "abandoned technique left traces");
             Check(p.GetGizmos().OfType<Command_Action>().Any(g => g.defaultLabel == "WD_Techniques".Translate()), "technique gizmo missing");
-            Check(TechniqueUtility.MenuOptions(c).Count() == 5, "unexpected technique menu");
+            Check(TechniqueUtility.MenuOptions(c).Count() == 7, "unexpected technique menu");
         }
 
         [DebugAction(Cat, "Technique: grows by meditation", allowedGameStates = OnMap)]

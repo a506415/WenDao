@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <WD_ForgingTable.label>煉器台</WD_ForgingTable.label>
+  <WD_ForgingTable.description>以木柴為火、煉製法寶的爐台，只有修士能使用。</WD_ForgingTable.description>
+  <WD_Artifact_FlyingSword.label>飛劍</WD_Artifact_FlyingSword.label>
+  <WD_Artifact_FlyingSword.description>純以真元驅動的細劍，離手傷敵，去而復返。</WD_Artifact_FlyingSword.description>
+  <WD_Artifact_FireGourd.label>離火葫蘆</WD_Artifact_FireGourd.label>
+  <WD_Artifact_FireGourd.description>吞火入腹，一口噴出的葫蘆。</WD_Artifact_FireGourd.description>
+  <WD_Artifact_MountainSeal.label>鎮山印</WD_Artifact_MountainSeal.label>
+  <WD_Artifact_MountainSeal.description>一方小小玉印，重若山岳，砸中之物無不踉蹌。</WD_Artifact_MountainSeal.description>
+  <WD_Bullet_FlyingSword.label>飛劍</WD_Bullet_FlyingSword.label>
+  <WD_Bullet_FireGourd.label>葫中火</WD_Bullet_FireGourd.label>
+  <WD_Bullet_MountainSeal.label>鎮山印</WD_Bullet_MountainSeal.label>
+  <WD_Artifact_FlyingSword.tools.edge.label>劍刃</WD_Artifact_FlyingSword.tools.edge.label>
+  <WD_Artifact_FlyingSword.tools.point.label>劍尖</WD_Artifact_FlyingSword.tools.point.label>
+  <WD_Artifact_FireGourd.tools.body.label>葫身</WD_Artifact_FireGourd.tools.body.label>
+  <WD_Artifact_MountainSeal.tools.seal.label>印</WD_Artifact_MountainSeal.tools.seal.label>
+</LanguageData>

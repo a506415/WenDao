@@ -33,14 +33,15 @@ namespace WenDao
         }
 
         /// <summary>
-        /// 成功率 = 基礎 × 強行係數 × 靈根係數 + 護法、丹藥、功法加成，夾在範圍內。
+        /// 成功率 = 基礎 × 強行係數 × 靈根係數 + 護法、丹藥、功法加成 − 心魔，夾在範圍內。
         /// 感悟圓滿時強行係數為 1；否則 Lerp(forcedChanceMin, 1, 感悟比例)。
         /// </summary>
         public static float SuccessChance(Hediff_Cultivation c, float guardedFraction)
         {
             WenDaoTuningDef t = WenDaoTuningDef.Get;
             float forcedFactor = c.InsightFull ? 1f : Mathf.Lerp(t.forcedChanceMin, 1f, c.InsightPct);
-            float chance = c.realm.breakthroughChance * forcedFactor * RootFactor(c) + t.guardBonus * Mathf.Clamp01(guardedFraction) + AidBonus(c) + TechniqueUtility.BreakthroughBonus(c);
+            float chance = c.realm.breakthroughChance * forcedFactor * RootFactor(c) + t.guardBonus * Mathf.Clamp01(guardedFraction) + AidBonus(c) + TechniqueUtility.BreakthroughBonus(c)
+                           - InnerDemonUtility.BreakthroughPenalty(c.pawn, guardedFraction);
             return Mathf.Clamp(chance, t.breakthroughChanceRange.min, t.breakthroughChanceRange.max);
         }
 
@@ -124,6 +125,7 @@ namespace WenDao
             {
                 float cost = c.realm.lifespanYears * WenDaoTuningDef.Get.forcedLifespanCapFraction;
                 text.Append("\n\n").Append("WD_LetterForcedCost".Translate(cost.ToString("0.#")));
+                InnerDemonUtility.Add(pawn, WenDaoTuningDef.Get.forcedInnerDemon);
                 c.LoseLifespan(cost);
             }
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(WD_DefOf.WD_BreakthroughSucceeded);
@@ -164,13 +166,36 @@ namespace WenDao
             if (years > 0f)
                 text.Append("\n- ").Append("WD_LetterLifespanLost".Translate(years.ToString("0.#")));
 
+            if (realm.failureInnerDemon > 0f)
+            {
+                InnerDemonUtility.Add(pawn, realm.failureInnerDemon);
+                text.Append("\n- ").Append(WD_DefOf.WD_InnerDemon.LabelCap);
+            }
+            if (realm.failureResetsStage || realm.failureRealmDropChance > 0f)
+            {
+                c.FallBack(Rand.Chance(realm.failureRealmDropChance));
+                text.Append("\n- ").Append("WD_LetterRealmFell".Translate(c.realm.label, c.StageLabel));
+            }
+            bool dies = Rand.Chance(realm.failureDeathChance);
+            if (dies)
+                text.Append("\n\n").Append("WD_LetterBreakthroughDeath".Translate(pawn.LabelShort));
+            if (dies && Rand.Chance(realm.remnantSoulChance) && RemnantSoul.Leave(pawn) != null)
+                text.Append("\n\n").Append("WD_LetterRemnantSoul".Translate(pawn.LabelShort));
+
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(WD_DefOf.WD_BreakthroughFailed);
             if (PawnUtility.ShouldSendNotificationAbout(pawn))
             {
                 Find.LetterStack.ReceiveLetter("WD_LetterBreakthroughFailedLabel".Translate(pawn.LabelShort),
-                    text.ToString(), LetterDefOf.NegativeEvent, pawn);
+                    text.ToString(), dies ? LetterDefOf.Death : LetterDefOf.NegativeEvent, pawn);
+            }
+            if (dies)
+            {
+                pawn.Kill(null, c);
+                return;
             }
             c.LoseLifespan(years);
+            if (realm.failureDeviation && !pawn.Dead)
+                InnerDemonUtility.StartQiDeviation(pawn, "WD_DeviationBreakthrough".Translate());
         }
 
         public static void RemoveSeclusionHediff(Pawn pawn)

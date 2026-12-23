@@ -20,4 +20,8 @@
   <WD_FoundationPill.description>提高下一次由練氣突破築基的成功率。突破判定後即消耗，數日內未用則藥力散盡，不可疊加。</WD_FoundationPill.description>
   <WD_LongevityPill.label>延壽丹</WD_LongevityPill.label>
   <WD_LongevityPill.description>為修士增添壽元；每多服一顆，效果遞減。</WD_LongevityPill.description>
+  <WD_ClearHeartPill.label>清心丹</WD_ClearHeartPill.label>
+  <WD_ClearHeartPill.description>壓制心魔。</WD_ClearHeartPill.description>
+  <WD_SoulCondensingPill.label>凝嬰丹</WD_SoulCondensingPill.label>
+  <WD_SoulCondensingPill.description>提高下一次由金丹突破元嬰的成功率。突破判定後即消耗，數日內未用則藥力散盡，不可疊加。</WD_SoulCondensingPill.description>
 </LanguageData>

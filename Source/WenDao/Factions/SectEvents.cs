@@ -32,7 +32,7 @@ namespace WenDao
                 gifts.Add(t);
             }
             if (slip)
-                gifts.Add(ThingMaker.MakeThing(sect.def.GetModExtension<SectExtension>().techniques.RandomElement().Slip));
+                gifts.Add(ThingMaker.MakeThing(sect.def.GetModExtension<SectExtension>().techniques.Where(t => t.grade <= 2).RandomElement().Slip));
             return gifts;
         }
 

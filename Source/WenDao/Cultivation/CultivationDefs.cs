@@ -61,6 +61,37 @@ namespace WenDao
         /// <summary>高階修士的境界最多比殖民地最高境界多幾階。</summary>
         public int realmsAboveColony = 1;
 
+        // ---- 罡氣、境界壓制 ----
+        public float realmSuppression = 0.15f;
+        public float guardEssencePerDamage = 1f;
+        public float guardPiercingAP = 0.4f;
+        public float guardPiercedFactor = 0.5f;
+
+        // ---- 心魔、走火入魔 ----
+        public float innerDemonChancePenalty = 0.25f;
+        public SimpleCurve innerDemonPerDayByMood;
+        public float innerDemonOutbreak = 0.6f;
+        public float innerDemonMtbDays = 8f;
+        public float innerDemonOutbreakRelief = 0.2f;
+        public float forcedInnerDemon = 0.1f;
+        public float deviationBacklash = 0.3f;
+        /// <summary>主修與靈根相剋時，打坐走火入魔的平均間隔（天）。</summary>
+        public float conflictDeviationMtbDays = 20f;
+
+        // ---- 奪舍 ----
+        public int possessionHostTraitMaxGap = 2;
+        public float possessionInsight = 0.3f;
+        public float possessionBreakthroughBonus = 0.15f;
+
+        // ---- 法寶 ----
+        public float artifactPowerExponent = 0.3f;
+        public float lifeboundPower = 1.3f;
+        public float lifeboundCostFactor = 0.5f;
+        public float lifeboundLifespanCost = 5f;
+        public float lifeboundLossBacklash = 0.4f;
+        public float lifeboundLossDemon = 0.3f;
+        public float forgingSkillPerRealm = 2f;
+
         // ---- 宗門事件 ----
         public int discipleMinGrade = 3;
         public int discipleStonesPerGrade = 15;
@@ -120,6 +151,20 @@ namespace WenDao
         public float breakthroughChance = 0.5f;
         public FloatRange failureLifespanLoss = FloatRange.Zero;
         public List<HediffSeverity> failureHediffs = new List<HediffSeverity>();
+
+        /// <summary>失敗時直接死亡的機率。</summary>
+        public float failureDeathChance;
+        /// <summary>失敗時走火入魔。</summary>
+        public bool failureDeviation;
+        /// <summary>失敗時跌落一個大境界的機率；未跌落則退到本境界初階。</summary>
+        public float failureRealmDropChance;
+        public bool failureResetsStage;
+        public float failureInnerDemon;
+        /// <summary>突破身死時元嬰出竅、留下殘魂的機率。</summary>
+        public float remnantSoulChance;
+
+        /// <summary>護體罡氣抵去的傷害比例；0 表示尚無罡氣。</summary>
+        public float guardAbsorb;
 
         // ---- 突破進此境界 ----
         public int tribulationStrikes;

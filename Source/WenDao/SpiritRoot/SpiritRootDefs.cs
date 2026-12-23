@@ -58,6 +58,13 @@ namespace WenDao
         public static HediffDef WD_BloodBurning;
         public static JobDef WD_CastSpell;
         public static ThingDef WD_SpiritStone;
+        public static HediffDef WD_InnerDemon;
+        public static HediffDef WD_PastLife;
+        public static ThingDef WD_RemnantSoul;
+        public static JobDef WD_PossessHost;
+        public static HediffDef WD_QiBacklash;
+        public static MentalStateDef WD_QiDeviation;
+        public static WorkTypeDef WD_Forging;
         public static HediffDef WD_PillToxicity;
         public static WorkTypeDef WD_Alchemy;
         public static JobDef WD_SetupArray;

@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===== 地階與天階功法 ===== -->
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_ThunderSword</defName>
+    <label>Purple Sky Thunder Sword Scripture</label>
+    <description>A sword scripture that borrows the wrath of heaven. Its adepts call down lightning and split one blade into many.</description>
+    <grade>3</grade>
+    <elements>
+      <li>WD_Thunder</li>
+      <li>WD_Metal</li>
+    </elements>
+    <minRealm>WD_GoldenCore</minRealm>
+    <layerCosts>
+      <li>150</li>
+      <li>220</li>
+      <li>300</li>
+      <li>400</li>
+      <li>520</li>
+      <li>660</li>
+    </layerCosts>
+    <studyDays>3</studyDays>
+    <speed>1.3</speed>
+    <zhenyuanFactor>1.5</zhenyuanFactor>
+    <statFactors>
+      <IncomingDamageFactor>1.1</IncomingDamageFactor>
+    </statFactors>
+    <spells>
+      <li>
+        <ability>WD_FlyingSword</ability>
+        <layer>1</layer>
+      </li>
+      <li>
+        <ability>WD_ThunderStrike</ability>
+        <layer>2</layer>
+      </li>
+      <li>
+        <ability>WD_SwordStorm</ability>
+        <layer>5</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_VajraBody</defName>
+    <label>Undying Vajra Body</label>
+    <description>A body art said to have been left by an arhat. The flesh becomes a treasure that blades cannot enter.</description>
+    <grade>3</grade>
+    <body>true</body>
+    <elements>
+      <li>WD_Earth</li>
+      <li>WD_Metal</li>
+    </elements>
+    <minRealm>WD_GoldenCore</minRealm>
+    <layerCosts>
+      <li>150</li>
+      <li>220</li>
+      <li>300</li>
+      <li>400</li>
+      <li>520</li>
+      <li>660</li>
+    </layerCosts>
+    <studyDays>3</studyDays>
+    <speed>1.3</speed>
+    <zhenyuanFactor>0.9</zhenyuanFactor>
+    <spellCostFactor>0.7</spellCostFactor>
+    <hungerFactor>1.5</hungerFactor>
+    <statFactors>
+      <IncomingDamageFactor>0.6</IncomingDamageFactor>
+      <MeleeDamageFactor>1.6</MeleeDamageFactor>
+      <InjuryHealingFactor>1.8</InjuryHealingFactor>
+      <MoveSpeed>1.1</MoveSpeed>
+    </statFactors>
+    <spells>
+      <li>
+        <ability>WD_GoldenShield</ability>
+        <layer>1</layer>
+      </li>
+      <li>
+        <ability>WD_SwiftWind</ability>
+        <layer>3</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <WenDao.TechniqueDef>
+    <defName>WD_Technique_GrandVoid</defName>
+    <label>Grand Void True Scripture</label>
+    <description>A scripture from before the sects. It belongs to no element, and says nothing plainly; those who understand it stop needing to.</description>
+    <grade>4</grade>
+    <minRealm>WD_NascentSoul</minRealm>
+    <layerCosts>
+      <li>300</li>
+      <li>400</li>
+      <li>520</li>
+      <li>660</li>
+      <li>820</li>
+      <li>1000</li>
+      <li>1200</li>
+    </layerCosts>
+    <studyDays>5</studyDays>
+    <speed>1.5</speed>
+    <zhenyuanFactor>1.7</zhenyuanFactor>
+    <statFactors>
+      <InjuryHealingFactor>1.3</InjuryHealingFactor>
+    </statFactors>
+    <spells>
+      <li>
+        <ability>WD_Heal</ability>
+        <layer>1</layer>
+      </li>
+      <li>
+        <ability>WD_ThunderStrike</ability>
+        <layer>2</layer>
+      </li>
+      <li>
+        <ability>WD_GoldenShield</ability>
+        <layer>4</layer>
+      </li>
+      <li>
+        <ability>WD_SwordStorm</ability>
+        <layer>6</layer>
+      </li>
+    </spells>
+  </WenDao.TechniqueDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_ThunderSword</defName>
+    <label>jade slip (Purple Sky Thunder Sword Scripture)</label>
+    <graphicData>
+      <color>(0.7,0.5,1)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>3500</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_ThunderSword</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_VajraBody</defName>
+    <label>jade slip (Undying Vajra Body)</label>
+    <graphicData>
+      <color>(1,0.85,0.35)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>3500</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_VajraBody</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="WD_SlipBase">
+    <defName>WD_Slip_GrandVoid</defName>
+    <label>jade slip (Grand Void True Scripture)</label>
+    <graphicData>
+      <color>(1,1,1)</color>
+    </graphicData>
+    <statBases>
+      <MarketValue>8000</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="WenDao.CompProperties_TechniqueSlip">
+        <technique>WD_Technique_GrandVoid</technique>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===== 高階法術 ===== -->
+  <AbilityDef ParentName="WD_SpellBase">
+    <defName>WD_ThunderStrike</defName>
+    <label>Heavenly Thunder</label>
+    <description>Call a bolt of lightning down on a target under open sky.</description>
+    <iconPath>Things/Mote/LightningGlow</iconPath>
+    <displayOrder>7</displayOrder>
+    <cooldownTicksRange>900</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>34.9</range>
+      <warmupTime>1.5</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetMechs>true</canTargetMechs>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="WenDao.CompProperties_Spell">
+        <zhenyuanFraction>0.25</zhenyuanFraction>
+        <aiUse>Attack</aiUse>
+        <elements>
+          <li>WD_Thunder</li>
+        </elements>
+      </li>
+      <li Class="WenDao.CompProperties_SpellStrike">
+        <damageDef>WD_Thunder</damageDef>
+        <damage>18</damage>
+        <radius>1.9</radius>
+        <armorPenetration>0.6</armorPenetration>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="WD_SpellBase">
+    <defName>WD_SwordStorm</defName>
+    <label>Ten Thousand Swords</label>
+    <description>Split one sword of essence into many. Extra blades seek out other enemies near the target.</description>
+    <iconPath>Things/Item/Equipment/WeaponMelee/LongSword</iconPath>
+    <displayOrder>8</displayOrder>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>29.9</range>
+      <warmupTime>1.5</warmupTime>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetMechs>true</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="WenDao.CompProperties_Spell">
+        <zhenyuanFraction>0.4</zhenyuanFraction>
+        <aiUse>Attack</aiUse>
+        <elements>
+          <li>WD_Metal</li>
+        </elements>
+      </li>
+      <li Class="WenDao.CompProperties_SpellProjectile">
+        <projectileDef>WD_Projectile_FlyingSword</projectileDef>
+        <count>7</count>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 天雷術的傷害：不同於無視護甲的天劫 -->
+  <DamageDef ParentName="Flame">
+    <defName>WD_Thunder</defName>
+    <label>thunder</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <deathMessage>{0} has been struck down by thunder.</deathMessage>
+    <explosionHeatEnergyPerCell>0</explosionHeatEnergyPerCell>
+    <explosionCellFleck>BlastEMP</explosionCellFleck>
+    <explosionColorCenter>(0.75,0.6,1)</explosionColorCenter>
+    <explosionColorEdge>(0.6,0.6,1)</explosionColorEdge>
+  </DamageDef>
+
+</Defs>

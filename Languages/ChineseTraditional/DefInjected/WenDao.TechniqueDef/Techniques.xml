@@ -14,4 +14,10 @@
   <WD_Technique_MetalSword.description>以真元凝劍的劍修典籍，須築基方能修習。</WD_Technique_MetalSword.description>
   <WD_Technique_BloodBurning.label>燃血魔功</WD_Technique_BloodBurning.label>
   <WD_Technique_BloodBurning.description>魔道煉體禁術，以壽元換取一時的強橫。</WD_Technique_BloodBurning.description>
+  <WD_Technique_ThunderSword.label>紫霄雷劍經</WD_Technique_ThunderSword.label>
+  <WD_Technique_ThunderSword.description>借天威入劍的地階劍經，可引天雷，亦可一劍化萬。</WD_Technique_ThunderSword.description>
+  <WD_Technique_VajraBody.label>不滅金身</WD_Technique_VajraBody.label>
+  <WD_Technique_VajraBody.description>相傳為羅漢所遺的地階煉體法，修至大成，肉身即是法寶。</WD_Technique_VajraBody.description>
+  <WD_Technique_GrandVoid.label>太虛真經</WD_Technique_GrandVoid.label>
+  <WD_Technique_GrandVoid.description>早於諸宗的天階真經，不屬五行。經文無一句明白，讀懂的人也不再需要明白。</WD_Technique_GrandVoid.description>
 </LanguageData>

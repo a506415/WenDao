@@ -28,4 +28,18 @@
     <li>後期</li>
     <li>大圓滿</li>
   </WD_GoldenCore.stageLabels>
+  <WD_NascentSoul.label>元嬰</WD_NascentSoul.label>
+  <WD_NascentSoul.stageLabels>
+    <li>初期</li>
+    <li>中期</li>
+    <li>後期</li>
+    <li>大圓滿</li>
+  </WD_NascentSoul.stageLabels>
+  <WD_SpiritTransformation.label>化神</WD_SpiritTransformation.label>
+  <WD_SpiritTransformation.stageLabels>
+    <li>初期</li>
+    <li>中期</li>
+    <li>後期</li>
+    <li>大圓滿</li>
+  </WD_SpiritTransformation.stageLabels>
 </LanguageData>

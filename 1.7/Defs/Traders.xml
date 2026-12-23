@@ -67,6 +67,21 @@
         </thingDefs>
         <countRange>10~30</countRange>
       </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_ClearHeartPill</li>
+          <li>WD_SoulCondensingPill</li>
+        </thingDefs>
+        <countRange>0~1</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Artifact_FlyingSword</li>
+          <li>WD_Artifact_FireGourd</li>
+          <li>WD_Artifact_MountainSeal</li>
+        </thingDefs>
+        <countRange>0</countRange>
+      </li>
     </stockGenerators>
   </TraderKindDef>
 
@@ -110,6 +125,28 @@
           <li>WD_HealingPill</li>
           <li>WD_FoundationPill</li>
           <li>WD_LongevityPill</li>
+        </thingDefs>
+        <countRange>0</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Artifact_FlyingSword</li>
+          <li>WD_Artifact_FireGourd</li>
+          <li>WD_Artifact_MountainSeal</li>
+        </thingDefs>
+        <countRange>0~1</countRange>
+        <kinds>1</kinds>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Slip_ThunderSword</li>
+        </thingDefs>
+        <countRange>0~1</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_ClearHeartPill</li>
+          <li>WD_SoulCondensingPill</li>
         </thingDefs>
         <countRange>0</countRange>
       </li>
@@ -158,6 +195,28 @@
           <li>WD_SpiritHerb</li>
           <li>WD_Lingzhi</li>
           <li>WD_LongevityPill</li>
+        </thingDefs>
+        <countRange>0</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Slip_VajraBody</li>
+        </thingDefs>
+        <countRange>0~1</countRange>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_Artifact_FlyingSword</li>
+          <li>WD_Artifact_FireGourd</li>
+          <li>WD_Artifact_MountainSeal</li>
+        </thingDefs>
+        <countRange>0~1</countRange>
+        <kinds>1</kinds>
+      </li>
+      <li Class="WenDao.StockGenerator_Sect">
+        <thingDefs>
+          <li>WD_ClearHeartPill</li>
+          <li>WD_SoulCondensingPill</li>
         </thingDefs>
         <countRange>0</countRange>
       </li>

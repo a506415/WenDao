@@ -82,25 +82,49 @@ namespace WenDao
         }
     }
 
+    /// <summary>悟道分支：主修功法修滿後二選一。</summary>
+    public class TechniqueBranchDef : Def
+    {
+        /// <summary>體修或法修的分支。</summary>
+        public bool body;
+        public float spellPower = 1f;
+        public float zhenyuanFactor = 1f;
+        public List<StatModifier> statFactors = new List<StatModifier>();
+
+        public string Summary()
+        {
+            var lines = new List<string> { description };
+            if (spellPower != 1f)
+                lines.Add("WD_BranchFactor".Translate("WD_SpellPowerLabel".Translate(), spellPower.ToStringPercent()));
+            if (zhenyuanFactor != 1f)
+                lines.Add("WD_BranchFactor".Translate(WD_DefOf.WD_Zhenyuan.LabelCap, zhenyuanFactor.ToStringPercent()));
+            foreach (StatModifier m in statFactors)
+                lines.Add("WD_BranchFactor".Translate(m.stat.LabelCap, m.value.ToStringPercent()));
+            return string.Join("\n", lines);
+        }
+    }
+
     /// <summary>某人已掌握的一部功法。</summary>
     public class KnownTechnique : IExposable
     {
         public TechniqueDef def;
         public int layer = 1;
         public float progress;
+        public TechniqueBranchDef branch;
 
         public bool Mastered => layer >= def.MaxLayer;
 
         /// <summary>火候：滿層為 1。</summary>
         public float Fraction => (float)layer / def.MaxLayer;
 
-        public string Label => def.label + " " + "WD_TechniqueLayer".Translate(layer, def.MaxLayer);
+        public string Label => def.label + " " + "WD_TechniqueLayer".Translate(layer, def.MaxLayer) + (branch == null ? "" : " " + branch.label);
 
         public void ExposeData()
         {
             Scribe_Defs.Look(ref def, "def");
             Scribe_Values.Look(ref layer, "layer", 1);
             Scribe_Values.Look(ref progress, "progress");
+            Scribe_Defs.Look(ref branch, "branch");
         }
     }
 }

@@ -28,6 +28,8 @@ namespace WenDao
         /// <summary>消耗占真元上限的比例。</summary>
         public float zhenyuanFraction;
         public float lifespanCost;
+        /// <summary>每次施放滋長的心魔。</summary>
+        public float innerDemon;
         public List<SpiritElementDef> elements = new List<SpiritElementDef>();
         public bool autoCastDefensive;
         public SpellAIUse aiUse;
@@ -83,6 +85,7 @@ namespace WenDao
             Need n = Zhenyuan;
             if (n != null)
                 n.CurLevel -= Cost;
+            InnerDemonUtility.Add(parent.pawn, Props.innerDemon);
             if (Props.lifespanCost > 0f)
                 parent.pawn.GetCultivation()?.LoseLifespan(Props.lifespanCost);
         }
@@ -123,6 +126,9 @@ namespace WenDao
     public class CompProperties_SpellProjectile : CompProperties_AbilityEffect
     {
         public ThingDef projectileDef;
+        /// <summary>同時射出的數量；多出的分散射向目標附近的敵人。</summary>
+        public int count = 1;
+        public float spreadRadius = 4.9f;
 
         public CompProperties_SpellProjectile()
         {
@@ -136,10 +142,59 @@ namespace WenDao
         {
             base.Apply(target, dest);
             Pawn pawn = parent.pawn;
-            var projectile = (Projectile)GenSpawn.Spawn(((CompProperties_SpellProjectile)props).projectileDef, pawn.Position, pawn.Map);
-            if (projectile is ISpellProjectile spell)
-                spell.Power = Power;
-            projectile.Launch(pawn, pawn.DrawPos, target, target, ProjectileHitFlags.IntendedTarget);
+            var p = (CompProperties_SpellProjectile)props;
+            var targets = new List<LocalTargetInfo> { target };
+            if (p.count > 1)
+                targets.AddRange(GenRadial.RadialDistinctThingsAround(target.Cell, pawn.Map, p.spreadRadius, true)
+                    .Where(x => x != target.Thing && x is Pawn e && !e.Downed && e.HostileTo(pawn)).Select(x => (LocalTargetInfo)x));
+            for (int i = 0; i < p.count; i++)
+            {
+                LocalTargetInfo at = targets[i % targets.Count];
+                var projectile = (Projectile)GenSpawn.Spawn(p.projectileDef, pawn.Position, pawn.Map);
+                if (projectile is ISpellProjectile spell)
+                    spell.Power = Power;
+                projectile.Launch(pawn, pawn.DrawPos, at, at, ProjectileHitFlags.IntendedTarget);
+            }
+        }
+    }
+
+    // ---- 落雷 ----
+
+    public class CompProperties_SpellStrike : CompProperties_AbilityEffect
+    {
+        public DamageDef damageDef;
+        public int damage = 20;
+        public float radius = 1.9f;
+        public float armorPenetration = 0.5f;
+
+        public CompProperties_SpellStrike()
+        {
+            compClass = typeof(CompAbilityEffect_SpellStrike);
+        }
+    }
+
+    /// <summary>引天雷劈向目標；有屋頂遮蔽處無法施放。</summary>
+    public class CompAbilityEffect_SpellStrike : CompAbilityEffect_SpellEffect
+    {
+        public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
+        {
+            if (target.IsValid && parent.pawn.Map != null && target.Cell.InBounds(parent.pawn.Map) && target.Cell.Roofed(parent.pawn.Map))
+            {
+                if (throwMessages)
+                    Messages.Message("WD_StrikeRoofed".Translate(), parent.pawn, MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+            return base.Valid(target, throwMessages);
+        }
+
+        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+        {
+            base.Apply(target, dest);
+            var p = (CompProperties_SpellStrike)props;
+            Map map = parent.pawn.Map;
+            map.weatherManager.eventHandler.AddEvent(new WeatherEvent_TribulationBolt(map, target.Cell));
+            GenExplosion.DoExplosion(target.Cell, map, p.radius, p.damageDef, parent.pawn, damAmount: UnityEngine.Mathf.RoundToInt(p.damage * Power),
+                armorPenetration: p.armorPenetration, doSoundEffects: false);
         }
     }
 

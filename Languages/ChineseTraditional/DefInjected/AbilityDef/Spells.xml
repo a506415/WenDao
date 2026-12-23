@@ -12,4 +12,8 @@
   <WD_BloodBurning_Spell.description>禁術：燃燒壽元，立即回滿真元，並在一段時間內爆發出遠超極限的戰力。</WD_BloodBurning_Spell.description>
   <WD_FlyingSword.label>御劍</WD_FlyingSword.label>
   <WD_FlyingSword.description>以真元凝劍，飛斬單一目標，破甲力強。</WD_FlyingSword.description>
+  <WD_ThunderStrike.label>天雷術</WD_ThunderStrike.label>
+  <WD_ThunderStrike.description>引一道天雷劈向露天的目標。</WD_ThunderStrike.description>
+  <WD_SwordStorm.label>萬劍訣</WD_SwordStorm.label>
+  <WD_SwordStorm.description>一劍化萬，多出的劍氣會自行尋上目標附近的敵人。</WD_SwordStorm.description>
 </LanguageData>
