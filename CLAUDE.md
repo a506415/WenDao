@@ -4,7 +4,7 @@
 
 ## 硬性規則
 
-- **遊戲版本**：RimWorld 1.6（本機 1.6.4871）。所有內容放在 `1.6/` 下；日後支援 1.7 時再加 `LoadFolders.xml`。
+- **遊戲版本**：只支援 RimWorld 1.7（本機 1.7.5041；2026-12-23 決定不保留 1.6）。所有內容放在 `1.7/` 下。
 - **零 DLC**：不得依賴、不得引用任何 DLC 的 Def 或類別（Royalty 的 psycast／meditation、Biotech 的 genes、Ideology 的儀式等）。Core 中的通用類別（`AbilityDef`、`HediffDef`…）可用，但 JobDef、AbilityDef 等一律自行定義。
 - **前置 mod**：只有 Harmony（`brrainz.harmony`）。
 - **命名**：defName 用英文、一律加 `WD_` 前綴（例：`WD_SpiritRoot`）。C# 命名空間 `WenDao`。packageId `a506415.wendao`。
@@ -28,45 +28,51 @@
 
 ```
 About/About.xml, Preview.png
-1.6/Assemblies/WenDao.dll      ← 建置輸出（不進 git）
-1.6/Defs/  1.6/Patches/
+1.7/Assemblies/WenDao.dll      ← 建置輸出（不進 git）
+1.7/Defs/  1.7/Patches/
 Languages/ChineseTraditional/{DefInjected,Keyed}/
 Languages/English/Keyed/
 Textures/
-Source/WenDao/WenDao.csproj    ← net472，Krafs.Rimworld.Ref 1.6.*、Lib.Harmony（ExcludeAssets=runtime）
+Source/WenDao/WenDao.csproj    ← net10.0，Krafs.Rimworld.Ref 1.7.*、Lib.Harmony 3（ExcludeAssets=runtime）
+Source/WenDao/Tests/            ← 遊戲內測試，只編進 Debug
+tools/test.ps1                  ← 一鍵跑遊戲內測試
 docs/DESIGN.md
 ```
 
 ## 本機環境
 
 - repo：`D:\WenDao`；`C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\WenDao` 是指向它的 junction，遊戲直接讀 repo。
-- 遊戲：`C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorldWin64.exe`
-- Harmony：Workshop 2009463077（已訂閱）。
-- 日誌：`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Player.log`（上一次為 `Player-prev.log`）。
-- .NET SDK 11 已安裝；目標框架仍為 `net472`（靠 Krafs 參考組件，不需要 .NET Framework targeting pack）。
-- 反編譯查原版寫法：本機未裝 ilspycmd；可在 pwsh 用 `Add-Type` 載入 VS Code C# 擴充的 `.roslyn/ICSharpCode.Decompiler.dll`，以 `CSharpDecompiler` 讀 `RimWorldWin64_Data\Managed\Assembly-CSharp.dll`。
+- 遊戲：`C:\Program Files (x86)\Steam\steamapps\common\RimWorld\RimWorld.exe`（1.7 起不再是 Unity：自家引擎 Waylith + .NET 10，組件直接放在遊戲根目錄）
+- Harmony：Workshop 2009463077（已訂閱，1.7 用 Harmony 3）。
+- RIMAPI：Workshop 3593423732（已訂閱），只供自動測試，不是 mod 的依賴。原始碼與端點文件：https://github.com/IlyaChichkov/RIMAPI 。
+- 日誌：`%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Logs\Player.log`（上一次為 `Player-prev.log`；指定 `-savedatafolder` 時 log 仍寫在這裡）。
+- .NET SDK 11 已安裝；目標框架為 `net10.0`。
+- 反編譯查原版寫法：本機未裝 ilspycmd；可在 pwsh 用 `Add-Type` 載入 VS Code C# 擴充的 `.roslyn/ICSharpCode.Decompiler.dll`，以 `CSharpDecompiler` 讀遊戲根目錄的 `Assembly-CSharp.dll`。
 
 ## 工作流程
 
-- 建置：`dotnet build Source/WenDao/WenDao.csproj -c Release`，輸出到 `1.6/Assemblies/`。每次改 C# 都要先確認建置零錯誤再交給使用者測。
-- 測試：使用者進遊戲測試並回報；之後讀 `Player.log` 搜尋 `WenDao`、`WD_`、`Exception`、`Could not`、`XML error`。Def 錯誤與缺翻譯都算 bug。
+- 建置：`dotnet build Source/WenDao/WenDao.csproj -c Release`，輸出到 `1.7/Assemblies/`。
+- 自動測試：`pwsh tools/test.ps1`（`-Filter Array` 只跑名稱含 Array 的項目）。約一分鐘：建 Debug → 用獨立存檔資料夾與埠 8766 開測試實例 → 逐項執行 `Tests/` 裡的 debug action → 存讀檔驗證 → 還原 Release 建置。載入時任何非原版的 warning／error 也算失敗。新功能要同時加測試，全數通過才 commit。
+- 寫測試：在 `Tests.cs` 加一個無參數、`[DebugAction("WenDao Tests", …)]` 的靜態方法，失敗就丟例外；推進時間用 `TestKit.Tick`。
+- 使用者負責：設計決定、手感與平衡，以及每個里程碑的實際遊玩確認。回報後讀 `Player.log` 搜尋 `WenDao`、`WD_`、`Exception`、`Could not`、`XML error`。Def 錯誤與缺翻譯都算 bug。
 - 原版繁中翻譯本身就有約 276 個 translation errors（只開 Core 也一樣），不是本 mod 造成；判斷是否為我們的問題要看錯誤內容是否涉及 `WD_` 或本 mod 的檔案。
-- 只需確認「載入無錯誤」時，可自行啟動 `RimWorldWin64.exe` 到主選單、讀 log 後關閉（先確認遊戲沒在執行）；行為測試仍交給使用者。
-- 1.6 注意：hediff 帶出 Need 用 `HediffStage.enablesNeeds`（沒有 `causesNeed`）；`List<string>` 欄位要整份 `<li>` 翻譯需加 `[TranslationCanChangeCount]`；DebugAction 的 `allowedGameStates` 旗標須全部同時成立。
+- 遊戲預設失焦就暫停（`runInBackground` 為 False），RIMAPI 會跟著不回應；測試實例的 Prefs 已開啟背景執行。連線用 `127.0.0.1`，`localhost` 會先等 IPv6 逾時。
+- API 注意：hediff 帶出 Need 用 `HediffStage.enablesNeeds`（沒有 `causesNeed`）；`List<string>` 欄位要整份 `<li>` 翻譯需加 `[TranslationCanChangeCount]`；DebugAction 的 `allowedGameStates` 旗標須全部同時成立。
 - 遊戲執行中 DLL 被鎖住，建置失敗時先請使用者關遊戲。
-- git：每個可運作的步驟一個 commit，訊息用英文祈使句。`push` 前先確認建置通過。不要 commit `bin/`、`obj/`、`1.6/Assemblies/`。
+- git：每個可運作的步驟一個 commit，訊息用英文祈使句。`push` 前先確認建置通過。不要 commit `bin/`、`obj/`、`1.7/Assemblies/`。
 - 數值（突破成功率、天劫強度等）集中放在 Def 或 `ModSettings`，方便 Phase 1 實測後調整。
 
 ## 進度
 
 - [x] repo 建立、設計文件匯入、本機 junction（2026-11-24）
 - [x] Phase 0 骨架：遊戲內驗證通過，log 出現繁中載入訊息、無紅字（2026-11-24）
+- [x] 升級到 RimWorld 1.7、建立自動測試（2026-12-23）
 - [ ] Phase 1 MVP
   - [x] 靈根：品階/屬性 Def、生成時擲骰、舊存檔補發、測靈盤與測靈工作、除錯指令（遊戲內驗證通過 2026-11-24）
   - [x] 靈氣格網與 overlay、蒲團與「修煉」工作、修為／境界（練氣→金丹，小階自動推進、瓶頸）、真元 Need、修煉速度 stat（遊戲內驗證通過 2026-11-24）
   - [x] 突破與天劫、壽元折損：瓶頸累積感悟、蒲團閉關（可強行）、護法、成功率判定、反噬代價、金丹天劫、壽元與坐化——首輪測試後修正護法顯示與輪班、閉關需求、天劫雷傷與硬撐、壽元警告（2026-11-25），遊戲內驗證通過
   - [ ] 原版老化疾病延後至壽元將盡（設計提到，未做）；避雷陣（未做）
   - [x] 約 6 個法術（消耗真元）：火球術、金光罩、疾風步、治癒術、御劍、燃血秘術；暫按境界領悟（Phase 2 改由功法）——遊戲內驗證通過（2026-11-25）
-  - [ ] 丹爐與 5 種丹（聚氣、回元、療傷、築基、延壽）、靈草與靈芝、丹毒、炸爐、靈根突破係數（五靈根 ×0.1、四靈根 ×0.2）——首輪測試通過，聚氣丹品質幅度與靈根係數待複驗
-  - [ ] 聚靈陣、靈石與靈石礦脈、修士布陣——已建置、載入無誤，待遊戲內驗證
+  - [x] 丹爐與 5 種丹（聚氣、回元、療傷、築基、延壽）、靈草與靈芝、丹毒、炸爐、靈根突破係數（五靈根 ×0.1、四靈根 ×0.2）——遊戲內與自動測試通過（2026-12-23）
+  - [x] 聚靈陣、靈石與靈石礦脈、修士布陣——自動測試通過（2026-12-23）；礦脈生成與手感待使用者遊玩確認
   - [ ] 時間表「修煉」時段（需改 ThinkTree）
