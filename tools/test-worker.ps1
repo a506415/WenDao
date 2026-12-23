@@ -51,6 +51,13 @@ try {
         $bad = @()
         if (-not $r.success) { $bad += $r.errors }
         $bad += (Api GET "/dev/logs?level=error&after_id=$mark&include_stack_trace=true").data.entries | ForEach-Object { "logged error: $($_.message)`n$((($_.stack_trace -split "`n") | Select-Object -First 8) -join "`n")" }
+        if ($t.name -like 'Sim*') {
+            # 模擬後的殖民地必須能存檔、讀檔
+            Api POST '/game/save' @{ file_name = 'wdsim'; wait_for_write = $true } 130 | Out-Null
+            $loadMark = (Api GET '/dev/logs?limit=1').data.latest_id
+            Api POST '/game/load' @{ file_name = 'wdsim'; wait_for_completion = $true } 200 | Out-Null
+            $bad += (Api GET "/dev/logs?level=error&after_id=$loadMark").data.entries | ForEach-Object { "after reload: $($_.message)" }
+        }
         $secs = $sw.Elapsed.TotalSeconds.ToString('0.0')
         if ($bad) { "FAIL $($t.name) (${secs}s)"; $bad | ForEach-Object { "     $_" } } else { "ok   $($t.name) (${secs}s)" }
         (Api GET "/dev/logs?after_id=$mark&limit=200").data.entries | Where-Object { $_.message -like '`[WenDao report`]*' } | ForEach-Object { "     $($_.message)" }
